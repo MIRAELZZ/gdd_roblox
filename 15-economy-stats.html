@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15 - Economy Stats | Game Design Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"><span class="logo">⚔️</span><h2>Game Design Doc</h2></a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">PART A: GAME DESIGN</div>
+                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept Overview</a>
+                    <a href="02-high-concept.html" class="nav-link"><span class="icon">💡</span> High Concept</a>
+                    <a href="03-gameplay-loop.html" class="nav-link"><span class="icon">🔄</span> Gameplay Loop</a>
+                    <a href="04-core-mechanics.html" class="nav-link"><span class="icon">🎮</span> Core Mechanics</a>
+                    <a href="05-character-creation.html" class="nav-link"><span class="icon">👤</span> Character Creation</a>
+                    <a href="06-class-system.html" class="nav-link"><span class="icon">⚔️</span> Class System</a>
+                    <a href="07-pvp-systems.html" class="nav-link"><span class="icon">🏆</span> PvP Systems</a>
+                    <a href="08-economy-system.html" class="nav-link"><span class="icon">💰</span> Economy System</a>
+                    <a href="09-social-features.html" class="nav-link"><span class="icon">👥</span> Social Features</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART B: STATS & FORMULA</div>
+                    <a href="10-base-values.html" class="nav-link"><span class="icon">📊</span> Base Values</a>
+                    <a href="11-offensive-stats.html" class="nav-link"><span class="icon">⚡</span> Offensive Stats</a>
+                    <a href="12-defensive-stats.html" class="nav-link"><span class="icon">🛡️</span> Defensive Stats</a>
+                    <a href="13-utility-stats.html" class="nav-link"><span class="icon">🔧</span> Utility Stats</a>
+                    <a href="14-sustain-stats.html" class="nav-link"><span class="icon">❤️</span> Sustain Stats</a>
+                    <a href="15-economy-stats.html" class="nav-link active"><span class="icon">📈</span> Economy Stats</a>
+                    <a href="16-damage-calculation.html" class="nav-link"><span class="icon">🎯</span> Damage Calculation</a>
+                    <a href="17-full-stats-overview.html" class="nav-link"><span class="icon">📖</span> Full Stats Overview</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART C: DATABASE</div>
+                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster Information</a>
+                    <a href="19-item-information.html" class="nav-link"><span class="icon">🎒</span> Item Information</a>
+                    <a href="20-skill-information.html" class="nav-link"><span class="icon">✨</span> Skill Information</a>
+                    <a href="21-class-tree.html" class="nav-link"><span class="icon">🌳</span> Class Tree Information</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content-page">
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a><span>/</span><span>Economy Stats</span>
+                </div>
+                <h1><span class="icon">📈</span> Economy/Farming Stats</h1>
+                <p class="description">Dokumentasi lengkap untuk EXP Gain, Drop Rate, Gold Gain, dan Craft Rate.</p>
+            </div>
+
+            <!-- Overview -->
+            <section class="content-section">
+                <h2>📋 Economy Stats Overview</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stat</th>
+                                <th>Abbr</th>
+                                <th>Effect</th>
+                                <th>Primary Source</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>EXP Gain</strong></td><td>EXPGN</td><td>Bonus experience points</td><td>Buffs, Events, Premium</td></tr>
+                            <tr><td><strong>Drop Rate</strong></td><td>DROPGN</td><td>Item drop chance</td><td>Buffs, Events, Luck</td></tr>
+                            <tr><td><strong>Gold Gain</strong></td><td>GOLDGN</td><td>Gold from monsters</td><td>Buffs, Race passive</td></tr>
+                            <tr><td><strong>Craft Success</strong></td><td>CRAFTRATE</td><td>Crafting success rate</td><td>Skill level, Tools</td></tr>
+                            <tr><td><strong>Mining Yield</strong></td><td>MINEYLD</td><td>Resources from mining</td><td>Tools, Skill, Buffs</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- EXP Gain -->
+            <section class="content-section">
+                <h2>⭐ EXP Gain (EXPGN)</h2>
+                
+                <div class="info-box info">
+                    <div class="info-box-title">📖 Experience System</div>
+                    <p>EXP Gain modifiers stack multiplicatively. Semua bonus diterapkan sebelum level penalty calculation.</p>
+                </div>
+
+                <div class="diagram">
+Final EXP Formula:
+FinalEXP = BaseEXP × LevelMod × (1 + EXPGN%) × PartyMod × EventMod
+
+Level Modifier (vs monster level):
+- Monster +5 or more: ×0.5 (heavily reduced)
+- Monster +1 to +4: ×1.1 to ×1.4 (bonus)
+- Same level: ×1.0
+- Monster -1 to -5: ×0.9 to ×0.5
+- Monster -6 or less: ×0.1 (almost none)
+
+Party Modifier:
+- Solo: ×1.0
+- Party (2-4): ×0.9 per member (but +party bonus)
+- Party (5-8): ×0.8 per member (but +party bonus)
+                </div>
+
+                <h3>EXP Bonus Sources</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th>Bonus</th>
+                                <th>Duration/Condition</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Chip War Victory</td><td>+10%</td><td>Until next CW</td></tr>
+                            <tr><td>EXP Boost Potion</td><td>+50%</td><td>1 hour</td></tr>
+                            <tr><td>Premium Status</td><td>+20%</td><td>While active</td></tr>
+                            <tr><td>Guild Buff</td><td>+5-15%</td><td>While in guild</td></tr>
+                            <tr><td>Party Bonus</td><td>+5-30%</td><td>While in party</td></tr>
+                            <tr><td>Weekend Event</td><td>+50-100%</td><td>Event period</td></tr>
+                            <tr><td>First Kill Bonus</td><td>+200%</td><td>First kill of mob type</td></tr>
+                            <tr><td>Rested Bonus</td><td>+100%</td><td>While rested bar active</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Rested Experience System</h3>
+                <div class="diagram">
+Rested EXP Mechanics:
+- Accumulates while logged off in Safe Zone
+- Rate: 5% of level's EXP per hour offline
+- Cap: 150% of current level's EXP requirement
+- Consumption: 1:1 with EXP earned (doubles EXP)
+
+Example:
+- Level 50 needs 1,200,000 EXP
+- Max rested: 1,800,000
+- While rested active: All EXP is doubled
+- Monster gives 1000 EXP → You get 2000 EXP
+- Rested depletes by 1000
+                </div>
+            </section>
+
+            <!-- Drop Rate -->
+            <section class="content-section">
+                <h2>🎁 Drop Rate (DROPGN)</h2>
+                
+                <div class="diagram">
+Drop Calculation:
+For each item in monster's drop table:
+    RollChance = BaseDropRate × (1 + DROPGN%) × RarityMod
+    If random(0-100) < RollChance: Item drops
+
+Rarity Modifiers:
+- Common items: ×1.0
+- Uncommon: ×0.8
+- Rare: ×0.5
+- Epic: ×0.3
+- Legendary: ×0.1 (very hard to boost)
+                </div>
+
+                <h3>Drop Rate Sources</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th>Drop Bonus</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Chip War Victory</td><td>+10%</td><td>All drops</td></tr>
+                            <tr><td>Drop Rate Potion</td><td>+30%</td><td>1 hour duration</td></tr>
+                            <tr><td>Premium Status</td><td>+15%</td><td>While active</td></tr>
+                            <tr><td>Lucky Equipment</td><td>+5-20%</td><td>Rare stat on gear</td></tr>
+                            <tr><td>Lucky Pet</td><td>+10%</td><td>Pet ability</td></tr>
+                            <tr><td>Event Bonus</td><td>+50-200%</td><td>Special events</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Drop Table Example</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Base Rate</th>
+                                <th>With +50% DROPGN</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Gold (guaranteed)</td><td>100%</td><td>100%</td></tr>
+                            <tr><td>Common Material</td><td>30%</td><td>45%</td></tr>
+                            <tr><td>Uncommon Material</td><td>10%</td><td>15%</td></tr>
+                            <tr><td>Rare Equipment</td><td>1%</td><td>1.5%</td></tr>
+                            <tr><td>Epic Equipment</td><td>0.1%</td><td>0.15%</td></tr>
+                            <tr><td>Legendary (Boss)</td><td>0.5%</td><td>0.55% (reduced scaling)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Loot Tier System</h3>
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠️ Quality Matters</div>
+                    <p>Higher tier monsters drop better loot. Killing monsters significantly below your level reduces drop quality.</p>
+                </div>
+
+                <div class="diagram">
+Monster Tiers:
+- Normal: Standard drops
+- Elite (★): +50% drop rate, +1 rarity tier chance
+- Champion (★★): +100% drop rate, guaranteed rare+
+- Boss (★★★): Special drop table, unique items
+
+Level Penalty on Drops:
+- Within 5 levels: Full drops
+- 6-10 levels below: 50% drop chance
+- 11+ levels below: 10% drop chance, no rare+
+                </div>
+            </section>
+
+            <!-- Gold Gain -->
+            <section class="content-section">
+                <h2>🪙 Gold Gain (GOLDGN)</h2>
+                
+                <div class="diagram">
+Gold Drop Formula:
+GoldDrop = BaseGold × LevelMod × (1 + GOLDGN%)
+
+BaseGold by Monster Level:
+Gold = MonsterLevel × 5 + random(0, MonsterLevel × 2)
+
+Example (Level 50 monster):
+- Base: 50 × 5 = 250
+- Random: +0 to +100
+- Total Base: 250-350 gold
+- With +30% GOLDGN: 325-455 gold
+                </div>
+
+                <h3>Gold Gain Sources</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th>Gold Bonus</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Bellato Race Passive</td><td>+10%</td></tr>
+                            <tr><td>Gold Find Potion</td><td>+30%</td></tr>
+                            <tr><td>Premium Status</td><td>+10%</td></tr>
+                            <tr><td>Lucky Equipment</td><td>+5-15%</td></tr>
+                            <tr><td>Guild Perk</td><td>+5-10%</td></tr>
+                            <tr><td>Event Bonus</td><td>+50-100%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Gold Sinks vs Faucets Balance</h3>
+                <div class="stat-grid" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="stat-card" style="text-align: left; padding: 20px;">
+                        <h4 style="color: var(--success); margin-bottom: 15px;">💰 Gold Faucets (Income)</h4>
+                        <ul style="font-size: 12px;">
+                            <li>Monster drops (40%)</li>
+                            <li>Quest rewards (25%)</li>
+                            <li>NPC item sales (15%)</li>
+                            <li>Daily rewards (10%)</li>
+                            <li>Mining/Gathering (10%)</li>
+                        </ul>
+                    </div>
+                    <div class="stat-card" style="text-align: left; padding: 20px;">
+                        <h4 style="color: var(--danger); margin-bottom: 15px;">🔥 Gold Sinks (Spending)</h4>
+                        <ul style="font-size: 12px;">
+                            <li>Equipment repair (25%)</li>
+                            <li>Crafting fees (20%)</li>
+                            <li>Enhancement fees (20%)</li>
+                            <li>Market tax (15%)</li>
+                            <li>Teleport/Services (10%)</li>
+                            <li>Skill books (10%)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Craft Rate -->
+            <section class="content-section">
+                <h2>🔨 Craft Success Rate (CRAFTRATE)</h2>
+                
+                <div class="diagram">
+Craft Success Formula:
+SuccessRate = BaseRate + SkillBonus + ToolBonus + BuffBonus
+
+BaseRate by Recipe Difficulty:
+- Easy (green): 95%
+- Normal (white): 80%
+- Challenging (yellow): 60%
+- Difficult (orange): 40%
+- Expert (red): 20%
+
+Skill Bonus:
+- Per skill level above requirement: +1%
+- Master rank bonus: +20%
+- Grandmaster bonus: +25%
+                </div>
+
+                <h3>Crafting Tools</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tool Quality</th>
+                                <th>Success Bonus</th>
+                                <th>Durability</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Basic Tool</td><td>+0%</td><td>100 uses</td></tr>
+                            <tr><td>Quality Tool</td><td>+5%</td><td>200 uses</td></tr>
+                            <tr><td>Superior Tool</td><td>+10%</td><td>500 uses</td></tr>
+                            <tr><td>Master Tool</td><td>+15%</td><td>1000 uses</td></tr>
+                            <tr><td>Legendary Tool</td><td>+20%</td><td>Unlimited</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Crafting Outcome Table</h3>
+                <div class="diagram">
+On Craft Attempt:
+Roll = random(0-100)
+
+If Roll < SuccessRate:
+    SUCCESS
+    - 80% chance: Normal quality
+    - 15% chance: High quality (+10% stats)
+    - 5% chance: Masterwork (+20% stats, special effect)
+
+If Roll >= SuccessRate:
+    FAILURE
+    - 50% chance: Lose all materials
+    - 30% chance: Lose 50% materials
+    - 20% chance: Create inferior item (50% stats)
+                </div>
+
+                <h3>Critical Craft</h3>
+                <div class="info-box success">
+                    <div class="info-box-title">⭐ Critical Success</div>
+                    <p>Critical craft chance = Craft skill level × 0.05%. Creates Masterwork item dengan bonus random stats.</p>
+                </div>
+            </section>
+
+            <!-- Mining Yield -->
+            <section class="content-section">
+                <h2>⛏️ Mining Yield (MINEYLD)</h2>
+                
+                <div class="diagram">
+Mining Yield Formula:
+Yield = BaseYield × (1 + MINEYLD%) × NodeQuality
+
+BaseYield by Ore:
+- Common ore: 3-5 units
+- Uncommon ore: 2-4 units
+- Rare ore: 1-3 units
+- Epic ore: 1-2 units
+
+Node Quality:
+- Small node: ×0.5
+- Normal node: ×1.0
+- Rich node: ×1.5
+- Pure node: ×2.0
+                </div>
+
+                <h3>Mining Bonuses</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th>Yield Bonus</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Mining Skill Level</td><td>+1% per 10 levels</td></tr>
+                            <tr><td>Quality Pickaxe</td><td>+10-30%</td></tr>
+                            <tr><td>Mining Buff Potion</td><td>+25%</td></tr>
+                            <tr><td>Chip War Victory (Crag Mine)</td><td>+50%</td></tr>
+                            <tr><td>Guild Territory Bonus</td><td>+20%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Luck Stat -->
+            <section class="content-section">
+                <h2>🍀 Luck Stat (Hidden)</h2>
+                
+                <div class="info-box info">
+                    <div class="info-box-title">📖 Hidden Stat</div>
+                    <p>Luck adalah hidden stat yang mempengaruhi berbagai aspek RNG dalam game. Tidak ditampilkan di character sheet.</p>
+                </div>
+
+                <div class="diagram">
+Luck Effects:
+- +0.1% rare drop chance per Luck point
+- +0.05% critical craft chance per Luck point
+- +0.1% enhanced ore chance when mining
+- +0.05% better enchant result per Luck point
+
+Luck Sources:
+- Random at character creation: 1-10
+- Lucky accessories: +5-20
+- Four-leaf clover consumable: +30 (1 hour)
+- Daily login streak: +1 per day (max +7)
+
+Luck Cap: 100 points
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <nav class="page-nav">
+                <a href="14-sustain-stats.html" class="prev">
+                    <span>←</span>
+                    <div><div class="nav-label">Previous</div><div class="nav-title">Sustain Stats</div></div>
+                </a>
+                <a href="16-damage-calculation.html" class="next">
+                    <div><div class="nav-label">Next</div><div class="nav-title">Damage Calculation</div></div>
+                    <span>→</span>
+                </a>
+            </nav>
+        </main>
+    </div>
+</body>
+</html>

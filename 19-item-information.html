@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>19 - Item Information | Game Design Document</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .rarity-normal { color: #FFFFFF; font-weight: bold; }
+        .rarity-uncommon { color: #1EFF00; font-weight: bold; }
+        .rarity-rare { color: #0070DD; font-weight: bold; }
+        .rarity-epic { color: #A335EE; font-weight: bold; }
+        .rarity-legendary { color: #FF8000; font-weight: bold; }
+        .rarity-mythic { color: #FF0000; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"><span class="logo">⚔️</span><h2>Game Design Doc</h2></a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">PART A: GAME DESIGN</div>
+                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept Overview</a>
+                    <a href="02-high-concept.html" class="nav-link"><span class="icon">💡</span> High Concept</a>
+                    <a href="03-gameplay-loop.html" class="nav-link"><span class="icon">🔄</span> Gameplay Loop</a>
+                    <a href="04-core-mechanics.html" class="nav-link"><span class="icon">🎮</span> Core Mechanics</a>
+                    <a href="05-character-creation.html" class="nav-link"><span class="icon">👤</span> Character Creation</a>
+                    <a href="06-class-system.html" class="nav-link"><span class="icon">⚔️</span> Class System</a>
+                    <a href="07-pvp-systems.html" class="nav-link"><span class="icon">🏆</span> PvP Systems</a>
+                    <a href="08-economy-system.html" class="nav-link"><span class="icon">💰</span> Economy System</a>
+                    <a href="09-social-features.html" class="nav-link"><span class="icon">👥</span> Social Features</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART B: STATS & FORMULA</div>
+                    <a href="10-base-values.html" class="nav-link"><span class="icon">📊</span> Base Values</a>
+                    <a href="11-offensive-stats.html" class="nav-link"><span class="icon">⚡</span> Offensive Stats</a>
+                    <a href="12-defensive-stats.html" class="nav-link"><span class="icon">🛡️</span> Defensive Stats</a>
+                    <a href="13-utility-stats.html" class="nav-link"><span class="icon">🔧</span> Utility Stats</a>
+                    <a href="14-sustain-stats.html" class="nav-link"><span class="icon">❤️</span> Sustain Stats</a>
+                    <a href="15-economy-stats.html" class="nav-link"><span class="icon">📈</span> Economy Stats</a>
+                    <a href="16-damage-calculation.html" class="nav-link"><span class="icon">🎯</span> Damage Calculation</a>
+                    <a href="17-full-stats-overview.html" class="nav-link"><span class="icon">📖</span> Full Stats Overview</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART C: DATABASE</div>
+                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster Information</a>
+                    <a href="19-item-information.html" class="nav-link active"><span class="icon">📦</span> Item Information</a>
+                    <a href="20-skill-information.html" class="nav-link"><span class="icon">✨</span> Skill Information</a>
+                    <a href="21-class-tree.html" class="nav-link"><span class="icon">🌳</span> Class Tree Information</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content-page">
+            <div class="page-header">
+                <span class="page-number">19</span>
+                <h1>📦 Item Information System</h1>
+                <p class="page-subtitle">Complete equipment database with rarity tiers, enhancement system, and stat formulas</p>
+            </div>
+
+            <div class="content-section">
+                <h2>🎯 Overview</h2>
+                <p>This document defines the comprehensive item system including equipment stats, rarity tiers, scaling formulas, enhancement mechanics, special options, and drop rates for the MMORPG.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>🌟 Rarity System</h2>
+                
+                <div class="info-box">
+                    <strong>6 Rarity Tiers:</strong> Normal → Uncommon → Rare → Epic → Legendary → Mythic
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Rarity Tier</th>
+                            <th>Color Code</th>
+                            <th>Stat Multiplier</th>
+                            <th>Drop Rate</th>
+                            <th>Enhancement Bonus</th>
+                            <th>Special Options</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="rarity-normal">Normal</td>
+                            <td>#FFFFFF (White)</td>
+                            <td>1.0x (Base)</td>
+                            <td>60%</td>
+                            <td>+5% per level</td>
+                            <td>No Special</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-uncommon">Uncommon</td>
+                            <td>#1EFF00 (Green)</td>
+                            <td>1.15x</td>
+                            <td>25%</td>
+                            <td>+7% per level</td>
+                            <td>1 Special (Random)</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-rare">Rare</td>
+                            <td>#0070DD (Blue)</td>
+                            <td>1.35x</td>
+                            <td>10%</td>
+                            <td>+10% per level</td>
+                            <td>2 Special (Random)</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-epic">Epic</td>
+                            <td>#A335EE (Purple)</td>
+                            <td>1.60x</td>
+                            <td>3.5%</td>
+                            <td>+15% per level</td>
+                            <td>3 Special (Random)</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-legendary">Legendary</td>
+                            <td>#FF8000 (Orange)</td>
+                            <td>2.0x</td>
+                            <td>0.5%</td>
+                            <td>+20% per level</td>
+                            <td>4 Special (Random)</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-mythic">Mythic</td>
+                            <td>#FF0000 (Red)</td>
+                            <td>2.5x</td>
+                            <td>0.05%</td>
+                            <td>+25% per level</td>
+                            <td>5 Special (Random)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="formula-box">
+                    <h3>Rarity Stat Formula</h3>
+                    <div class="formula">
+                        Final_Stat = Base_Stat × Rarity_Multiplier × (1 + (Enhancement_Level × Enhancement_Bonus))
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h4>📊 Example Calculations</h4>
+                    <p><strong>Epic Sword +5:</strong></p>
+                    <p>Base: 145-210 | Rarity: 1.60x | Enhancement: 5 × 15% = +75%</p>
+                    <p>Final: 145 × 1.60 × 1.75 = <span class="highlight">406</span> | 210 × 1.60 × 1.75 = <span class="highlight">588</span></p>
+                    
+                    <p><strong>Mythic Sword +10:</strong></p>
+                    <p>Base: 145-210 | Rarity: 2.5x | Enhancement: 10 × 25% = +250%</p>
+                    <p>Final: 145 × 2.5 × 3.5 = <span class="highlight">1,269</span> | 210 × 2.5 × 3.5 = <span class="highlight">1,838</span></p>
+                </div>
+            </div>
+			
+			<div class="content-section">
+                <h2>👔 Equipment Slots System</h2>
+                
+                <div class="info-box">
+                    <p>Characters have <strong>15 equipment slots</strong> divided into Combat Equipment (11 slots) and Cosmetic Equipment (3 slots).</p>
+                </div>
+
+                <h3>💍 Jewelry Slots (4 total)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Slot Name</th>
+                            <th>Quantity</th>
+                            <th>Primary Stats</th>
+                            <th>Best For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Ring</strong></td>
+                            <td>2 slots</td>
+                            <td>Random All Special Option</td>
+                            <td>Personality Gameplay</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Amulet</strong></td>
+                            <td>2 slots</td>
+                            <td>Random All Special Option</td>
+                            <td>Personality Gameplay</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>⚔️ Combat Equipment Slots (7 total)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Slot Name</th>
+                            <th>Quantity</th>
+                            <th>Primary Purpose</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Weapon</strong></td>
+                            <td>1 slot</td>
+                            <td>Random All Special Option</td>
+                            <td>2H weapons occupy weapon slot only</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Shield</strong></td>
+                            <td>1 slot</td>
+                            <td>Random Defensive Options</td>
+                            <td>Only usable with 1H weapons (Knife)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Helmet</strong></td>
+                            <td>1 slot</td>
+                            <td>Random Defensive Options</td>
+                            <td>Armor piece (by class type)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Upper Armor</strong></td>
+                            <td>1 slot</td>
+                            <td>Random Defensive Options</td>
+                            <td>Highest defense armor piece</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lower Armor</strong></td>
+                            <td>1 slot</td>
+                            <td>Random Defensive Options</td>
+                            <td>Armor piece (by class type)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gauntlet</strong></td>
+                            <td>1 slot</td>
+                            <td>Random Defensive Options</td>
+                            <td>Armor piece (by class type)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Shoes</strong></td>
+                            <td>1 slot</td>
+                            <td>Random Defensive Options</td>
+                            <td>Armor piece (by class type)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>🎭 Cosmetic Equipment Slots (3 total)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Slot Name</th>
+                            <th>Quantity</th>
+                            <th>Visual Effect</th>
+                            <th>Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Cosmetic Weapon</strong></td>
+                            <td>1 slot</td>
+                            <td>Weapon aura/glow effects</td>
+                            <td>Flaming sword, Lightning blade, Holy glow, Shadow aura</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cosmetic Mantle</strong></td>
+                            <td>1 slot</td>
+                            <td>Back attachments</td>
+                            <td>Angel wings, Dragon wings, Energy aura, Demon wings, Particle effects</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cosmetic Shoes</strong></td>
+                            <td>1 slot</td>
+                            <td>Ground aura beneath feet</td>
+                            <td>Dragon Ball Z style aura, Magic circle, Flame trail, Lightning sparks</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>🎨 Cloak/Mantle System</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Slot Type</th>
+                            <th>Quantity</th>
+                            <th>Function</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Cloak/Mantle (Combat)</strong></td>
+                            <td>1 slot</td>
+                            <td>Random Offensive Special Option</td>
+                            <td>Actual equipment piece with stats</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <p><strong>Cosmetic Note:</strong> Cosmetic equipment is purely visual and does NOT provide any stat bonuses. They are optional slots for character customization and can be obtained through:</p>
+                    <ul>
+                        <li>Cash shop / Premium currency</li>
+                        <li>Special events</li>
+                        <li>Achievement rewards</li>
+                        <li>Rare boss drops</li>
+                    </ul>
+                </div>
+
+                <h3>📋 Complete Equipment Layout Summary</h3>
+                <div class="formula-box">
+                    <h4>Total Equipment Slots: 15</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+                        <div>
+                            <h4 style="color: var(--primary); margin-bottom: 10px;">Combat Equipment (11 slots)</h4>
+                            <ul style="list-style: none; padding-left: 0;">
+                                <li>⚔️ Weapon × 1</li>
+                                <li>🛡️ Shield × 1</li>
+                                <li>⛑️ Helmet × 1</li>
+                                <li>👕 Upper Armor × 1</li>
+                                <li>👖 Lower Armor × 1</li>
+                                <li>🧤 Gauntlet × 1</li>
+                                <li>👞 Shoes × 1</li>
+                                <li>🧥 Cloak/Mantle × 1</li>
+                                <li>💍 Ring × 2</li>
+                                <li>📿 Amulet × 2</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--success); margin-bottom: 10px;">Cosmetic Equipment (3 slots)</h4>
+                            <ul style="list-style: none; padding-left: 0;">
+                                <li>✨ Cosmetic Weapon × 1 (Weapon Aura)</li>
+                                <li>🦅 Cosmetic Mantle × 1 (Wings/Back Aura)</li>
+                                <li>⚡ Cosmetic Shoes × 1 (Foot Aura)</li>
+                            </ul>
+                            <p style="margin-top: 15px; font-size: 0.9em; color: var(--text-secondary);"><em>Cosmetic slots provide NO stats - purely visual customization</em></p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>🎯 Equipment Slot Restrictions</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Restriction Type</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Weapon-Shield Compatibility</strong></td>
+                            <td>Shield can ONLY be equipped with 1-Handed weapons (Knife). 2-Handed weapons (Sword, Spear, Staff, Bow, Gun, Launcher) cannot use shields.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Armor Type by Class</strong></td>
+                            <td>Warriors use Heavy armor, Rangers use Medium armor, Spiritualists use Light armor. Specialists can use any armor type.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Race-Specific Weapons</strong></td>
+                            <td>Launcher is Accretia-only. Staff is Bellato & Cora only.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Jewelry Limits</strong></td>
+                            <td>Maximum 2 rings + 2 amulets. Cannot equip 3+ of the same type.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cosmetic Independence</strong></td>
+                            <td>Cosmetic slots are completely separate from combat equipment. Cosmetic weapon does not replace actual weapon.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="content-section">
+                <h2>✨ Special Options System</h2>
+                
+                <div class="info-box">
+                    <p>Special Options are randomly assigned based on item rarity. Each option provides additional bonuses beyond base stats.</p>
+                </div>
+
+                                        <h3>🔴 Offensive Options (15)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Special Option</th>
+                            <th>Abbr</th>
+                            <th>Effect Description</th>
+                            <th>Min</th>
+                            <th>Max</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Physical Attack</td><td>+PATK</td><td>Increases physical damage</td><td>+10</td><td>+50</td></tr>
+                        <tr><td>Magic Attack</td><td>+MATK</td><td>Increases magic damage</td><td>+15</td><td>+75</td></tr>
+                        <tr><td>Critical Rate</td><td>+CRIT</td><td>Increases critical hit chance</td><td>+3%</td><td>+12%</td></tr>
+                        <tr><td>Critical Damage</td><td>+CDMG</td><td>Increases critical hit multiplier</td><td>+10%</td><td>+30%</td></tr>
+                        <tr><td>Attack Speed</td><td>+ASPD</td><td>Increases attack frequency</td><td>+5%</td><td>+20%</td></tr>
+                        <tr><td>Armor Penetration</td><td>+ARPEN</td><td>Ignores enemy physical defense</td><td>+5%</td><td>+15%</td></tr>
+                        <tr><td>Magic Penetration</td><td>+MPEN</td><td>Ignores enemy magic defense</td><td>+5%</td><td>+15%</td></tr>
+                        <tr><td>Global Attack</td><td>+GATK</td><td>Bonus to both PATK & MATK</td><td>+3%</td><td>+10%</td></tr>
+                        <tr><td>Elemental Affinity (All)</td><td>+ELEM-F</td><td>Fire/Water/Earth/Wind damage multiplier</td><td>+5%</td><td>+20%</td></tr>
+                        <tr><td>PVE Damage</td><td>+PVEDMG</td><td>Bonus damage to all monsters</td><td>+5%</td><td>+25%</td></tr>
+                        <tr><td>PVE Damage (Non-Boss)</td><td>+PVEDMG-NB</td><td>Bonus damage to regular mobs</td><td>+10%</td><td>+30%</td></tr>
+                        <tr><td>PVE Damage (Boss)</td><td>+PVEDMG-B</td><td>Bonus damage to boss monsters</td><td>+5%</td><td>+20%</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>🔵 Defensive Options (12)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Special Option</th>
+                            <th>Abbr</th>
+                            <th>Effect Description</th>
+                            <th>Min</th>
+                            <th>Max</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Physical Defense</td><td>+PDEF</td><td>Reduces physical damage taken</td><td>+20</td><td>+100</td></tr>
+                        <tr><td>Magic Defense</td><td>+MDEF</td><td>Reduces magic damage taken</td><td>+20</td><td>+100</td></tr>
+                        <tr><td>Evasion</td><td>+EVA</td><td>Chance to dodge attacks</td><td>+10</td><td>+50</td></tr>
+                        <tr><td>Block Rate</td><td>+BLOCK%</td><td>Chance to block (shield only)</td><td>+3%</td><td>+10%</td></tr>
+                        <tr><td>Block Value</td><td>+BVAL</td><td>Damage reduction when blocking</td><td>+5%</td><td>+15%</td></tr>
+                        <tr><td>Global Defense</td><td>+GDEF</td><td>Bonus to both PDEF & MDEF</td><td>+3%</td><td>+10%</td></tr>
+                        <tr><td>Damage Reduction</td><td>+DMG-RED</td><td>Flat damage reduction percentage</td><td>+2%</td><td>+8%</td></tr>
+                        <tr><td>Elemental Resistance</td><td>+RES-F</td><td>Reduces Fire/Water/Wind/Earth damage taken</td><td>+5%</td><td>+20%</td></tr>
+                        <tr><td>Status Resistance</td><td>+STATRES</td><td>Reduces CC duration & chance</td><td>+5%</td><td>+20%</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>🟡 Utility Options (10)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Special Option</th>
+                            <th>Abbr</th>
+                            <th>Effect Description</th>
+                            <th>Min</th>
+                            <th>Max</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Accuracy</td><td>+ACC</td><td>Increases hit chance</td><td>+10</td><td>+50</td></tr>
+                        <tr><td>Movement Speed</td><td>+MOVSPD</td><td>Increases movement velocity</td><td>+5%</td><td>+15%</td></tr>
+                        <tr><td>Cast Speed</td><td>+CASTSPD</td><td>Reduces spell cast time</td><td>+5%</td><td>+20%</td></tr>
+                        <tr><td>Cooldown Reduction</td><td>+CDR</td><td>Reduces skill cooldown</td><td>+3%</td><td>+15%</td></tr>
+                        <tr><td>Stealth</td><td>+STEALTH</td><td>Reduces detection range</td><td>+10</td><td>+40</td></tr>
+                        <tr><td>Perception</td><td>+PERCEP</td><td>Detects stealth units</td><td>+10</td><td>+40</td></tr>
+                        <tr><td>All Stats</td><td>+ALL</td><td>Bonus to STR/DEX/INT/STA</td><td>+2</td><td>+10</td></tr>
+                        <tr><td>Strength</td><td>+STR</td><td>Increases physical power</td><td>+5</td><td>+25</td></tr>
+                        <tr><td>Dexterity</td><td>+DEX</td><td>Increases accuracy & evasion</td><td>+5</td><td>+25</td></tr>
+                        <tr><td>Intelligence</td><td>+INT</td><td>Increases magic power & FP Pool</td><td>+5</td><td>+25</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>🟢 Sustain Options (8)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Special Option</th>
+                            <th>Abbr</th>
+                            <th>Effect Description</th>
+                            <th>Min</th>
+                            <th>Max</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Life Steal</td><td>+VAMP</td><td>Heal from damage dealt</td><td>+2%</td><td>+8%</td></tr>
+                        <tr><td>HP Regeneration</td><td>+HPREGEN</td><td>Passive HP recovery per tick</td><td>+10</td><td>+50</td></tr>
+                        <tr><td>FP Regeneration</td><td>+FPREGEN</td><td>Passive FP recovery per tick</td><td>+5</td><td>+25</td></tr>
+                        <tr><td>Heal Efficiency</td><td>+HEALEFF</td><td>Bonus healing received</td><td>+5%</td><td>+20%</td></tr>
+                        <tr><td>Heal Power</td><td>+HEALPOW</td><td>Bonus healing done</td><td>+5%</td><td>+25%</td></tr>
+                        <tr><td>Max HP</td><td>+MAXHP</td><td>Increases maximum HP</td><td>+50</td><td>+250</td></tr>
+                        <tr><td>Max FP</td><td>+MAXFP</td><td>Increases maximum FP</td><td>+30</td><td>+150</td></tr>
+                        <tr><td>Stamina</td><td>+STA</td><td>Increases HP & defense</td><td>+5</td><td>+25</td></tr>
+                    </tbody>
+                </table>
+                
+                <div class="info-box">
+                    <p><strong>Total: 45 Special Options</strong> across 4 categories - Randomly assigned based on item rarity (see distribution rules above).</p>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>⚔️ Weapon Base Stats (Level 50)</h2>
+                
+                <p><em>All weapon tables show stats for each rarity tier. Special options are rolled randomly based on rarity.</em></p>
+
+                <h3>Knife (1-Handed - Can use with Shield)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Rarity</th>
+                            <th>Min DMG</th>
+                            <th>Max DMG</th>
+                            <th>Speed</th>
+                            <th>DPS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="rarity-normal">Normal</td>
+                            <td>65</td>
+                            <td>95</td>
+                            <td>1.4</td>
+                            <td>57</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-uncommon">Uncommon</td>
+                            <td>75</td>
+                            <td>109</td>
+                            <td>1.4</td>
+                            <td>66</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-rare">Rare</td>
+                            <td>88</td>
+                            <td>128</td>
+                            <td>1.4</td>
+                            <td>77</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-epic">Epic</td>
+                            <td>104</td>
+                            <td>152</td>
+                            <td>1.4</td>
+                            <td>91</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-legendary">Legendary</td>
+                            <td>130</td>
+                            <td>190</td>
+                            <td>1.4</td>
+                            <td>114</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-mythic">Mythic</td>
+                            <td>163</td>
+                            <td>238</td>
+                            <td>1.4</td>
+                            <td>143</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Sword (2-Handed)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Rarity</th>
+                            <th>Min DMG</th>
+                            <th>Max DMG</th>
+                            <th>Speed</th>
+                            <th>DPS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="rarity-normal">Normal</td>
+                            <td>145</td>
+                            <td>210</td>
+                            <td>0.9</td>
+                            <td>197</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-uncommon">Uncommon</td>
+                            <td>167</td>
+                            <td>242</td>
+                            <td>0.9</td>
+                            <td>227</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-rare">Rare</td>
+                            <td>196</td>
+                            <td>284</td>
+                            <td>0.9</td>
+                            <td>267</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-epic">Epic</td>
+                            <td>232</td>
+                            <td>336</td>
+                            <td>0.9</td>
+                            <td>316</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-legendary">Legendary</td>
+                            <td>290</td>
+                            <td>420</td>
+                            <td>0.9</td>
+                            <td>394</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-mythic">Mythic</td>
+                            <td>363</td>
+                            <td>525</td>
+                            <td>0.9</td>
+                            <td>493</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Spear (2-Handed)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Rarity</th>
+                            <th>Min DMG</th>
+                            <th>Max DMG</th>
+                            <th>Speed</th>
+                            <th>DPS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="rarity-normal">Normal</td>
+                            <td>130</td>
+                            <td>195</td>
+                            <td>1.0</td>
+                            <td>163</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-uncommon">Uncommon</td>
+                            <td>150</td>
+                            <td>224</td>
+                            <td>1.0</td>
+                            <td>187</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-rare">Rare</td>
+                            <td>176</td>
+                            <td>263</td>
+                            <td>1.0</td>
+                            <td>220</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-epic">Epic</td>
+                            <td>208</td>
+                            <td>312</td>
+                            <td>1.0</td>
+                            <td>260</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-legendary">Legendary</td>
+                            <td>260</td>
+                            <td>390</td>
+                            <td>1.0</td>
+                            <td>325</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-mythic">Mythic</td>
+                            <td>325</td>
+                            <td>488</td>
+                            <td>1.0</td>
+                            <td>406</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Staff (2-Handed - Bellato & Cora Only)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Rarity</th>
+                            <th>Min DMG</th>
+                            <th>Max DMG</th>
+                            <th>Speed</th>
+                            <th>DPS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="rarity-normal">Normal</td>
+                            <td>95</td>
+                            <td>165</td>
+                            <td>1.0</td>
+                            <td>130</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-uncommon">Uncommon</td>
+                            <td>109</td>
+                            <td>190</td>
+                            <td>1.0</td>
+                            <td>150</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-rare">Rare</td>
+                            <td>128</td>
+                            <td>223</td>
+                            <td>1.0</td>
+                            <td>176</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-epic">Epic</td>
+                            <td>152</td>
+                            <td>264</td>
+                            <td>1.0</td>
+                            <td>208</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-legendary">Legendary</td>
+                            <td>190</td>
+                            <td>330</td>
+                            <td>1.0</td>
+                            <td>260</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-mythic">Mythic</td>
+                            <td>238</td>
+                            <td>413</td>
+                            <td>1.0</td>
+                            <td>326</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Bow (2-Handed)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Rarity</th>
+                            <th>Min DMG</th>
+                            <th>Max DMG</th>
+                            <th>Speed</th>
+                            <th>DPS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="rarity-normal">Normal</td>
+                            <td>75</td>
+                            <td>135</td>
+                            <td>1.1</td>
+                            <td>95</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-uncommon">Uncommon</td>
+                            <td>86</td>
+                            <td>155</td>
+                            <td>1.1</td>
+                            <td>110</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-rare">Rare</td>
+                            <td>101</td>
+                            <td>182</td>
+                            <td>1.1</td>
+                            <td>129</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-epic">Epic</td>
+                            <td>120</td>
+                            <td>216</td>
+                            <td>1.1</td>
+                            <td>153</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-legendary">Legendary</td>
+                            <td>150</td>
+                            <td>270</td>
+                            <td>1.1</td>
+                            <td>191</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-mythic">Mythic</td>
+                            <td>188</td>
+                            <td>338</td>
+                            <td>1.1</td>
+                            <td>239</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Gun (2-Handed)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Rarity</th>
+                            <th>Min DMG</th>
+                            <th>Max DMG</th>
+                            <th>Speed</th>
+                            <th>DPS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="rarity-normal">Normal</td>
+                            <td>50</td>
+                            <td>85</td>
+                            <td>1.9</td>
+                            <td>128</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-uncommon">Uncommon</td>
+                            <td>58</td>
+                            <td>98</td>
+                            <td>1.9</td>
+                            <td>148</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-rare">Rare</td>
+                            <td>68</td>
+                            <td>115</td>
+                            <td>1.9</td>
+                            <td>174</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-epic">Epic</td>
+                            <td>80</td>
+                            <td>136</td>
+                            <td>1.9</td>
+                            <td>205</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-legendary">Legendary</td>
+                            <td>100</td>
+                            <td>170</td>
+                            <td>1.9</td>
+                            <td>257</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-mythic">Mythic</td>
+                            <td>125</td>
+                            <td>213</td>
+                            <td>1.9</td>
+                            <td>321</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Launcher (2-Handed - Accretia Only)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Rarity</th>
+                            <th>Min DMG</th>
+                            <th>Max DMG</th>
+                            <th>Speed</th>
+                            <th>DPS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="rarity-normal">Normal</td>
+                            <td>190</td>
+                            <td>285</td>
+                            <td>0.6</td>
+                            <td>396</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-uncommon">Uncommon</td>
+                            <td>219</td>
+                            <td>328</td>
+                            <td>0.6</td>
+                            <td>456</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-rare">Rare</td>
+                            <td>257</td>
+                            <td>385</td>
+                            <td>0.6</td>
+                            <td>535</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-epic">Epic</td>
+                            <td>304</td>
+                            <td>456</td>
+                            <td>0.6</td>
+                            <td>633</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-legendary">Legendary</td>
+                            <td>380</td>
+                            <td>570</td>
+                            <td>0.6</td>
+                            <td>792</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-mythic">Mythic</td>
+                            <td>475</td>
+                            <td>713</td>
+                            <td>0.6</td>
+                            <td>989</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Shield (Left Hand Only - Use with Knife)</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Rarity</th>
+                            <th>Defense</th>
+                            <th>Block Chance</th>
+                            <th>Block Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="rarity-normal">Normal</td>
+                            <td>+50 Armor</td>
+                            <td>15%</td>
+                            <td>50-100</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-uncommon">Uncommon</td>
+                            <td>+75 Armor</td>
+                            <td>20%</td>
+                            <td>75-125</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-rare">Rare</td>
+                            <td>+110 Armor</td>
+                            <td>25%</td>
+                            <td>100-175</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-epic">Epic</td>
+                            <td>+165 Armor</td>
+                            <td>30%</td>
+                            <td>150-250</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-legendary">Legendary</td>
+                            <td>+250 Armor</td>
+                            <td>35%</td>
+                            <td>200-350</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-mythic">Mythic</td>
+                            <td>+375 Armor</td>
+                            <td>40%</td>
+                            <td>300-500</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="content-section">
+                <h2>💎 Enhancement System</h2>
+                
+                <div class="info-box">
+                    <p>Items can be enhanced from +0 to +10, with each level providing cumulative bonuses based on rarity tier.</p>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Enhancement Level</th>
+                            <th>Success Rate</th>
+                            <th>Cost (Gold)</th>
+                            <th>Materials Required</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>+0 → +1</td>
+                            <td>100%</td>
+                            <td>100</td>
+                            <td>1x Enhancement Stone</td>
+                        </tr>
+                        <tr>
+                            <td>+1 → +2</td>
+                            <td>95%</td>
+                            <td>250</td>
+                            <td>2x Enhancement Stone</td>
+                        </tr>
+                        <tr>
+                            <td>+2 → +3</td>
+                            <td>90%</td>
+                            <td>500</td>
+                            <td>3x Enhancement Stone</td>
+                        </tr>
+                        <tr>
+                            <td>+3 → +4</td>
+                            <td>80%</td>
+                            <td>1,000</td>
+                            <td>5x Enhancement Stone</td>
+                        </tr>
+                        <tr>
+                            <td>+4 → +5</td>
+                            <td>70%</td>
+                            <td>2,500</td>
+                            <td>8x Enhancement Stone</td>
+                        </tr>
+                        <tr>
+                            <td>+5 → +6</td>
+                            <td>60%</td>
+                            <td>5,000</td>
+                            <td>12x Enhanced Stone</td>
+                        </tr>
+                        <tr>
+                            <td>+6 → +7</td>
+                            <td>45%</td>
+                            <td>10,000</td>
+                            <td>20x Enhanced Stone</td>
+                        </tr>
+                        <tr>
+                            <td>+7 → +8</td>
+                            <td>30%</td>
+                            <td>25,000</td>
+                            <td>35x Superior Stone</td>
+                        </tr>
+                        <tr>
+                            <td>+8 → +9</td>
+                            <td>20%</td>
+                            <td>50,000</td>
+                            <td>50x Superior Stone</td>
+                        </tr>
+                        <tr>
+                            <td>+9 → +10</td>
+                            <td>10%</td>
+                            <td>100,000</td>
+                            <td>100x Legendary Stone</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="example-box">
+                    <h4>📊 Enhancement Examples</h4>
+                    
+                    <p><strong>Normal Sword +5:</strong></p>
+                    <p>Base: 145-210 | Enhancement: 5 × 5% = +25%</p>
+                    <p>Final: 145 × 1.25 = <span class="highlight">181</span> | 210 × 1.25 = <span class="highlight">263</span></p>
+                    
+                    <p><strong>Epic Sword +5:</strong></p>
+                    <p>Base: 145-210 | Rarity: 1.60x | Enhancement: 5 × 15% = +75%</p>
+                    <p>Final: 145 × 1.60 × 1.75 = <span class="highlight">406</span> | 210 × 1.60 × 1.75 = <span class="highlight">588</span></p>
+                    
+                    <p><strong>Mythic Sword +10:</strong></p>
+                    <p>Base: 145-210 | Rarity: 2.5x | Enhancement: 10 × 25% = +250%</p>
+                    <p>Final: 145 × 2.5 × 3.5 = <span class="highlight">1,269</span> | 210 × 2.5 × 3.5 = <span class="highlight">1,838</span></p>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>📊 Drop Rate Mechanics</h2>
+                
+                <div class="formula-box">
+                    <h3>Monster Drop Formula</h3>
+                    <div class="formula">
+                        Base_Drop_Rate × Monster_Level_Modifier × Player_Luck_Stat × Boss_Multiplier
+                    </div>
+                    
+                    <h4>Level Modifiers:</h4>
+                    <ul>
+                        <li>Same Level: 1.0x</li>
+                        <li>+1-5 Levels Higher: 1.2x</li>
+                        <li>+6-10 Levels Higher: 1.5x</li>
+                        <li>+11+ Levels Higher: 2.0x</li>
+                        <li>Boss Monsters: 3.0x base multiplier</li>
+                        <li>World Boss: 5.0x base multiplier</li>
+                    </ul>
+                </div>
+
+                <h3>Rarity Drop Rates by Monster Type</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Rarity</th>
+                            <th>Normal Mob</th>
+                            <th>Elite Mob</th>
+                            <th>Mini Boss</th>
+                            <th>Boss</th>
+                            <th>World Boss</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="rarity-normal">Normal</td>
+                            <td>60%</td>
+                            <td>40%</td>
+                            <td>20%</td>
+                            <td>5%</td>
+                            <td>0%</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-uncommon">Uncommon</td>
+                            <td>25%</td>
+                            <td>35%</td>
+                            <td>30%</td>
+                            <td>20%</td>
+                            <td>10%</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-rare">Rare</td>
+                            <td>10%</td>
+                            <td>18%</td>
+                            <td>30%</td>
+                            <td>35%</td>
+                            <td>20%</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-epic">Epic</td>
+                            <td>3.5%</td>
+                            <td>5.5%</td>
+                            <td>15%</td>
+                            <td>25%</td>
+                            <td>35%</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-legendary">Legendary</td>
+                            <td>0.5%</td>
+                            <td>0.5%</td>
+                            <td>4.5%</td>
+                            <td>14%</td>
+                            <td>30%</td>
+                        </tr>
+                        <tr>
+                            <td class="rarity-mythic">Mythic</td>
+                            <td>0.05%</td>
+                            <td>0.05%</td>
+                            <td>0.5%</td>
+                            <td>1%</td>
+                            <td>5%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="page-navigation">
+                <a href="17-full-stats-overview.html" class="nav-btn prev">← 17: Full Stats Overview</a>
+                <a href="index.html" class="nav-btn home">🏠 Home</a>
+                <a href="index.html" class="nav-btn next">20: Skill Information →</a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

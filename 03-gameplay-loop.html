@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>03 - Core Gameplay Loop | Game Design Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"><span class="logo">⚔️</span><h2>Game Design Doc</h2></a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">PART A: GAME DESIGN</div>
+                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept Overview</a>
+                    <a href="02-high-concept.html" class="nav-link"><span class="icon">💡</span> High Concept</a>
+                    <a href="03-gameplay-loop.html" class="nav-link active"><span class="icon">🔄</span> Gameplay Loop</a>
+                    <a href="04-core-mechanics.html" class="nav-link"><span class="icon">🎮</span> Core Mechanics</a>
+                    <a href="05-character-creation.html" class="nav-link"><span class="icon">👤</span> Character Creation</a>
+                    <a href="06-class-system.html" class="nav-link"><span class="icon">⚔️</span> Class System</a>
+                    <a href="07-pvp-systems.html" class="nav-link"><span class="icon">🏆</span> PvP Systems</a>
+                    <a href="08-economy-system.html" class="nav-link"><span class="icon">💰</span> Economy System</a>
+                    <a href="09-social-features.html" class="nav-link"><span class="icon">👥</span> Social Features</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART B: STATS & FORMULA</div>
+                    <a href="10-base-values.html" class="nav-link"><span class="icon">📊</span> Base Values</a>
+                    <a href="11-offensive-stats.html" class="nav-link"><span class="icon">⚡</span> Offensive Stats</a>
+                    <a href="12-defensive-stats.html" class="nav-link"><span class="icon">🛡️</span> Defensive Stats</a>
+                    <a href="13-utility-stats.html" class="nav-link"><span class="icon">🔧</span> Utility Stats</a>
+                    <a href="14-sustain-stats.html" class="nav-link"><span class="icon">❤️</span> Sustain Stats</a>
+                    <a href="15-economy-stats.html" class="nav-link"><span class="icon">📈</span> Economy Stats</a>
+                    <a href="17-full-stats-overview.html" class="nav-link"><span class="icon">📖</span> Full Stats Overview</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART C: DATABASE</div>
+                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster Information</a>
+                    <a href="19-item-information.html" class="nav-link"><span class="icon">🎒</span> Item Information</a>
+                    <a href="20-skill-information.html" class="nav-link"><span class="icon">✨</span> Skill Information</a>
+                    <a href="21-class-tree.html" class="nav-link"><span class="icon">🌳</span> Class Tree Information</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content-page">
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a><span>/</span><span>Gameplay Loop</span>
+                </div>
+                <h1><span class="icon">🔄</span> Core Gameplay Loop</h1>
+                <p class="description">Siklus utama aktivitas pemain yang membuat game engaging dan rewarding.</p>
+            </div>
+
+            <!-- Main Loop -->
+            <section class="content-section">
+                <h2>Primary Gameplay Loop</h2>
+                <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 40px; text-align: center; margin: 30px 0;">
+                    <div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 15px;">
+                        <div style="background: linear-gradient(135deg, #1E3A5F, #2E5077); padding: 20px 25px; border-radius: 12px;">
+                            <div style="font-size: 2rem;">🗺️</div>
+                            <div style="font-weight: 600; margin-top: 8px;">EXPLORE</div>
+                        </div>
+                        <div style="font-size: 1.5rem; color: #00D4FF;">→</div>
+                        <div style="background: linear-gradient(135deg, #1E3A5F, #2E5077); padding: 20px 25px; border-radius: 12px;">
+                            <div style="font-size: 2rem;">📜</div>
+                            <div style="font-weight: 600; margin-top: 8px;">QUEST</div>
+                        </div>
+                        <div style="font-size: 1.5rem; color: #00D4FF;">→</div>
+                        <div style="background: linear-gradient(135deg, #1E3A5F, #2E5077); padding: 20px 25px; border-radius: 12px;">
+                            <div style="font-size: 2rem;">⚔️</div>
+                            <div style="font-weight: 600; margin-top: 8px;">FIGHT</div>
+                        </div>
+                        <div style="font-size: 1.5rem; color: #00D4FF;">→</div>
+                        <div style="background: linear-gradient(135deg, #1E3A5F, #2E5077); padding: 20px 25px; border-radius: 12px;">
+                            <div style="font-size: 2rem;">💎</div>
+                            <div style="font-weight: 600; margin-top: 8px;">COLLECT</div>
+                        </div>
+                        <div style="font-size: 1.5rem; color: #00D4FF;">→</div>
+                        <div style="background: linear-gradient(135deg, #4A90D9, #00D4FF); padding: 20px 25px; border-radius: 12px;">
+                            <div style="font-size: 2rem;">⬆️</div>
+                            <div style="font-weight: 600; margin-top: 8px; color: #0a0a0f;">UPGRADE</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 25px; font-size: 2.5rem; color: #00D4FF;">↻</div>
+                    <div style="color: #606070; font-size: 0.9rem;">REPEAT</div>
+                </div>
+            </section>
+
+            <!-- Phase Details -->
+            <section class="content-section">
+                <h2>Phase Details</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Phase</th>
+                                <th>Activities</th>
+                                <th>Rewards</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>🗺️ EXPLORE</strong></td>
+                                <td>Discover areas, activate waypoints, find NPCs</td>
+                                <td>Map unlock, Fast travel, Achievements</td>
+                                <td>10-20%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>📜 QUEST</strong></td>
+                                <td>Main story, Daily quests, Race missions</td>
+                                <td>EXP, Gold, Items, CP</td>
+                                <td>20-30%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>⚔️ FIGHT</strong></td>
+                                <td>PvE grinding, PvP battles, Chip War</td>
+                                <td>EXP, Loot, Honor Points</td>
+                                <td>30-40%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>💎 COLLECT</strong></td>
+                                <td>Loot items, Farm materials, Mine resources</td>
+                                <td>Equipment, Materials, Currency</td>
+                                <td>10-15%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>⬆️ UPGRADE</strong></td>
+                                <td>Enhance gear, Level skills, Craft items</td>
+                                <td>Stronger character, New abilities</td>
+                                <td>10-15%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Quest Types -->
+            <section class="content-section">
+                <h2>Quest System</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Quest Type</th>
+                                <th>Description</th>
+                                <th>Reset</th>
+                                <th>Rewards</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Main Story</strong></td>
+                                <td>Cerita utama, unlock fitur</td>
+                                <td>One-time</td>
+                                <td>High EXP, Equipment</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Side Quest</strong></td>
+                                <td>Quest optional bonus</td>
+                                <td>One-time</td>
+                                <td>Medium EXP, Gold</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Daily Quest</strong></td>
+                                <td>Reset setiap hari</td>
+                                <td>Daily</td>
+                                <td>EXP, Daily Tokens</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Weekly Quest</strong></td>
+                                <td>Reset setiap minggu</td>
+                                <td>Weekly</td>
+                                <td>Premium rewards</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Race Mission</strong></td>
+                                <td>Kontribusi untuk ras</td>
+                                <td>Repeatable</td>
+                                <td>CP (Contribution)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Guild Quest</strong></td>
+                                <td>Quest untuk guild</td>
+                                <td>Daily</td>
+                                <td>Guild EXP, Rewards</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Combat Types -->
+            <section class="content-section">
+                <h2>Combat Activities</h2>
+                
+                <div class="stat-grid" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="stat-card" style="text-align: left; padding: 25px;">
+                        <h4 style="color: var(--accent); margin-bottom: 15px;">⚔️ PvE Content</h4>
+                        <ul style="padding-left: 20px;">
+                            <li>Field monster grinding</li>
+                            <li>Elite monster hunting</li>
+                            <li>Dungeon instances</li>
+                            <li>World boss raids</li>
+                            <li>Mining zone defense</li>
+                        </ul>
+                    </div>
+                    <div class="stat-card" style="text-align: left; padding: 25px;">
+                        <h4 style="color: var(--danger); margin-bottom: 15px;">🏆 PvP Content</h4>
+                        <ul style="padding-left: 20px;">
+                            <li>Open world PvP</li>
+                            <li>Chip War (scheduled)</li>
+                            <li>Guild vs Guild</li>
+                            <li>1v1 Arena duels</li>
+                            <li>Battleground matches</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progression Path -->
+            <section class="content-section">
+                <h2>Progression Milestones</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Level</th>
+                                <th>Content Unlocked</th>
+                                <th>Area</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1-10</strong></td>
+                                <td>Tutorial, Basic skills, First equipment</td>
+                                <td>Starting Zone</td>
+                            </tr>
+                            <tr>
+                                <td><strong>11-20</strong></td>
+                                <td>Party system, First dungeon, Trade</td>
+                                <td>Outskirts</td>
+                            </tr>
+                            <tr>
+                                <td><strong>21-30</strong></td>
+                                <td>Class advancement, PvP enabled, Guild join</td>
+                                <td>Neutral Zone</td>
+                            </tr>
+                            <tr>
+                                <td><strong>31-40</strong></td>
+                                <td>Chip War access, MAU/Animus, Upgrade system</td>
+                                <td>Border Area</td>
+                            </tr>
+                            <tr>
+                                <td><strong>41-50</strong></td>
+                                <td>End-game dungeons, Hora equipment</td>
+                                <td>Crag Mine</td>
+                            </tr>
+                            <tr>
+                                <td><strong>51-60</strong></td>
+                                <td>Raid bosses, Legendary gear, Archon eligibility</td>
+                                <td>Elite Zones</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Session Design -->
+            <section class="content-section">
+                <h2>Session Design</h2>
+                
+                <div class="info-box info">
+                    <div class="info-box-title">🎮 Casual Session (30 min)</div>
+                    <p>Daily quests → Quick grinding → Logout dengan progress yang terasa</p>
+                </div>
+                
+                <div class="info-box warning">
+                    <div class="info-box-title">⚔️ Standard Session (1-2 hours)</div>
+                    <p>Daily quests → Dungeon run → Material farming → Equipment upgrade</p>
+                </div>
+                
+                <div class="info-box success">
+                    <div class="info-box-title">🏆 Hardcore Session (3+ hours)</div>
+                    <p>All dailies → Chip War participation → Guild activities → Boss hunting → Teorycrafting</p>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <nav class="page-nav">
+                <a href="02-high-concept.html" class="prev">
+                    <span>←</span>
+                    <div><div class="nav-label">Previous</div><div class="nav-title">High Concept</div></div>
+                </a>
+                <a href="04-core-mechanics.html" class="next">
+                    <div><div class="nav-label">Next</div><div class="nav-title">Core Mechanics</div></div>
+                    <span>→</span>
+                </a>
+            </nav>
+        </main>
+    </div>
+</body>
+</html>

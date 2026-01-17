@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17 - Full Stats Overview | Game Design Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"><span class="logo">⚔️</span><h2>Game Design Doc</h2></a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">PART A: GAME DESIGN</div>
+                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept Overview</a>
+                    <a href="02-high-concept.html" class="nav-link"><span class="icon">💡</span> High Concept</a>
+                    <a href="03-gameplay-loop.html" class="nav-link"><span class="icon">🔄</span> Gameplay Loop</a>
+                    <a href="04-core-mechanics.html" class="nav-link"><span class="icon">🎮</span> Core Mechanics</a>
+                    <a href="05-character-creation.html" class="nav-link"><span class="icon">👤</span> Character Creation</a>
+                    <a href="06-class-system.html" class="nav-link"><span class="icon">⚔️</span> Class System</a>
+                    <a href="07-pvp-systems.html" class="nav-link"><span class="icon">🏆</span> PvP Systems</a>
+                    <a href="08-economy-system.html" class="nav-link"><span class="icon">💰</span> Economy System</a>
+                    <a href="09-social-features.html" class="nav-link"><span class="icon">👥</span> Social Features</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART B: STATS & FORMULA</div>
+                    <a href="10-base-values.html" class="nav-link"><span class="icon">📊</span> Base Values</a>
+                    <a href="11-offensive-stats.html" class="nav-link"><span class="icon">⚡</span> Offensive Stats</a>
+                    <a href="12-defensive-stats.html" class="nav-link"><span class="icon">🛡️</span> Defensive Stats</a>
+                    <a href="13-utility-stats.html" class="nav-link"><span class="icon">🔧</span> Utility Stats</a>
+                    <a href="14-sustain-stats.html" class="nav-link"><span class="icon">❤️</span> Sustain Stats</a>
+                    <a href="15-economy-stats.html" class="nav-link"><span class="icon">📈</span> Economy Stats</a>
+                    <a href="16-damage-calculation.html" class="nav-link"><span class="icon">🎯</span> Damage Calculation</a>
+                    <a href="17-full-stats-overview.html" class="nav-link active"><span class="icon">📖</span> Full Stats Overview</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART C: DATABASE</div>
+                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster Information</a>
+                    <a href="19-item-information.html" class="nav-link"><span class="icon">🎒</span> Item Information</a>
+                    <a href="20-skill-information.html" class="nav-link"><span class="icon">✨</span> Skill Information</a>
+                    <a href="21-class-tree.html" class="nav-link"><span class="icon">🌳</span> Class Tree Information</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content-page">
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a><span>/</span><span>Full Stats Overview</span>
+                </div>
+                <h1><span class="icon">📖</span> Full Stats Overview</h1>
+                <p class="description">Referensi lengkap untuk semua stat dalam game, termasuk abbreviations, effects, dan detail kalkulasi.</p>
+            </div>
+
+            <!-- Primary Attributes -->
+            <section class="content-section">
+                <h2>💪 Primary Attributes</h2>
+                <p>Atribut dasar yang mempengaruhi semua derived stats karakter.</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stat Name</th>
+                                <th>Abbr</th>
+                                <th>Effects</th>
+                                <th>Conversion Formula</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>💪 Strength</strong></td>
+                                <td>STR</td>
+                                <td>Physical Attack, Accuracy</td>
+                                <td>1 STR = +2 PATK<br>1 STR = +1 Accuracy</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🎯 Dexterity</strong></td>
+                                <td>DEX</td>
+                                <td>Evasion, Critical Rate</td>
+                                <td>1 DEX = +0.5 Evasion<br>1 DEX = +0.05% Crit Rate</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🧠 Intelligence</strong></td>
+                                <td>INT</td>
+                                <td>Magic Attack, FP Pool, Magic Defense</td>
+                                <td>1 INT = +3 MATK<br>1 INT = +5 FP<br>1 INT = +0.4 MDEF</td>
+                            </tr>
+                            <tr>
+                                <td><strong>❤️ Stamina</strong></td>
+                                <td>STA</td>
+                                <td>HP Pool, HP Regen, Physical Defense</td>
+                                <td>1 STA = +10 HP<br>1 STA = +0.5 HP Regen<br>1 STA = +0.3 PDEF</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Offensive Stats -->
+            <section class="content-section">
+                <h2>⚔️ Offensive Stats</h2>
+                <p>Stats yang mempengaruhi damage output karakter.</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stat Name</th>
+                                <th>Abbr</th>
+                                <th>Description</th>
+                                <th>Source</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Physical Attack</strong></td>
+                                <td>PATK</td>
+                                <td>Base damage untuk melee dan ranged attacks</td>
+                                <td>STR, Weapon, Equipment</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Magic Attack</strong></td>
+                                <td>MATK</td>
+                                <td>Base damage untuk magic attacks (4 elements: Fire, Water, Earth, Wind)</td>
+                                <td>INT, Staff, Equipment</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Critical Rate</strong></td>
+                                <td>CRIT</td>
+                                <td>Chance untuk critical hit (Base: 3%)</td>
+                                <td>DEX, Equipment, Buffs</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Critical Damage</strong></td>
+                                <td>CDMG</td>
+                                <td>Multiplier untuk critical hits (Base: 150%)</td>
+                                <td>Equipment, Passives</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Accuracy</strong></td>
+                                <td>ACC</td>
+                                <td>Chance to hit target (Base: 100)</td>
+                                <td>STR, Equipment, Level</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Attack Speed</strong></td>
+                                <td>ASPD</td>
+                                <td>Attack frequency multiplier (Base: 1.0)</td>
+                                <td>Weapon type, Equipment, Buffs</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Armor Penetration</strong></td>
+                                <td>ARPEN</td>
+                                <td>% enemy PDEF ignored</td>
+                                <td>Equipment, Skills</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Magic Penetration</strong></td>
+                                <td>MPEN</td>
+                                <td>% enemy MDEF ignored</td>
+                                <td>Equipment, Skills</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Global Attack</strong></td>
+                                <td>GATK</td>
+                                <td>% bonus to BOTH PATK & MATK</td>
+                                <td>Race passive (Cora), Equipment, Buffs</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Defensive Stats -->
+            <section class="content-section">
+                <h2>🛡️ Defensive Stats</h2>
+                <p>Stats yang mengurangi damage received.</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stat Name</th>
+                                <th>Abbr</th>
+                                <th>Description</th>
+                                <th>Source</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Physical Defense</strong></td>
+                                <td>PDEF</td>
+                                <td>Reduces physical damage received (varies by armor type)</td>
+                                <td>STA, Armor, Shield</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Magic Defense</strong></td>
+                                <td>MDEF</td>
+                                <td>Reduces magic damage received</td>
+                                <td>INT, Armor, Accessories</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Global Defense</strong></td>
+                                <td>GDEF</td>
+                                <td>% bonus to BOTH PDEF & MDEF</td>
+                                <td>Race passive (Accretia, Bellato), Equipment, Buffs</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Evasion</strong></td>
+                                <td>EVA</td>
+                                <td>Chance to dodge attacks (Base: 30)</td>
+                                <td>DEX, Armor type, Buffs</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Block Rate</strong></td>
+                                <td>BLOCK</td>
+                                <td>Chance to block with shield (Shield: +10%)</td>
+                                <td>Shield only (Buckler)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Block Value</strong></td>
+                                <td>BVAL</td>
+                                <td>Damage reduction when block succeeds (10%)</td>
+                                <td>Shield only</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Damage Reduction</strong></td>
+                                <td>DMG RED</td>
+                                <td>Flat % damage reduction from all sources</td>
+                                <td>Defense formula, Buffs</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Armor Type Defense Values</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Armor Type</th>
+                                <th>PDEF (Lv50)</th>
+                                <th>MDEF (Lv50)</th>
+                                <th>Used By</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Warrior Armor</strong></td>
+                                <td>280</td>
+                                <td>85</td>
+                                <td>Warrior class</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Launcher Armor</strong></td>
+                                <td>225</td>
+                                <td>115</td>
+                                <td>Ranger (Launcher - Accretia only)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ranger Armor</strong></td>
+                                <td>165</td>
+                                <td>145</td>
+                                <td>Ranger (Bow/Gun)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Force Armor</strong></td>
+                                <td>95</td>
+                                <td>215</td>
+                                <td>Spiritualist class</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Sustain Stats -->
+            <section class="content-section">
+                <h2>❤️ Sustain Stats</h2>
+                <p>Stats yang berhubungan dengan resource pools dan regeneration.</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stat Name</th>
+                                <th>Abbr</th>
+                                <th>Description</th>
+                                <th>Source</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Health Points</strong></td>
+                                <td>HP</td>
+                                <td>Total health pool</td>
+                                <td>STA, Level, Class mods</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Force Points</strong></td>
+                                <td>FP</td>
+                                <td>Skill/ability resource pool</td>
+                                <td>INT, Level, Class mods</td>
+                            </tr>
+                            <tr>
+                                <td><strong>HP Regeneration</strong></td>
+                                <td>HP REGEN</td>
+                                <td>HP restored per 5 seconds</td>
+                                <td>STA, Equipment, Potions</td>
+                            </tr>
+                            <tr>
+                                <td><strong>FP Regeneration</strong></td>
+                                <td>FP REGEN</td>
+                                <td>FP restored per 5 seconds</td>
+                                <td>Base rate, Equipment, Potions</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Lifesteal</strong></td>
+                                <td>LS</td>
+                                <td>% damage converted to HP</td>
+                                <td>Equipment, Skills</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Utility Stats -->
+            <section class="content-section">
+                <h2>🔧 Utility Stats</h2>
+                <p>Stats yang mempengaruhi movement dan utility.</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stat Name</th>
+                                <th>Abbr</th>
+                                <th>Description</th>
+                                <th>Source</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Movement Speed</strong></td>
+                                <td>MSPD</td>
+                                <td>Character movement speed (Base: 5.5 m/s)</td>
+                                <td>Equipment, Buffs, Potions</td>
+                            </tr>
+							<tr>
+                                <td><strong>Attack Speed</strong></td>
+                                <td>ASPD</td>
+                                <td>Character Attack speed (Base: 1.0 m/s)</td>
+                                <td>Equipment, Buffs, Potions</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cooldown Reduction</strong></td>
+                                <td>CDR</td>
+                                <td>Reduces skill cooldowns</td>
+                                <td>Equipment, Passives</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cast Speed</strong></td>
+                                <td>CSPD</td>
+                                <td>Reduces spell casting time</td>
+                                <td>Equipment, Buffs</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Status Resistance -->
+            <section class="content-section">
+                <h2>🔰 Status Resistance</h2>
+                <p>Resistance terhadap status effects dan crowd control.</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Status Type</th>
+                                <th>Description</th>
+                                <th>Source of Resistance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Stun Resistance</strong></td>
+                                <td>Reduces stun duration and chance</td>
+                                <td>STA, Equipment, Race passives</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Slow Resistance</strong></td>
+                                <td>Reduces movement slow effectiveness</td>
+                                <td>Equipment, Buffs</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Silence Resistance</strong></td>
+                                <td>Reduces silence duration</td>
+                                <td>Equipment, Spiritualist passives</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Knockback Resistance</strong></td>
+                                <td>Reduces knockback distance</td>
+                                <td>STA, Heavy armor</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box info">
+                    <div class="info-box-title">📊 Status Resistance Formula</div>
+                    <p><strong>Base Resistance:</strong> 0.1% per STA point<br>
+                    <strong>Cap:</strong> 50% reduction maximum<br>
+                    <strong>Effect:</strong> Reduces both duration and application chance</p>
+                </div>
+            </section>
+
+            <!-- Magic Elements -->
+            <section class="content-section">
+                <h2>🔥 Magic Elements</h2>
+                <p>4 elemen magic attack yang ada dalam game.</p>
+
+                <div class="stat-grid" style="grid-template-columns: repeat(4, 1fr);">
+                    <div class="stat-card" style="text-align: center; padding: 25px;">
+                        <div style="font-size: 3rem; margin-bottom: 10px;">🔥</div>
+                        <h4 style="color: #E74C3C; margin-bottom: 10px;">Fire</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary);">High burst damage<br>DoT effects</p>
+                    </div>
+                    <div class="stat-card" style="text-align: center; padding: 25px;">
+                        <div style="font-size: 3rem; margin-bottom: 10px;">💧</div>
+                        <h4 style="color: #3498DB; margin-bottom: 10px;">Water</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary);">Healing boost<br>Slow effects</p>
+                    </div>
+                    <div class="stat-card" style="text-align: center; padding: 25px;">
+                        <div style="font-size: 3rem; margin-bottom: 10px;">🌍</div>
+                        <h4 style="color: #8B4513; margin-bottom: 10px;">Earth</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary);">Defense buff<br>Stun effects</p>
+                    </div>
+                    <div class="stat-card" style="text-align: center; padding: 25px;">
+                        <div style="font-size: 3rem; margin-bottom: 10px;">💨</div>
+                        <h4 style="color: #95A5A6; margin-bottom: 10px;">Wind</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary);">Speed boost<br>Knockback</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Potion Effects -->
+            <section class="content-section">
+                <h2>⚗️ Potion Stats Boost</h2>
+                <p>Potion dapat meningkatkan stats karakter temporarily.</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Potion Type</th>
+                                <th>Stats Boosted</th>
+                                <th>Duration</th>
+                                <th>Stackable</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Strength Potion</strong></td>
+                                <td>+20 STR (Basic) / +40 STR (Advanced)</td>
+                                <td>30 minutes</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dexterity Potion</strong></td>
+                                <td>+20 DEX (Basic) / +40 DEX (Advanced)</td>
+                                <td>30 minutes</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Intelligence Potion</strong></td>
+                                <td>+20 INT (Basic) / +40 INT (Advanced)</td>
+                                <td>30 minutes</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Stamina Potion</strong></td>
+                                <td>+20 STA (Basic) / +40 STA (Advanced)</td>
+                                <td>30 minutes</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Attack Potion</strong></td>
+                                <td>+10% PATK/MATK</td>
+                                <td>30 minutes</td>
+                                <td>Yes (with stat potions)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Defense Potion</strong></td>
+                                <td>+10% PDEF/MDEF</td>
+                                <td>30 minutes</td>
+                                <td>Yes (with stat potions)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Speed Potion</strong></td>
+                                <td>+20% Movement Speed</td>
+                                <td>15 minutes</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Crit Potion</strong></td>
+                                <td>+10% Crit Rate</td>
+                                <td>30 minutes</td>
+                                <td>Yes</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠️ Potion Stacking Rules</div>
+                    <p>• Only ONE stat potion (STR/DEX/INT/STA) can be active at a time<br>
+                    • Utility potions (Attack/Defense/Speed/Crit) can stack with stat potions<br>
+                    • Using a new stat potion will override the previous one</p>
+                </div>
+            </section>
+
+            <!-- Quick Reference -->
+            <section class="content-section">
+                <h2>📌 Quick Reference Chart</h2>
+                
+                <div class="diagram">
+PRIMARY ATTRIBUTES CONVERSION:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STR → +2 PATK, +1 ACC
+DEX → +0.5 EVA, +0.05% CRIT
+INT → +3 MATK, +5 FP, +0.4 MDEF
+STA → +10 HP, +0.5 HP REGEN, +0.3 PDEF
+
+GLOBAL STATS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Global ATK = Bonus to PATK + MATK
+Global DEF = Bonus to PDEF + MDEF
+
+BASE VALUES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Crit Rate: 3%
+Crit Damage: 150%
+Accuracy: 100
+Evasion: 30
+Movement Speed: 5.5 m/s
+Attack Speed: 1.0
+
+SHIELD (Buckler Only):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Block Rate: +10%
+Block Value: 10% damage reduction
+Can only equip with Knife (1H weapon)
+
+MAGIC ELEMENTS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Fire, Water, Earth, Wind
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <nav class="page-nav">
+                <a href="16-damage-calculation.html" class="prev">
+                    <span>←</span>
+                    <div><div class="nav-label">Previous</div><div class="nav-title">Damage Calculation</div></div>
+                </a>
+                <a href="index.html" class="next">
+                    <div><div class="nav-label">Back to</div><div class="nav-title">Home</div></div>
+                    <span>→</span>
+                </a>
+            </nav>
+        </main>
+    </div>
+</body>
+</html>

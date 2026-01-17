@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>13 - Utility Stats | Game Design Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"><span class="logo">⚔️</span><h2>Game Design Doc</h2></a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">PART A: GAME DESIGN</div>
+                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept Overview</a>
+                    <a href="02-high-concept.html" class="nav-link"><span class="icon">💡</span> High Concept</a>
+                    <a href="03-gameplay-loop.html" class="nav-link"><span class="icon">🔄</span> Gameplay Loop</a>
+                    <a href="04-core-mechanics.html" class="nav-link"><span class="icon">🎮</span> Core Mechanics</a>
+                    <a href="05-character-creation.html" class="nav-link"><span class="icon">👤</span> Character Creation</a>
+                    <a href="06-class-system.html" class="nav-link"><span class="icon">⚔️</span> Class System</a>
+                    <a href="07-pvp-systems.html" class="nav-link"><span class="icon">🏆</span> PvP Systems</a>
+                    <a href="08-economy-system.html" class="nav-link"><span class="icon">💰</span> Economy System</a>
+                    <a href="09-social-features.html" class="nav-link"><span class="icon">👥</span> Social Features</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART B: STATS & FORMULA</div>
+                    <a href="10-base-values.html" class="nav-link"><span class="icon">📊</span> Base Values</a>
+                    <a href="11-offensive-stats.html" class="nav-link"><span class="icon">⚡</span> Offensive Stats</a>
+                    <a href="12-defensive-stats.html" class="nav-link"><span class="icon">🛡️</span> Defensive Stats</a>
+                    <a href="13-utility-stats.html" class="nav-link active"><span class="icon">🔧</span> Utility Stats</a>
+                    <a href="14-sustain-stats.html" class="nav-link"><span class="icon">❤️</span> Sustain Stats</a>
+                    <a href="15-economy-stats.html" class="nav-link"><span class="icon">📈</span> Economy Stats</a>
+                    <a href="16-damage-calculation.html" class="nav-link"><span class="icon">🎯</span> Damage Calculation</a>
+                    <a href="17-full-stats-overview.html" class="nav-link"><span class="icon">📖</span> Full Stats Overview</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART C: DATABASE</div>
+                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster Information</a>
+                    <a href="19-item-information.html" class="nav-link"><span class="icon">🎒</span> Item Information</a>
+                    <a href="20-skill-information.html" class="nav-link"><span class="icon">✨</span> Skill Information</a>
+                    <a href="21-class-tree.html" class="nav-link"><span class="icon">🌳</span> Class Tree Information</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content-page">
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a><span>/</span><span>Utility Stats</span>
+                </div>
+                <h1><span class="icon">🔧</span> Utility Stats</h1>
+                <p class="description">Dokumentasi lengkap untuk Accuracy, Move Speed, Stealth, Skill CD, Aggro, dan PVE Damage.</p>
+            </div>
+
+            <!-- Overview -->
+            <section class="content-section">
+                <h2>📋 Utility Stats Overview</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stat</th>
+                                <th>Abbr</th>
+                                <th>Effect</th>
+                                <th>Primary Source</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Accuracy</strong></td><td>ACC</td><td>Chance to hit enemies</td><td>DEX, Equipment</td></tr>
+                            <tr><td><strong>Move Speed</strong></td><td>MOVSPD</td><td>Movement velocity</td><td>DEX, Boots, Buffs</td></tr>
+                            <tr><td><strong>Stealth</strong></td><td>STEALTH</td><td>Detection avoidance</td><td>Skills, Equipment</td></tr>
+                            <tr><td><strong>Skill Cooldown</strong></td><td>SKILLCD</td><td>Time between skill uses</td><td>INT, Equipment</td></tr>
+                            <tr><td><strong>Aggro/Threat</strong></td><td>AGGRO</td><td>Monster attention priority</td><td>Damage, Skills, Taunts</td></tr>
+                            <tr><td><strong>Cast Speed</strong></td><td>CASTSPD</td><td>Spell casting time</td><td>INT, Equipment</td></tr>
+                            <tr><td><strong>PVE Damage</strong></td><td>PVEDMG</td><td>Damage to all monsters</td><td>Equipment, Passives, Buffs</td></tr>
+                            <tr><td><strong>PVE Damage (Non-Boss)</strong></td><td>PVEDMG-NB</td><td>Damage to regular monsters</td><td>Equipment, Passives, Buffs</td></tr>
+                            <tr><td><strong>PVE Damage (Boss)</strong></td><td>PVEDMG-B</td><td>Damage to boss monsters</td><td>Equipment, Passives, Buffs</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Accuracy -->
+            <section class="content-section">
+                <h2>🎯 Accuracy (ACC)</h2>
+                
+                <div class="info-box info">
+                    <div class="info-box-title">📖 Hit Calculation</div>
+                    <p>Accuracy bersaing melawan Evasion target. Higher accuracy = higher chance to land hits.</p>
+                </div>
+
+                <div class="diagram">
+ACC Calculation:
+ACC = BaseACC + (DEX × 1.0) + WeaponACC + EquipmentACC + BuffACC
+
+Base ACC by Class:
+- Melee classes: 100
+- Ranged classes: 120
+- Magic classes: 110 (untuk auto-attacks)
+
+Hit Chance Formula:
+HitChance% = 100 - EnemyEvasionChance%
+HitChance% = min(95%, max(5%, HitChance%))
+
+Note: Minimum 5% hit chance (cannot completely miss)
+      Maximum 95% hit chance (cannot guarantee hit)
+                </div>
+
+                <h3>Level Difference Impact</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Level Diff</th>
+                                <th>ACC Modifier</th>
+                                <th>Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Target +10 levels</td><td>-50 ACC</td><td>Much harder to hit</td></tr>
+                            <tr><td>Target +5 levels</td><td>-25 ACC</td><td>Harder to hit</td></tr>
+                            <tr><td>Same level</td><td>±0 ACC</td><td>Normal</td></tr>
+                            <tr><td>Target -5 levels</td><td>+15 ACC</td><td>Easier to hit</td></tr>
+                            <tr><td>Target -10 levels</td><td>+25 ACC</td><td>Much easier</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Accuracy for Skills</h3>
+                <div class="diagram">
+Skill Accuracy Types:
+
+1. Auto-hit Skills (100% hit rate):
+   - Most healing spells
+   - Self-buffs
+   - AoE ground-targeted skills
+
+2. ACC-based Skills:
+   - Single-target attacks
+   - Debuff applications
+   - Use: SkillACC = BaseACC × SkillAccuracyMod
+
+3. Partial ACC Skills:
+   - AoE attacks: 80% ACC check
+   - DoT applications: 90% ACC check
+                </div>
+            </section>
+
+            <!-- Move Speed -->
+            <section class="content-section">
+                <h2>🏃 Move Speed (MOVSPD)</h2>
+                
+                <div class="diagram">
+MOVSPD Calculation:
+MOVSPD = BaseMOVSPD × (1 + DEXBonus + EquipBonus + BuffBonus - PenaltyBonus)
+
+BaseMOVSPD = 5.0 m/s (all characters)
+DEX Bonus = DEX × 0.003 (0.3% per DEX)
+
+Caps:
+- Minimum: 2.0 m/s (40% of base)
+- Soft Cap: 8.0 m/s (160% of base)
+- Hard Cap: 10.0 m/s (200% of base)
+
+Example:
+- Base: 5.0 m/s
+- DEX 80: +24%
+- Boots: +15%
+- Swift buff: +20%
+- Heavy armor: -10%
+- Total: 5.0 × 1.49 = 7.45 m/s
+                </div>
+
+                <h3>Movement Modifiers</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th>Speed Modifier</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Sprint (toggle)</td><td>+30% (consumes FP)</td></tr>
+                            <tr><td>Combat mode</td><td>-10%</td></tr>
+                            <tr><td>Carrying flag (CW)</td><td>-20%</td></tr>
+                            <tr><td>Heavy armor penalty</td><td>-5% to -15%</td></tr>
+                            <tr><td>Mount (basic)</td><td>+50%</td></tr>
+                            <tr><td>Mount (rare)</td><td>+80%</td></tr>
+                            <tr><td>Slow debuff</td><td>-20% to -50%</td></tr>
+                            <tr><td>Root/Immobilize</td><td>-100% (cannot move)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Mount System</h3>
+                <div class="stat-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="stat-card">
+                        <div class="stat-value">🐴</div>
+                        <div class="stat-label">Basic Mount</div>
+                        <p style="font-size: 11px; margin-top: 8px;">+50% speed<br>No combat<br>2s mount time</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">🦅</div>
+                        <div class="stat-label">Rare Mount</div>
+                        <p style="font-size: 11px; margin-top: 8px;">+80% speed<br>Basic combat<br>1.5s mount time</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">🐉</div>
+                        <div class="stat-label">Epic Mount</div>
+                        <p style="font-size: 11px; margin-top: 8px;">+100% speed<br>Full combat<br>1s mount time</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stealth -->
+            <section class="content-section">
+                <h2>👁️ Stealth (STEALTH)</h2>
+                
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠️ Class Restricted</div>
+                    <p>Full stealth hanya tersedia untuk Specialist class dengan skill Hide. Classes lain hanya bisa reduce detection range.</p>
+                </div>
+
+                <div class="diagram">
+Stealth Mechanics:
+
+1. Hide Skill (Specialist):
+   - Become invisible
+   - Broken by: attacking, taking damage, using non-stealth skills
+   - Detection range based on Stealth vs enemy Perception
+
+2. Detection Formula:
+   DetectionRange = BaseDetectionRange × (1 - StealthValue/100)
+   
+   BaseDetectionRange = 20 meters (monsters)
+   BaseDetectionRange = 15 meters (players)
+
+3. Perception (anti-stealth):
+   ModifiedStealth = Stealth - EnemyPerception
+   
+Example:
+- Stealth skill: 70 points
+- Enemy Perception: 30 points
+- Effective Stealth: 40
+- Detection Range: 20 × 0.6 = 12 meters
+                </div>
+
+                <h3>Stealth Levels</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stealth Value</th>
+                                <th>Detection Range</th>
+                                <th>Visual Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>0-20</td><td>16-20m</td><td>Fully visible</td></tr>
+                            <tr><td>21-40</td><td>12-16m</td><td>Slightly transparent</td></tr>
+                            <tr><td>41-60</td><td>8-12m</td><td>Semi-transparent</td></tr>
+                            <tr><td>61-80</td><td>4-8m</td><td>Nearly invisible</td></tr>
+                            <tr><td>81-100</td><td>0-4m</td><td>Invisible</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Skill Cooldown -->
+            <section class="content-section">
+                <h2>⏱️ Skill Cooldown (SKILLCD)</h2>
+                
+                <div class="diagram">
+Cooldown Reduction Calculation:
+FinalCD = BaseCD × (1 - CDR%)
+
+CDR Sources:
+- INT: 0.05% per point
+- Equipment: 5-15%
+- Buffs: 10-20%
+- Passives: 5-15%
+
+Caps:
+- Soft Cap: 30% CDR
+- Hard Cap: 40% CDR
+- Minimum CD: 1 second (skills cannot go below)
+
+Example:
+- Skill Base CD: 10 seconds
+- CDR from gear: 15%
+- CDR from INT (100): 5%
+- CDR from passive: 10%
+- Total CDR: 30%
+- Final CD: 10 × 0.7 = 7 seconds
+                </div>
+
+                <h3>Skill CD Categories</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Base CD Range</th>
+                                <th>Examples</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Instant</td><td>0-3 sec</td><td>Basic attacks, Quick buffs</td></tr>
+                            <tr><td>Short</td><td>4-10 sec</td><td>Combat skills, Heals</td></tr>
+                            <tr><td>Medium</td><td>15-30 sec</td><td>Strong skills, AoE</td></tr>
+                            <tr><td>Long</td><td>45-90 sec</td><td>Ultimate skills, Summons</td></tr>
+                            <tr><td>Very Long</td><td>120-300 sec</td><td>Transform, Mass rezz</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Global Cooldown (GCD)</h3>
+                <div class="info-box info">
+                    <div class="info-box-title">📖 GCD System</div>
+                    <p>Most skills trigger a Global Cooldown of 1.0 seconds. This prevents skill spam and creates combat rhythm.</p>
+                </div>
+
+                <div class="diagram">
+GCD Rules:
+- Base GCD: 1.0 second
+- Cannot be reduced below 0.5 seconds
+- Some skills are "off-GCD" (instant casts)
+- GCD affected by: Haste buffs, Attack speed
+
+Off-GCD Skills:
+- Potions
+- Defensive cooldowns
+- Movement abilities (blink, dash)
+- Interrupt skills
+                </div>
+            </section>
+
+            <!-- Aggro/Threat -->
+            <section class="content-section">
+                <h2>😡 Aggro/Threat (AGGRO)</h2>
+                
+                <div class="info-box success">
+                    <div class="info-box-title">💡 Tank Mechanic</div>
+                    <p>Aggro menentukan siapa yang menjadi target monster. Tanks perlu generate high aggro untuk protect party.</p>
+                </div>
+
+                <div class="diagram">
+Aggro Generation:
+
+Base Formula:
+Aggro = Damage × ThreatMod × ClassMod
+
+Threat Modifiers:
+- Normal attack: ×1.0
+- Skill damage: ×1.2
+- Healing done: ×0.5 (per HP healed)
+- Taunt skill: +Fixed amount
+- Debuff application: +100-500 flat
+
+Class Modifiers:
+- Guardian: ×1.5 (high threat)
+- Warrior: ×1.2
+- Other DPS: ×1.0
+- Healer: ×0.8
+- Support: ×0.7
+
+Example:
+Guardian deals 1000 damage with taunt:
+Aggro = 1000 × 1.2 × 1.5 + 2000 (taunt) = 3800 threat
+                </div>
+
+                <h3>Aggro Table</h3>
+                <div class="diagram">
+Monster Aggro Behavior:
+
+1. Aggro List: Monster tracks aggro for all attackers
+2. Target Selection: Attacks highest aggro player
+3. Aggro Decay: -5% per second when out of combat
+4. Aggro Reset: Full reset on target death or leaving combat range
+
+Threat Management:
+- Aggro dump skills: Reduce your threat by 50-90%
+- Threat transfer: Pass your aggro to tank
+- Aggro wipe: Boss mechanic that resets all threat
+                </div>
+
+                <h3>Aggro Range</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Monster Type</th>
+                                <th>Aggro Range</th>
+                                <th>Link Range</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Passive</td><td>0m (only if attacked)</td><td>5m</td></tr>
+                            <tr><td>Neutral</td><td>5m</td><td>10m</td></tr>
+                            <tr><td>Aggressive</td><td>15m</td><td>15m</td></tr>
+                            <tr><td>Boss</td><td>25m</td><td>Room-wide</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Cast Speed -->
+            <section class="content-section">
+                <h2>📖 Cast Speed (CASTSPD)</h2>
+                
+                <div class="diagram">
+Cast Speed Calculation:
+CastTime = BaseCastTime / (1 + CASTSPD%)
+
+CASTSPD Sources:
+- INT: 0.1% per point
+- Weapon (Staff/Wand): 5-20%
+- Equipment: 5-15%
+- Buffs: 10-30%
+
+Caps:
+- Soft Cap: 50% faster
+- Hard Cap: 70% faster (cannot instant-cast most spells)
+
+Example:
+- Spell base cast: 2.0 seconds
+- INT 100: +10%
+- Staff: +15%
+- Buff: +20%
+- Total CASTSPD: +45%
+- Final Cast Time: 2.0 / 1.45 = 1.38 seconds
+                </div>
+
+                <h3>Cast Time Categories</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Base Time</th>
+                                <th>Interruptible</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Instant</td><td>0 sec</td><td>No</td></tr>
+                            <tr><td>Fast</td><td>0.5-1.0 sec</td><td>Difficult</td></tr>
+                            <tr><td>Normal</td><td>1.5-2.5 sec</td><td>Yes</td></tr>
+                            <tr><td>Slow</td><td>3.0-4.0 sec</td><td>Yes</td></tr>
+                            <tr><td>Channel</td><td>Varies</td><td>Yes (breaks channel)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- PVE Damage -->
+            <section class="content-section">
+                <h2>🐉 PVE Damage (PVEDMG)</h2>
+                
+                <div class="info-box success">
+                    <div class="info-box-title">💡 Monster Hunting Boost</div>
+                    <p>PVE Damage stats memberikan bonus damage khusus untuk melawan monster/dungeon content. Berbeda dari PVP damage yang memiliki penalti.</p>
+                </div>
+
+                <div class="diagram">
+PVE Damage Calculation:
+
+Final Damage = Base Damage × (1 + PVEDMG%)
+
+PVEDMG Sources:
+- Equipment (dungeon gear): 5-25%
+- Passive skills: 5-20%
+- Buffs/Potions: 10-30%
+- Class passive: 5-15%
+- Gems/Enchants: 5-10%
+
+Caps:
+- Soft Cap: 50% PVEDMG
+- Hard Cap: 100% PVEDMG (2x damage)
+- Minimum: 0% PVEDMG
+
+Example:
+- Base Damage: 1000
+- PVEDMG from gear: 15%
+- PVEDMG from passive: 10%
+- PVEDMG from buff: 20%
+- Total PVEDMG: 45%
+- Final Damage: 1000 × 1.45 = 1450 damage
+                </div>
+
+                <h3>PVE Damage Categories</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Bonus</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Regular Monsters</td><td>100% damage</td><td>Standard PVE damage</td></tr>
+                            <tr><td>Elite Monsters</td><td>85-100% damage</td><td>Slight resistance</td></tr>
+                            <tr><td>Dungeon Bosses</td><td>70-80% damage</td><td>High damage reduction</td></tr>
+                            <tr><td>Raid Bosses</td><td>50-70% damage</td><td>Very high reduction</td></tr>
+                            <tr><td>World Bosses</td><td>40-60% damage</td><td>Extreme resistance</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>PVE Damage vs PVP Damage</h3>
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠️ Balance Difference</div>
+                    <p>PVE Damage dan PVP Damage dihitung terpisah untuk menjaga balance. High PVE damage tidak membuat character overpowered di PvP.</p>
+                </div>
+
+                <div class="diagram">
+Comparison:
+
+PVE Damage:
+- Bonus penuh untuk monster content
+- Tidak ada penalti
+- Cocok untuk grind, dungeon, bosses
+- Example: +45% PVEDMG = 1450 damage vs 1000
+
+PVP Damage:
+- Rata-rata 70-80% dari attacker damage
+- Harder to stack
+- Penalti untuk high-level vs low-level
+- Example: +45% PVEDMG tidak applies ke players
+
+Summary:
+- Monster hunting: Gunakan PVEDMG gear
+- PVP / Grinding mix: Balance keduanya
+- Solo dungeon: Maksimalkan PVEDMG
+                </div>
+            </section>
+
+            <!-- PVE Damage Non-Boss -->
+            <section class="content-section">
+                <h2>🗡️ PVE Damage to Non-Boss Monsters (PVEDMG-NB)</h2>
+                
+                <div class="info-box info">
+                    <div class="info-box-title">📖 Specialized Stat</div>
+                    <p>Bonus damage khusus untuk regular monsters (non-boss). Lebih mudah di-stack daripada boss damage tetapi hanya untuk mobs regular.</p>
+                </div>
+
+                <div class="diagram">
+Non-Boss Monster Definition:
+- Regular field monsters
+- Dungeon trash mobs
+- Quest monsters
+- Elite monsters (tier 1-2)
+
+PVEDMG-NB Calculation:
+Final Damage = Base Damage × (1 + PVEDMG% + PVEDMG-NB%)
+
+Non-Boss Sources:
+- Regular dungeon gear: 10-20%
+- Monster-hunting passives: 5-15%
+- Mob-slaying buffs: 10-25%
+- Leveling gear: 5-10%
+
+Benefits:
+- Stackable dengan PVEDMG
+- Bonus tinggi untuk farming
+- DPS improvement untuk grinding
+- Easy to obtain from gear
+
+Example:
+- Base Damage: 1000
+- PVEDMG: 15%
+- PVEDMG-NB: 25%
+- Total: 1000 × (1 + 0.15 + 0.25) = 1400 damage
+                </div>
+
+                <h3>Non-Boss Monster Types & Scaling</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Monster Type</th>
+                                <th>HP Range</th>
+                                <th>Recommended PVEDMG-NB</th>
+                                <th>Kill Speed</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Trash Mob</td><td>100-500 HP</td><td>0-10%</td><td>Very Fast</td></tr>
+                            <tr><td>Regular Monster</td><td>500-2000 HP</td><td>10-20%</td><td>Fast</td></tr>
+                            <tr><td>Elite Monster</td><td>2000-5000 HP</td><td>15-30%</td><td>Normal</td></tr>
+                            <tr><td>Mini-Boss</td><td>5000-10000 HP</td><td>20-40%</td><td>Slow</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Farming Strategies dengan PVEDMG-NB</h3>
+                <div class="diagram">
+Optimization Tips:
+
+1. Gear Selection:
+   - Prioritas: PVEDMG-NB > PVEDMG > ATK
+   - Mix dungeon gear dengan PVEDMG-NB
+   - Farming gear setup: Maksimalkan PVEDMG-NB
+
+2. Stat Allocation:
+   - Farming build: Focus ATK + PVEDMG-NB
+   - Leveling build: Balance XP gain + PVEDMG-NB
+   - Hybrid build: PVEDMG + PVEDMG-NB combo
+
+3. Buff Management:
+   - Farming buffs: +10-15% PVEDMG-NB
+   - Potion: +15-20% PVEDMG-NB
+   - Pet/Summon: +5-10% PVEDMG-NB
+   - Rune effect: +5-10% PVEDMG-NB
+
+4. Farming Routes:
+   - High PVEDMG-NB = Fast clear zone
+   - Low investment = Easy zone
+   - Grind efficiency: DPS × Kill rate
+                </div>
+            </section>
+
+            <!-- PVE Damage Boss -->
+            <section class="content-section">
+                <h2>👑 PVE Damage to Boss Monsters (PVEDMG-B)</h2>
+                
+                <div class="info-box success">
+                    <div class="info-box-title">💡 Specialized for Bosses</div>
+                    <p>Bonus damage khusus untuk boss monsters. Penting untuk dungeon/raid content dan harder fights. Lebih susah di-stack daripada non-boss damage.</p>
+                </div>
+
+                <div class="diagram">
+Boss Monster Definition:
+- Dungeon bosses
+- Raid bosses  
+- World bosses
+- Elite boss tier monsters
+- Mini-bosses (5000+ HP mobs)
+
+PVEDMG-B Calculation:
+Final Damage = Base Damage × (1 + PVEDMG% + PVEDMG-B%)
+
+Boss Damage Sources:
+- High-tier gear: 10-15%
+- Boss-slaying passives: 5-10%
+- Raid prep buffs: 10-20%
+- Ancient/Legendary items: 5-20%
+- Achievement rewards: 3-7%
+
+Caps:
+- Soft Cap: 40% PVEDMG-B
+- Hard Cap: 60% PVEDMG-B
+- More restrictive than non-boss
+
+Example:
+- Base Damage: 1000
+- PVEDMG: 15%
+- PVEDMG-B: 20%
+- Final vs Boss: 1000 × (1 + 0.15 + 0.20) = 1350 damage
+                </div>
+
+                <h3>Boss Monster Types & Difficulty Scaling</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Boss Type</th>
+                                <th>HP Range</th>
+                                <th>Recommended PVEDMG-B</th>
+                                <th>Recommended Party</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Mini-Boss</td><td>10K-50K HP</td><td>0-10%</td><td>Solo/2 players</td></tr>
+                            <tr><td>Dungeon Boss</td><td>50K-200K HP</td><td>10-20%</td><td>2-3 players</td></tr>
+                            <tr><td>Elite Boss</td><td>200K-500K HP</td><td>20-35%</td><td>3-4 players</td></tr>
+                            <tr><td>Raid Boss</td><td>500K+ HP</td><td>30-50%</td><td>8+ players</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Boss Battle Mechanics & PVEDMG-B Strategy</h3>
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠️ Resistance Scaling</div>
+                    <p>Boss monsters memiliki resistance yang meningkat seiring HP mereka turun, membuat damage output semakin sulit di akhir fight.</p>
+                </div>
+
+                <div class="diagram">
+Boss Fight Phases:
+
+Phase 1 (100%-75% HP):
+- Standard damage
+- No special mechanics
+- Full PVEDMG-B applies
+
+Phase 2 (75%-50% HP):
+- Damage reduction: -10%
+- First attack pattern
+- PVEDMG-B reduced by 5%
+
+Phase 3 (50%-25% HP):
+- Damage reduction: -25%
+- Enrage mechanics
+- PVEDMG-B reduced by 10%
+
+Phase 4 (25%-0% HP):
+- Damage reduction: -40%
+- Heavy attack patterns
+- PVEDMG-B reduced by 20%
+
+Damage Scaling Example:
+Phase 1: 1000 × (1 + 0.20 PVEDMG-B) = 1200
+Phase 2: 1000 × (1 + 0.15 PVEDMG-B) × 0.90 = 1035
+Phase 3: 1000 × (1 + 0.10 PVEDMG-B) × 0.75 = 825
+Phase 4: 1000 × (1 + 0.00 PVEDMG-B) × 0.60 = 600
+
+Strategy:
+- Burst high PVEDMG-B early
+- Stack buffs untuk phase-transition
+- Use cooldowns optimal
+- Heal/tank role critical
+                </div>
+
+                <h3>Boss Damage Source Priority</h3>
+                <div class="diagram">
+Gear Priority for Raid (PVEDMG-B focus):
+
+HIGH PRIORITY:
+1. Raid armor set (20% PVEDMG-B)
+2. Legendary weapon (15% PVEDMG-B)
+3. Boss-specific amulet (10% PVEDMG-B)
+4. Raid rune (7% PVEDMG-B)
+
+MEDIUM PRIORITY:
+5. Enhancement stones (3-5% each)
+6. Passive skills (5-8% total)
+7. Buff preparation (10-15%)
+
+LOW PRIORITY:
+8. Leveling bonus (1-2%)
+9. Achievement reward (1-3%)
+10. Potion stacking (varies)
+
+Total Optimal: 40-50% PVEDMG-B
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <nav class="page-nav">
+                <a href="12-defensive-stats.html" class="prev">
+                    <span>←</span>
+                    <div><div class="nav-label">Previous</div><div class="nav-title">Defensive Stats</div></div>
+                </a>
+                <a href="14-sustain-stats.html" class="next">
+                    <div><div class="nav-label">Next</div><div class="nav-title">Sustain Stats</div></div>
+                    <span>→</span>
+                </a>
+            </nav>
+        </main>
+    </div>
+</body>
+</html>

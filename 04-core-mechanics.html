@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04 - Core Mechanics | Game Design Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"><span class="logo">⚔️</span><h2>Game Design Doc</h2></a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">PART A: GAME DESIGN</div>
+                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept Overview</a>
+                    <a href="02-high-concept.html" class="nav-link"><span class="icon">💡</span> High Concept</a>
+                    <a href="03-gameplay-loop.html" class="nav-link"><span class="icon">🔄</span> Gameplay Loop</a>
+                    <a href="04-core-mechanics.html" class="nav-link active"><span class="icon">🎮</span> Core Mechanics</a>
+                    <a href="05-character-creation.html" class="nav-link"><span class="icon">👤</span> Character Creation</a>
+                    <a href="06-class-system.html" class="nav-link"><span class="icon">⚔️</span> Class System</a>
+                    <a href="07-pvp-systems.html" class="nav-link"><span class="icon">🏆</span> PvP Systems</a>
+                    <a href="08-economy-system.html" class="nav-link "><span class="icon">💰</span> Economy System</a>
+                    <a href="09-social-features.html" class="nav-link"><span class="icon">👥</span> Social Features</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART B: STATS & FORMULA</div>
+                    <a href="10-base-values.html" class="nav-link"><span class="icon">📊</span> Base Values</a>
+                    <a href="11-offensive-stats.html" class="nav-link"><span class="icon">⚡</span> Offensive Stats</a>
+                    <a href="12-defensive-stats.html" class="nav-link"><span class="icon">🛡️</span> Defensive Stats</a>
+                    <a href="13-utility-stats.html" class="nav-link"><span class="icon">🔧</span> Utility Stats</a>
+                    <a href="14-sustain-stats.html" class="nav-link"><span class="icon">❤️</span> Sustain Stats</a>
+                    <a href="15-economy-stats.html" class="nav-link"><span class="icon">📈</span> Economy Stats</a>
+                    <a href="16-damage-calculation.html" class="nav-link"><span class="icon">🎯</span> Damage Calculation</a>
+					<a href="17-full-stats-overview.html" class="nav-link"><span class="icon">📖</span> Full Stats Overview</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART C: DATABASE</div>
+                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster Information</a>
+                    <a href="19-item-information.html" class="nav-link"><span class="icon">🎒</span> Item Information</a>
+                    <a href="20-skill-information.html" class="nav-link"><span class="icon">✨</span> Skill Information</a>
+                    <a href="21-class-tree.html" class="nav-link"><span class="icon">🌳</span> Class Tree Information</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content-page">
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a><span>/</span><span>Core Mechanics</span>
+                </div>
+                <h1><span class="icon">🎮</span> Core Mechanics - Controls</h1>
+                <p class="description">Sistem kontrol untuk PC dan Mobile, termasuk shortcut keys dan gesture controls.</p>
+            </div>
+
+            <!-- PC Controls -->
+            <section class="content-section">
+                <h2>PC Controls (Keyboard + Mouse)</h2>
+                
+                <h3>Movement & Camera</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 150px;">Key</th>
+                                <th>Function</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>W</code></td>
+                                <td>Move Forward</td>
+                                <td>Relative to camera direction</td>
+                            </tr>
+                            <tr>
+                                <td><code>A</code></td>
+                                <td>Move Left</td>
+                                <td>Strafe movement</td>
+                            </tr>
+                            <tr>
+                                <td><code>S</code></td>
+                                <td>Move Backward</td>
+                                <td>Relative to camera direction</td>
+                            </tr>
+                            <tr>
+                                <td><code>D</code></td>
+                                <td>Move Right</td>
+                                <td>Strafe movement</td>
+                            </tr>
+                            <tr>
+                                <td><code>Space</code></td>
+                                <td>Jump / Dodge Roll</td>
+                                <td>Double tap for dodge (if enabled)</td>
+                            </tr>
+                            <tr>
+                                <td><code>Shift</code></td>
+                                <td>Sprint</td>
+                                <td>Consumes stamina</td>
+                            </tr>
+                            <tr>
+                                <td><code>Mouse Wheel</code></td>
+                                <td>Zoom In/Out Camera</td>
+                                <td>Scroll to adjust</td>
+                            </tr>
+                            <tr>
+                                <td><code>Right Click + Drag</code></td>
+                                <td>Rotate Camera</td>
+                                <td>Free camera rotation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Combat & Skills</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 150px;">Key</th>
+                                <th>Function</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>Left Click</code></td>
+                                <td>Basic Attack / Confirm</td>
+                                <td>Auto-attack when holding</td>
+                            </tr>
+                            <tr>
+                                <td><code>Right Click</code></td>
+                                <td>Move to Location / Interact</td>
+                                <td>Click-to-move alternative</td>
+                            </tr>
+                            <tr>
+                                <td><code>1</code> - <code>5</code></td>
+                                <td>Skill Shortcut Bar 1</td>
+                                <td>Main skill slots</td>
+                            </tr>
+                            <tr>
+                                <td><code>6</code> - <code>0</code></td>
+                                <td>Skill Shortcut Bar 2</td>
+                                <td>Secondary skill slots</td>
+                            </tr>
+                            <tr>
+                                <td><code>` (Tilde)</code></td>
+                                <td>Switch Skill Bar</td>
+                                <td>Toggle between skill sets</td>
+                            </tr>
+                            <tr>
+                                <td><code>Tab</code></td>
+                                <td>Target Selection</td>
+                                <td>Cycle through nearby targets</td>
+                            </tr>
+                            <tr>
+                                <td><code>F1</code> - <code>F4</code></td>
+                                <td>Quick Potion Slots</td>
+                                <td>HP Pot, FP Pot, Buffs, etc.</td>
+                            </tr>
+                            <tr>
+                                <td><code>Q</code></td>
+                                <td>Ultimate Skill</td>
+                                <td>Character's signature move</td>
+                            </tr>
+                            <tr>
+                                <td><code>E</code></td>
+                                <td>Interact / Pick Up</td>
+                                <td>NPC talk, loot items</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>UI & Menus</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 150px;">Key</th>
+                                <th>Function</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>I</code></td>
+                                <td>Inventory</td>
+                                <td>Bag & equipment</td>
+                            </tr>
+                            <tr>
+                                <td><code>O</code></td>
+                                <td>Options Menu</td>
+                                <td>Settings & configurations</td>
+                            </tr>
+                            <tr>
+                                <td><code>P</code></td>
+                                <td>Party Menu</td>
+                                <td>Party management</td>
+                            </tr>
+                            <tr>
+                                <td><code>C</code></td>
+                                <td>Character Info</td>
+                                <td>Stats, achievements, quests</td>
+                            </tr>
+                            <tr>
+                                <td><code>U</code></td>
+                                <td>Upgrade Menu</td>
+                                <td>Equipment enhancement</td>
+                            </tr>
+                            <tr>
+                                <td><code>G</code></td>
+                                <td>Guild Menu</td>
+                                <td>Guild management</td>
+                            </tr>
+                            <tr>
+                                <td><code>M</code></td>
+                                <td>World Map</td>
+                                <td>Full map view</td>
+                            </tr>
+                            <tr>
+                                <td><code>K</code></td>
+                                <td>Skill Tree</td>
+                                <td>Skill progression</td>
+                            </tr>
+                            <tr>
+                                <td><code>T</code></td>
+                                <td>Trade Request</td>
+                                <td>Player trading</td>
+                            </tr>
+                            <tr>
+                                <td><code>Enter</code></td>
+                                <td>Open Chat</td>
+                                <td>Type message</td>
+                            </tr>
+                            <tr>
+                                <td><code>ESC</code></td>
+                                <td>Main Menu / Cancel</td>
+                                <td>Close current window</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Mobile Controls -->
+            <section class="content-section">
+                <h2>Mobile Controls (Touch)</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 200px;">Input</th>
+                                <th>Function</th>
+                                <th>Location</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Virtual Joystick</strong></td>
+                                <td>Character Movement</td>
+                                <td>Bottom-left</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tap on Screen</strong></td>
+                                <td>Move to Location</td>
+                                <td>Anywhere on game area</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Skill Buttons</strong></td>
+                                <td>Cast Skills (1-5)</td>
+                                <td>Bottom-right</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Attack Button</strong></td>
+                                <td>Basic Attack</td>
+                                <td>Bottom-right (large)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Auto-Attack Toggle</strong></td>
+                                <td>Enable/Disable auto combat</td>
+                                <td>Near attack button</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pinch Gesture</strong></td>
+                                <td>Zoom Camera</td>
+                                <td>Two finger pinch</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Swipe (2 Finger)</strong></td>
+                                <td>Rotate Camera</td>
+                                <td>Two finger drag</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tap on Enemy</strong></td>
+                                <td>Target Selection</td>
+                                <td>Direct tap</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Long Press</strong></td>
+                                <td>Context Menu</td>
+                                <td>On items/players</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box info">
+                    <div class="info-box-title">📱 Mobile UI Layout</div>
+                    <p>UI dioptimalkan untuk one-handed play dengan skill buttons di kanan dan joystick di kiri. Auto-play feature tersedia untuk casual sessions.</p>
+                </div>
+            </section>
+
+            <!-- Options Menu -->
+            <section class="content-section">
+                <h2>Options Menu Settings</h2>
+                
+                <h3>Graphics Settings</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Setting</th>
+                                <th>Options</th>
+                                <th>Default</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Graphics Quality</td>
+                                <td>Low / Medium / High / Ultra</td>
+                                <td>Medium</td>
+                            </tr>
+                            <tr>
+                                <td>Texture Quality</td>
+                                <td>512 / 1024 / 2048</td>
+                                <td>1024</td>
+                            </tr>
+                            <tr>
+                                <td>VFX Effects</td>
+                                <td>Enable / Disable</td>
+                                <td>Enable</td>
+                            </tr>
+                            <tr>
+                                <td>View Distance</td>
+                                <td>Near / Medium / Far</td>
+                                <td>Medium</td>
+                            </tr>
+                            <tr>
+                                <td>Shadow Quality</td>
+                                <td>Off / Low / High</td>
+                                <td>Low</td>
+                            </tr>
+                            <tr>
+                                <td>Anti-Aliasing</td>
+                                <td>Off / FXAA / MSAA</td>
+                                <td>FXAA</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Gameplay Settings</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Setting</th>
+                                <th>Options</th>
+                                <th>Default</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Target Selection Mode</td>
+                                <td>All / Monster Only / Other Race Only</td>
+                                <td>All</td>
+                            </tr>
+                            <tr>
+                                <td>Auto-Loot</td>
+                                <td>Enable / Disable</td>
+                                <td>Enable</td>
+                            </tr>
+                            <tr>
+                                <td>Damage Numbers</td>
+                                <td>Enable / Disable</td>
+                                <td>Enable</td>
+                            </tr>
+                            <tr>
+                                <td>Screen Shake</td>
+                                <td>Enable / Disable</td>
+                                <td>Enable</td>
+                            </tr>
+                            <tr>
+                                <td>Auto-Attack</td>
+                                <td>Enable / Disable</td>
+                                <td>Disable</td>
+                            </tr>
+                            <tr>
+                                <td>HP/FP Bar Display</td>
+                                <td>Always / Combat Only / Never</td>
+                                <td>Always</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Audio Settings</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Setting</th>
+                                <th>Options</th>
+                                <th>Default</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Master Volume</td>
+                                <td>0 - 100%</td>
+                                <td>80%</td>
+                            </tr>
+                            <tr>
+                                <td>BGM Volume</td>
+                                <td>0 - 100%</td>
+                                <td>70%</td>
+                            </tr>
+                            <tr>
+                                <td>SFX Volume</td>
+                                <td>0 - 100%</td>
+                                <td>80%</td>
+                            </tr>
+                            <tr>
+                                <td>Voice Volume</td>
+                                <td>0 - 100%</td>
+                                <td>80%</td>
+                            </tr>
+                            <tr>
+                                <td>Ambient Sounds</td>
+                                <td>Enable / Disable</td>
+                                <td>Enable</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <nav class="page-nav">
+                <a href="03-gameplay-loop.html" class="prev">
+                    <span>←</span>
+                    <div><div class="nav-label">Previous</div><div class="nav-title">Gameplay Loop</div></div>
+                </a>
+                <a href="05-character-creation.html" class="next">
+                    <div><div class="nav-label">Next</div><div class="nav-title">Character Creation</div></div>
+                    <span>→</span>
+                </a>
+            </nav>
+        </main>
+    </div>
+</body>
+</html>

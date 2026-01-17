@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14 - Sustain Stats | Game Design Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"><span class="logo">⚔️</span><h2>Game Design Doc</h2></a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">PART A: GAME DESIGN</div>
+                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept Overview</a>
+                    <a href="02-high-concept.html" class="nav-link"><span class="icon">💡</span> High Concept</a>
+                    <a href="03-gameplay-loop.html" class="nav-link"><span class="icon">🔄</span> Gameplay Loop</a>
+                    <a href="04-core-mechanics.html" class="nav-link"><span class="icon">🎮</span> Core Mechanics</a>
+                    <a href="05-character-creation.html" class="nav-link"><span class="icon">👤</span> Character Creation</a>
+                    <a href="06-class-system.html" class="nav-link"><span class="icon">⚔️</span> Class System</a>
+                    <a href="07-pvp-systems.html" class="nav-link"><span class="icon">🏆</span> PvP Systems</a>
+                    <a href="08-economy-system.html" class="nav-link"><span class="icon">💰</span> Economy System</a>
+                    <a href="09-social-features.html" class="nav-link"><span class="icon">👥</span> Social Features</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART B: STATS & FORMULA</div>
+                    <a href="10-base-values.html" class="nav-link"><span class="icon">📊</span> Base Values</a>
+                    <a href="11-offensive-stats.html" class="nav-link"><span class="icon">⚡</span> Offensive Stats</a>
+                    <a href="12-defensive-stats.html" class="nav-link"><span class="icon">🛡️</span> Defensive Stats</a>
+                    <a href="13-utility-stats.html" class="nav-link"><span class="icon">🔧</span> Utility Stats</a>
+                    <a href="14-sustain-stats.html" class="nav-link active"><span class="icon">❤️</span> Sustain Stats</a>
+                    <a href="15-economy-stats.html" class="nav-link"><span class="icon">📈</span> Economy Stats</a>
+                    <a href="16-damage-calculation.html" class="nav-link"><span class="icon">🎯</span> Damage Calculation</a>
+                    <a href="17-full-stats-overview.html" class="nav-link"><span class="icon">📖</span> Full Stats Overview</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART C: DATABASE</div>
+                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster Information</a>
+                    <a href="19-item-information.html" class="nav-link"><span class="icon">🎒</span> Item Information</a>
+                    <a href="20-skill-information.html" class="nav-link"><span class="icon">✨</span> Skill Information</a>
+                    <a href="21-class-tree.html" class="nav-link"><span class="icon">🌳</span> Class Tree Information</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content-page">
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a><span>/</span><span>Sustain Stats</span>
+                </div>
+                <h1><span class="icon">❤️</span> Sustain/Recovery Stats</h1>
+                <p class="description">Dokumentasi lengkap untuk Lifesteal, HP Regen, FP Regen, dan Heal Efficiency.</p>
+            </div>
+
+            <!-- Overview -->
+            <section class="content-section">
+                <h2>📋 Sustain Stats Overview</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stat</th>
+                                <th>Abbr</th>
+                                <th>Effect</th>
+                                <th>Primary Source</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Lifesteal</strong></td><td>VAMP</td><td>Heal from damage dealt</td><td>Weapons, Skills</td></tr>
+                            <tr><td><strong>HP Regeneration</strong></td><td>HPREGEN</td><td>Passive HP recovery</td><td>STA, Equipment</td></tr>
+                            <tr><td><strong>FP Regeneration</strong></td><td>FPREGEN</td><td>Passive FP recovery</td><td>INT, Equipment</td></tr>
+                            <tr><td><strong>Heal Efficiency</strong></td><td>HEALEFF</td><td>Bonus healing received</td><td>Equipment, Buffs</td></tr>
+                            <tr><td><strong>Heal Power</strong></td><td>HEALPOW</td><td>Bonus healing done</td><td>INT, Equipment</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Lifesteal -->
+            <section class="content-section">
+                <h2>🩸 Lifesteal (VAMP)</h2>
+                
+                <div class="info-box info">
+                    <div class="info-box-title">📖 Vampiric Effect</div>
+                    <p>Lifesteal mengembalikan HP berdasarkan damage yang di-deal. Essential untuk solo play dan sustained DPS builds.</p>
+                </div>
+
+                <div class="diagram">
+Lifesteal Calculation:
+HPRestored = DamageDealt × VAMP%
+
+VAMP Sources:
+- Weapons (Rare+): 3-10%
+- Accessories: 2-5% each
+- Skills (passive): 5-15%
+- Buffs: 5-10%
+
+Caps:
+- Soft Cap: 15%
+- Hard Cap: 25%
+
+Lifesteal Modifiers:
+- vs Players (PvP): 50% effectiveness
+- AoE damage: 33% effectiveness per target
+- DoT damage: 100% effectiveness
+- Critical hits: Full lifesteal (no bonus)
+                </div>
+
+                <h3>Lifesteal Example</h3>
+                <div class="diagram">
+Scenario: Striker with 12% lifesteal
+
+Single Target Attack:
+- Damage dealt: 1000
+- HP restored: 1000 × 0.12 = 120 HP
+
+AoE Attack (5 targets):
+- Damage per target: 500
+- Total damage: 2500
+- HP restored: 2500 × 0.12 × 0.33 = 99 HP
+
+PvP Attack:
+- Damage dealt: 800
+- HP restored: 800 × 0.12 × 0.5 = 48 HP
+                </div>
+
+                <h3>Lifesteal vs Healing</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>Lifesteal</th>
+                                <th>Active Healing</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Trigger</td><td>On dealing damage</td><td>Manual cast</td></tr>
+                            <tr><td>Affected by Heal Debuff</td><td>Yes</td><td>Yes</td></tr>
+                            <tr><td>Works while CC'd</td><td>No (can't attack)</td><td>No (can't cast)</td></tr>
+                            <tr><td>Resource cost</td><td>None</td><td>FP cost</td></tr>
+                            <tr><td>Scaling</td><td>With damage dealt</td><td>With HEALPOW</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- HP Regen -->
+            <section class="content-section">
+                <h2>❤️ HP Regeneration (HPREGEN)</h2>
+                
+                <div class="diagram">
+HP Regen Calculation:
+HPPerTick = BaseRegen + (STA × 0.5) + EquipmentRegen + BuffRegen
+
+Tick Rate: 1 tick per 3 seconds
+
+Base Regen by Level:
+- Level 1-20: 5 HP/tick
+- Level 21-40: 10 HP/tick
+- Level 41-55: 15 HP/tick
+- Level 56-65: 20 HP/tick
+
+Combat Penalty:
+- Out of combat: 100% regen
+- In combat: 20% regen (5x slower)
+- Recently damaged (5s): 10% regen
+                </div>
+
+                <h3>HP Regen Sources</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th>HP Regen Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>STA (per point)</td><td>+0.5 HP/tick</td></tr>
+                            <tr><td>Armor (Rare+)</td><td>+5-20 HP/tick</td></tr>
+                            <tr><td>Accessories</td><td>+3-10 HP/tick each</td></tr>
+                            <tr><td>Food buff</td><td>+10-50 HP/tick</td></tr>
+                            <tr><td>Regeneration skill</td><td>+50-200 HP/tick</td></tr>
+                            <tr><td>Safe zone bonus</td><td>×3 regen rate</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Regen States</h3>
+                <div class="stat-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: var(--success);">🌿</div>
+                        <div class="stat-label">Resting</div>
+                        <p style="font-size: 11px; margin-top: 8px;">Sitting/Safe zone<br>×5 HP regen<br>×3 FP regen</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: var(--warning);">🚶</div>
+                        <div class="stat-label">Out of Combat</div>
+                        <p style="font-size: 11px; margin-top: 8px;">Normal regen<br>After 10s no combat<br>Full rates</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: var(--danger);">⚔️</div>
+                        <div class="stat-label">In Combat</div>
+                        <p style="font-size: 11px; margin-top: 8px;">Reduced regen<br>20% HP rate<br>50% FP rate</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FP Regen -->
+            <section class="content-section">
+                <h2>💙 FP Regeneration (FPREGEN)</h2>
+                
+                <div class="diagram">
+FP Regen Calculation:
+FPPerTick = BaseRegen + (INT × 0.2) + EquipmentRegen + BuffRegen
+
+Tick Rate: 1 tick per 3 seconds
+
+Base FP Regen by Level:
+- Level 1-20: 3 FP/tick
+- Level 21-40: 5 FP/tick
+- Level 41-55: 8 FP/tick
+- Level 56-65: 10 FP/tick
+
+Combat Penalty:
+- Out of combat: 100% regen
+- In combat: 50% regen
+- Casting spells: -2 FP/tick additional
+                </div>
+
+                <h3>FP Regen Sources</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th>FP Regen Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>INT (per point)</td><td>+0.2 FP/tick</td></tr>
+                            <tr><td>Weapon (Staff/Wand)</td><td>+5-15 FP/tick</td></tr>
+                            <tr><td>Armor (Cloth)</td><td>+3-10 FP/tick</td></tr>
+                            <tr><td>Mana Potion</td><td>+Instant FP + regen buff</td></tr>
+                            <tr><td>Meditation skill</td><td>×3 FP regen (channeled)</td></tr>
+                            <tr><td>Party Healer buff</td><td>+20-50 FP/tick</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>FP Management Tips</h3>
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠️ FP Efficiency</div>
+                    <p>Casters harus balance antara damage output dan FP sustainability. Menggunakan skill level yang lebih rendah bisa lebih efisien untuk grinding.</p>
+                </div>
+            </section>
+
+            <!-- Heal Efficiency -->
+            <section class="content-section">
+                <h2>💚 Heal Efficiency (HEALEFF)</h2>
+                
+                <div class="diagram">
+Heal Efficiency affects healing RECEIVED (not done).
+
+HealReceived = BaseHeal × (1 + HEALEFF%)
+
+HEALEFF Sources:
+- Equipment: 5-20%
+- Buffs (from healer): 10-30%
+- Consumables: 10-25%
+- Passive skills: 5-15%
+
+Negative HEALEFF (Heal Reduction):
+- Mortal Strike debuff: -50% healing
+- Poison effects: -20% healing
+- PvP innate: -30% healing received
+                </div>
+
+                <h3>Healing Scenarios</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Scenario</th>
+                                <th>HEALEFF Modifier</th>
+                                <th>Example (1000 base heal)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Normal PvE</td><td>+0%</td><td>1000 HP</td></tr>
+                            <tr><td>With buff (+20%)</td><td>+20%</td><td>1200 HP</td></tr>
+                            <tr><td>PvP combat</td><td>-30%</td><td>700 HP</td></tr>
+                            <tr><td>PvP + Mortal Strike</td><td>-80%</td><td>200 HP</td></tr>
+                            <tr><td>Tank with gear (+25%)</td><td>+25%</td><td>1250 HP</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Heal Power -->
+            <section class="content-section">
+                <h2>✨ Heal Power (HEALPOW)</h2>
+                
+                <div class="info-box success">
+                    <div class="info-box-title">💡 For Healers</div>
+                    <p>Heal Power meningkatkan semua healing yang kamu BERIKAN. Essential stat untuk Healer class.</p>
+                </div>
+
+                <div class="diagram">
+Heal Power affects healing DONE.
+
+HealDone = BaseHeal × (1 + HEALPOW%)
+
+HEALPOW Calculation:
+HEALPOW = (INT × 0.3) + EquipmentBonus + BuffBonus
+
+Sources:
+- INT: 0.3% per point
+- Healing weapon bonus: 10-30%
+- Set bonus (Healer gear): 15-25%
+- Buffs: 10-20%
+
+Example Healer Build:
+- INT 120: +36%
+- Weapon: +25%
+- Set bonus: +20%
+- Buff: +15%
+- Total HEALPOW: +96%
+
+Base Heal 500 → Final Heal 980
+                </div>
+
+                <h3>Healing Spell Scaling</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Heal Type</th>
+                                <th>Base Value</th>
+                                <th>Scaling</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Minor Heal</td><td>200</td><td>+50% HEALPOW</td></tr>
+                            <tr><td>Heal</td><td>500</td><td>+100% HEALPOW</td></tr>
+                            <tr><td>Greater Heal</td><td>1000</td><td>+120% HEALPOW</td></tr>
+                            <tr><td>Heal Over Time</td><td>100/tick</td><td>+80% HEALPOW</td></tr>
+                            <tr><td>AoE Heal</td><td>300</td><td>+70% HEALPOW</td></tr>
+                            <tr><td>Emergency Heal</td><td>30% Max HP</td><td>+30% HEALPOW</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Potion System -->
+            <section class="content-section">
+                <h2>🧪 Potion System</h2>
+                
+                <h3>HP Potions</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Potion</th>
+                                <th>HP Restored</th>
+                                <th>Cooldown</th>
+                                <th>Level Req</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Minor HP Potion</td><td>200</td><td>30s</td><td>1</td></tr>
+                            <tr><td>HP Potion</td><td>500</td><td>30s</td><td>20</td></tr>
+                            <tr><td>Greater HP Potion</td><td>1000</td><td>30s</td><td>35</td></tr>
+                            <tr><td>Superior HP Potion</td><td>2000</td><td>30s</td><td>50</td></tr>
+                            <tr><td>Emergency HP Kit</td><td>50% Max HP</td><td>120s</td><td>40</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>FP Potions</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Potion</th>
+                                <th>FP Restored</th>
+                                <th>Cooldown</th>
+                                <th>Level Req</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Minor FP Potion</td><td>100</td><td>30s</td><td>1</td></tr>
+                            <tr><td>FP Potion</td><td>300</td><td>30s</td><td>20</td></tr>
+                            <tr><td>Greater FP Potion</td><td>600</td><td>30s</td><td>35</td></tr>
+                            <tr><td>Superior FP Potion</td><td>1200</td><td>30s</td><td>50</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Potion Cooldown Sharing</h3>
+                <div class="diagram">
+Potion Cooldown Groups:
+- HP Potions: Share 30s cooldown
+- FP Potions: Share 30s cooldown (separate from HP)
+- Emergency Items: Separate 120s cooldown
+- Food Buffs: Share 60s cooldown
+
+Note: HP and FP potions are on SEPARATE cooldowns,
+allowing both to be used in quick succession.
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <nav class="page-nav">
+                <a href="13-utility-stats.html" class="prev">
+                    <span>←</span>
+                    <div><div class="nav-label">Previous</div><div class="nav-title">Utility Stats</div></div>
+                </a>
+                <a href="15-economy-stats.html" class="next">
+                    <div><div class="nav-label">Next</div><div class="nav-title">Economy Stats</div></div>
+                    <span>→</span>
+                </a>
+            </nav>
+        </main>
+    </div>
+</body>
+</html>

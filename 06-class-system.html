@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>06 - Class System | Game Design Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"><span class="logo">⚔️</span><h2>Game Design Doc</h2></a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">PART A: GAME DESIGN</div>
+                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept Overview</a>
+                    <a href="02-high-concept.html" class="nav-link"><span class="icon">💡</span> High Concept</a>
+                    <a href="03-gameplay-loop.html" class="nav-link"><span class="icon">🔄</span> Gameplay Loop</a>
+                    <a href="04-core-mechanics.html" class="nav-link"><span class="icon">🎮</span> Core Mechanics</a>
+                    <a href="05-character-creation.html" class="nav-link"><span class="icon">👤</span> Character Creation</a>
+                    <a href="06-class-system.html" class="nav-link active"><span class="icon">⚔️</span> Class System</a>
+                    <a href="07-pvp-systems.html" class="nav-link"><span class="icon">🏆</span> PvP Systems</a>
+                    <a href="08-economy-system.html" class="nav-link "><span class="icon">💰</span> Economy System</a>
+                    <a href="09-social-features.html" class="nav-link"><span class="icon">👥</span> Social Features</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART B: STATS & FORMULA</div>
+                    <a href="10-base-values.html" class="nav-link"><span class="icon">📊</span> Base Values</a>
+                    <a href="11-offensive-stats.html" class="nav-link"><span class="icon">⚡</span> Offensive Stats</a>
+                    <a href="12-defensive-stats.html" class="nav-link"><span class="icon">🛡️</span> Defensive Stats</a>
+                    <a href="13-utility-stats.html" class="nav-link"><span class="icon">🔧</span> Utility Stats</a>
+                    <a href="14-sustain-stats.html" class="nav-link"><span class="icon">❤️</span> Sustain Stats</a>
+                    <a href="15-economy-stats.html" class="nav-link"><span class="icon">📈</span> Economy Stats</a>
+                    <a href="16-damage-calculation.html" class="nav-link"><span class="icon">🎯</span> Damage Calculation</a>
+					<a href="17-full-stats-overview.html" class="nav-link"><span class="icon">📖</span> Full Stats Overview</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART C: DATABASE</div>
+                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster Information</a>
+                    <a href="19-item-information.html" class="nav-link"><span class="icon">🎒</span> Item Information</a>
+                    <a href="20-skill-information.html" class="nav-link"><span class="icon">✨</span> Skill Information</a>
+                    <a href="21-class-tree.html" class="nav-link"><span class="icon">🌳</span> Class Tree Information</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content-page">
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a><span>/</span><span>Class System</span>
+                </div>
+                <h1><span class="icon">⚔️</span> Class System</h1>
+                <p class="description">4 class utama dengan karakteristik dan role yang berbeda dalam combat.</p>
+            </div>
+
+            <!-- Class Overview -->
+            <section class="content-section">
+                <h2>Class Overview</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Class</th>
+                                <th>Role</th>
+                                <th>Difficulty</th>
+                                <th>Best For</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>⚔️ Warrior</strong></td>
+                                <td>Tank / Melee DPS</td>
+                                <td><span class="tag tag-success">Easy</span></td>
+                                <td>New players, Solo play</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🏹 Ranger</strong></td>
+                                <td>Ranged DPS / Agile</td>
+                                <td><span class="tag tag-warning">Medium</span></td>
+                                <td>Kiting, PvP</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🔮 Spiritualist</strong></td>
+                                <td>Magic DPS / Support</td>
+                                <td><span class="tag tag-danger">Hard</span></td>
+                                <td>Group play, Burst damage</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🔧 Specialist</strong></td>
+                                <td>Crafter / Utility</td>
+                                <td><span class="tag tag-warning">Medium</span></td>
+                                <td>Economy, Support</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- WARRIOR -->
+            <section class="content-section">
+                <h2>⚔️ WARRIOR - Tank/Melee DPS</h2>
+                
+                <div class="class-card">
+                    <div class="class-header">
+                        <div class="class-icon">⚔️</div>
+                        <div class="class-info">
+                            <h3>Warrior</h3>
+                            <div class="role">Frontline Fighter</div>
+                            <div class="description">Kelas dengan HP dan Defense tertinggi. Cocok untuk pemain yang suka bertarung di garis depan dan menerima damage untuk tim.</div>
+                        </div>
+                    </div>
+
+                    <div class="class-stats">
+                        <div class="class-stat"><span class="label">Base HP</span><span class="stars">★★★★★</span></div>
+                        <div class="class-stat"><span class="label">Base DEF</span><span class="stars">★★★★☆</span></div>
+                        <div class="class-stat"><span class="label">Base ATK</span><span class="stars">★★★☆☆</span></div>
+                        <div class="class-stat"><span class="label">Speed</span><span class="stars">★★☆☆☆</span></div>
+                        <div class="class-stat"><span class="label">Solo Play</span><span class="stars">★★★★★</span></div>
+                        <div class="class-stat"><span class="label">Group Play</span><span class="stars">★★★★☆</span></div>
+                    </div>
+
+                    <div class="class-skills">
+                        <h4>Signature Skills</h4>
+                        <div class="skill-list">
+                            <div class="skill-item">
+                                <div class="skill-icon">💥</div>
+                                <div>
+                                    <div class="skill-name">Bash</div>
+                                    <div class="skill-desc">Basic melee strike dengan chance stun 15%</div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon">🛡️</div>
+                                <div>
+                                    <div class="skill-name">Shield Block</div>
+                                    <div class="skill-desc">Reduce incoming damage 50% selama 3 detik</div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon">📢</div>
+                                <div>
+                                    <div class="skill-name">War Cry</div>
+                                    <div class="skill-desc">Taunt enemies dalam radius 10m, +100% aggro</div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon">🏃</div>
+                                <div>
+                                    <div class="skill-name">Charge</div>
+                                    <div class="skill-desc">Dash ke target, deal damage + 30% slow</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Race Variants</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Race</th>
+                                <th>Name</th>
+                                <th>Special Trait</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>🤖 Accretia</td><td>Destroyer</td><td>+15% Stun duration, Extra armor</td></tr>
+                            <tr><td>👤 Bellato</td><td>Knight</td><td>Can use shields, Block bonus</td></tr>
+                            <tr><td>🧝 Cora</td><td>Champion</td><td>Force-enhanced attacks, Self-heal</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- RANGER -->
+            <section class="content-section">
+                <h2>🏹 RANGER - Ranged DPS / Agile</h2>
+                
+                <div class="class-card">
+                    <div class="class-header">
+                        <div class="class-icon">🏹</div>
+                        <div class="class-info">
+                            <h3>Ranger</h3>
+                            <div class="role">Hit and Run Specialist</div>
+                            <div class="description">Kelas dengan speed tertinggi dan damage tinggi. Positioning sangat penting. Squishy tapi deadly.</div>
+                        </div>
+                    </div>
+
+                    <div class="class-stats">
+                        <div class="class-stat"><span class="label">Base HP</span><span class="stars">★★☆☆☆</span></div>
+                        <div class="class-stat"><span class="label">Base DEF</span><span class="stars">★★☆☆☆</span></div>
+                        <div class="class-stat"><span class="label">Base ATK</span><span class="stars">★★★★☆</span></div>
+                        <div class="class-stat"><span class="label">Speed</span><span class="stars">★★★★★</span></div>
+                        <div class="class-stat"><span class="label">Crit Rate</span><span class="stars">★★★★☆</span></div>
+                        <div class="class-stat"><span class="label">PvP</span><span class="stars">★★★★★</span></div>
+                    </div>
+
+                    <div class="class-skills">
+                        <h4>Signature Skills</h4>
+                        <div class="skill-list">
+                            <div class="skill-item">
+                                <div class="skill-icon">🎯</div>
+                                <div>
+                                    <div class="skill-name">Precise Shot</div>
+                                    <div class="skill-desc">High damage single target, +20% crit chance</div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon">🌧️</div>
+                                <div>
+                                    <div class="skill-name">Multi Arrow</div>
+                                    <div class="skill-desc">AOE attack, hit up to 5 enemies</div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon">💨</div>
+                                <div>
+                                    <div class="skill-name">Evasion Roll</div>
+                                    <div class="skill-desc">Dodge roll dengan i-frame 0.5 detik</div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon">🪤</div>
+                                <div>
+                                    <div class="skill-name">Trap</div>
+                                    <div class="skill-desc">Place trap: 50% slow + damage over time</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Race Variants</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Race</th>
+                                <th>Name</th>
+                                <th>Special Trait</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>🤖 Accretia</td><td>Gunner</td><td>Uses guns, +10% attack range</td></tr>
+                            <tr><td>👤 Bellato</td><td>Archer</td><td>Bow specialist, faster attack speed</td></tr>
+                            <tr><td>🧝 Cora</td><td>Scout</td><td>Stealth abilities, +20% crit damage</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SPIRITUALIST -->
+            <section class="content-section">
+                <h2>🔮 SPIRITUALIST - Magic DPS / Support</h2>
+                
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠️ Race Restriction</div>
+                    <p>Spiritualist hanya tersedia untuk <strong>Bellato</strong> dan <strong>Cora</strong>. Accretia menggunakan <strong>Launcher</strong> sebagai pengganti.</p>
+                </div>
+
+                <div class="info-box success">
+                    <div class="info-box-title">🔥 PRIMARY ELEMENTAL DAMAGE USER</div>
+                    <p>Spiritualist adalah satu-satunya class yang fully designed untuk elemental damage. Dengan INT tinggi (14-24+), dapat mencapai 100% elemental affinity dengan gear yang tepat. Specialist dapat juga menggunakan elemental (secondary option dengan built-in resistance).</p>
+                </div>
+                
+                <div class="class-card">
+                    <div class="class-header">
+                        <div class="class-icon">🔮</div>
+                        <div class="class-info">
+                            <h3>Spiritualist</h3>
+                            <div class="role">Magic Specialist</div>
+                            <div class="description">Kelas dengan magic damage dan FP pool tertinggi. Bisa fokus DPS atau Support. Very squishy.</div>
+                        </div>
+                    </div>
+
+                    <div class="class-stats">
+                        <div class="class-stat"><span class="label">Base HP</span><span class="stars">★★☆☆☆</span></div>
+                        <div class="class-stat"><span class="label">Base FP</span><span class="stars">★★★★★</span></div>
+                        <div class="class-stat"><span class="label">Magic ATK</span><span class="stars">★★★★★</span></div>
+                        <div class="class-stat"><span class="label">Defense</span><span class="stars">★☆☆☆☆</span></div>
+                        <div class="class-stat"><span class="label">Utility</span><span class="stars">★★★★★</span></div>
+                        <div class="class-stat"><span class="label">Group Value</span><span class="stars">★★★★★</span></div>
+                    </div>
+
+                    <div class="class-skills">
+                        <h4>Signature Skills</h4>
+                        <div class="skill-list">
+                            <div class="skill-item">
+                                <div class="skill-icon">🔥</div>
+                                <div>
+                                    <div class="skill-name">Fireball</div>
+                                    <div class="skill-desc">AOE magic damage, burn effect</div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon">💚</div>
+                                <div>
+                                    <div class="skill-name">Heal</div>
+                                    <div class="skill-desc">Restore HP to self or ally</div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon">🔵</div>
+                                <div>
+                                    <div class="skill-name">Force Shield</div>
+                                    <div class="skill-desc">Magic barrier that absorbs damage</div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon">👻</div>
+                                <div>
+                                    <div class="skill-name">Summon Animus (Cora)</div>
+                                    <div class="skill-desc">Summon creature untuk assist combat</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Race Variants</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Race</th>
+                                <th>Name</th>
+                                <th>Special Trait</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>🤖 Accretia</td><td>❌ Launcher</td><td>Heavy ranged weapons instead of magic</td></tr>
+                            <tr><td>👤 Bellato</td><td>Caster</td><td>Balanced offense/support, buffs</td></tr>
+                            <tr><td>🧝 Cora</td><td>Summoner</td><td>Animus summons, strongest magic</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SPECIALIST -->
+            <section class="content-section">
+                <h2>🔧 SPECIALIST - Crafter / Utility</h2>
+
+                <div class="info-box success">
+                    <div class="info-box-title">🛡️ SECONDARY ELEMENTAL USER + RESISTANCE BONUS</div>
+                    <p>Specialist dapat menggunakan elemental damage (secondary, capped di 60-70% affinity). UNIQUE: Built-in +5-10% resistance terhadap SEMUA elemental damage. Desain ideal untuk versatile tank/support yang ingin casting magic sambil tetap survive.</p>
+                </div>
+                
+                <div class="class-card">
+                    <div class="class-header">
+                        <div class="class-icon">🔧</div>
+                        <div class="class-info">
+                            <h3>Specialist</h3>
+                            <div class="role">Support & Economy</div>
+                            <div class="description">Kelas dengan fokus crafting dan utility. Combat lebih lemah tapi essential untuk guild economy.</div>
+                        </div>
+                    </div>
+
+                    <div class="class-stats">
+                        <div class="class-stat"><span class="label">Base HP</span><span class="stars">★★★☆☆</span></div>
+                        <div class="class-stat"><span class="label">Base DEF</span><span class="stars">★★★☆☆</span></div>
+                        <div class="class-stat"><span class="label">Base ATK</span><span class="stars">★★☆☆☆</span></div>
+                        <div class="class-stat"><span class="label">Crafting</span><span class="stars">★★★★★</span></div>
+                        <div class="class-stat"><span class="label">Mining</span><span class="stars">★★★★★</span></div>
+                        <div class="class-stat"><span class="label">Support</span><span class="stars">★★★★☆</span></div>
+                    </div>
+
+                    <div class="class-skills">
+                        <h4>Signature Skills</h4>
+                        <div class="skill-list">
+                            <div class="skill-item">
+                                <div class="skill-icon">🗼</div>
+                                <div>
+                                    <div class="skill-name">Deploy Turret</div>
+                                    <div class="skill-desc">Summon auto-attacking turret</div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon">🔩</div>
+                                <div>
+                                    <div class="skill-name">Repair</div>
+                                    <div class="skill-desc">Heal MAU or restore equipment durability</div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon">⚗️</div>
+                                <div>
+                                    <div class="skill-name">Craft Mastery</div>
+                                    <div class="skill-desc">Passive: +30% crafting success rate</div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-icon">📦</div>
+                                <div>
+                                    <div class="skill-name">Supply Drop</div>
+                                    <div class="skill-desc">Create consumables untuk party</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <nav class="page-nav">
+                <a href="05-character-creation.html" class="prev">
+                    <span>←</span>
+                    <div><div class="nav-label">Previous</div><div class="nav-title">Character Creation</div></div>
+                </a>
+                <a href="07-pvp-systems.html" class="next">
+                    <div><div class="nav-label">Next</div><div class="nav-title">PvP Systems</div></div>
+                    <span>→</span>
+                </a>
+            </nav>
+        </main>
+    </div>
+</body>
+</html>

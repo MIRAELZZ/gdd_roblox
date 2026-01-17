@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>02 - High Concept | Game Design Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html">
+                    <span class="logo">⚔️</span>
+                    <h2>Game Design Doc</h2>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">PART A: GAME DESIGN</div>
+                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept Overview</a>
+                    <a href="02-high-concept.html" class="nav-link active"><span class="icon">💡</span> High Concept</a>
+                    <a href="03-gameplay-loop.html" class="nav-link"><span class="icon">🔄</span> Gameplay Loop</a>
+                    <a href="04-core-mechanics.html" class="nav-link"><span class="icon">🎮</span> Core Mechanics</a>
+                    <a href="05-character-creation.html" class="nav-link"><span class="icon">👤</span> Character Creation</a>
+                    <a href="06-class-system.html" class="nav-link"><span class="icon">⚔️</span> Class System</a>
+                    <a href="07-pvp-systems.html" class="nav-link"><span class="icon">🏆</span> PvP Systems</a>
+                    <a href="08-economy-system.html" class="nav-link"><span class="icon">💰</span> Economy System</a>
+                    <a href="09-social-features.html" class="nav-link"><span class="icon">👥</span> Social Features</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART B: STATS & FORMULA</div>
+                    <a href="10-base-values.html" class="nav-link"><span class="icon">📊</span> Base Values</a>
+                    <a href="11-offensive-stats.html" class="nav-link"><span class="icon">⚡</span> Offensive Stats</a>
+                    <a href="12-defensive-stats.html" class="nav-link"><span class="icon">🛡️</span> Defensive Stats</a>
+                    <a href="13-utility-stats.html" class="nav-link"><span class="icon">🔧</span> Utility Stats</a>
+                    <a href="14-sustain-stats.html" class="nav-link"><span class="icon">❤️</span> Sustain Stats</a>
+                    <a href="15-economy-stats.html" class="nav-link"><span class="icon">📈</span> Economy Stats</a>
+                    <a href="16-damage-calculation.html" class="nav-link"><span class="icon">🎯</span> Damage Calculation</a>
+                    <a href="17-full-stats-overview.html" class="nav-link"><span class="icon">📖</span> Full Stats Overview</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART C: DATABASE</div>
+                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster Information</a>
+                    <a href="19-item-information.html" class="nav-link"><span class="icon">🎒</span> Item Information</a>
+                    <a href="20-skill-information.html" class="nav-link"><span class="icon">✨</span> Skill Information</a>
+                    <a href="21-class-tree.html" class="nav-link"><span class="icon">🌳</span> Class Tree Information</a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content-page">
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <span>Part A: Game Design</span>
+                    <span>/</span>
+                    <span>High Concept</span>
+                </div>
+                <h1><span class="icon">💡</span> High Concept / Elevator Pitch</h1>
+                <p class="description">
+                    Ringkasan singkat tentang game yang menjelaskan inti gameplay dan pengalaman yang ditawarkan dalam 30 detik atau kurang.
+                </p>
+            </div>
+
+            <!-- Elevator Pitch -->
+            <section class="content-section">
+                <h2>Elevator Pitch</h2>
+                
+                <div style="background: linear-gradient(135deg, rgba(30, 58, 95, 0.5) 0%, rgba(74, 144, 217, 0.2) 100%); border: 2px solid var(--secondary); border-radius: var(--radius-lg); padding: 40px; text-align: center; margin: 30px 0;">
+                    <p style="font-size: 1.5rem; line-height: 1.8; color: var(--text-primary); font-weight: 500; margin: 0;">
+                        "Game <span style="color: var(--accent);">MMORPG Sci-Fi</span> dengan konsep <span style="color: var(--accent);">3 ras</span> yang saling berperang memperebutkan sumber daya planet. 
+                        Menghadirkan gameplay <span style="color: var(--warning);">RF Online</span> yang disederhanakan namun tetap mempertahankan esensi 
+                        <span style="color: var(--accent);">faction war</span> dan <span style="color: var(--accent);">progression system</span> yang addictive."
+                    </p>
+                </div>
+            </section>
+
+            <!-- Vision Statement -->
+            <section class="content-section">
+                <h2>Vision Statement</h2>
+                
+                <div class="info-box info">
+                    <div class="info-box-title">🎯 Game Vision</div>
+                    <p>Menciptakan pengalaman MMORPG yang accessible bagi pemain baru sambil menyediakan kedalaman gameplay yang cukup untuk memuaskan pemain veteran, dengan fokus pada kompetisi antar-faksi yang intens dan komunitas yang kuat.</p>
+                </div>
+
+                <h3>Core Pillars</h3>
+                
+                <div class="stat-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="stat-card" style="text-align: left; padding: 30px;">
+                        <div style="font-size: 2.5rem; margin-bottom: 15px;">⚔️</div>
+                        <div style="font-size: 1.2rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px;">Faction War</div>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">Pertempuran 3 ras yang menentukan nasib server. Setiap aksi pemain berkontribusi pada kemenangan rasnya.</p>
+                    </div>
+                    <div class="stat-card" style="text-align: left; padding: 30px;">
+                        <div style="font-size: 2.5rem; margin-bottom: 15px;">📈</div>
+                        <div style="font-size: 1.2rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px;">Progression</div>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">Sistem leveling dan upgrade yang rewarding dengan berbagai path untuk menjadi lebih kuat.</p>
+                    </div>
+                    <div class="stat-card" style="text-align: left; padding: 30px;">
+                        <div style="font-size: 2.5rem; margin-bottom: 15px;">👥</div>
+                        <div style="font-size: 1.2rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px;">Community</div>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">Guild system yang kuat dengan tujuan bersama. Pemain tumbuh bersama komunitasnya.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Setting & Lore -->
+            <section class="content-section">
+                <h2>Setting & Lore</h2>
+                
+                <h3>🌍 Planet Novus</h3>
+                <p>Di masa depan yang jauh, umat manusia telah menyebar ke berbagai galaksi. Planet Novus ditemukan sebagai sumber mineral langka yang sangat berharga - <strong style="color: var(--accent);">Crag</strong>.</p>
+                
+                <p>Tiga peradaban berbeda mengklaim hak atas planet ini, memulai konflik yang telah berlangsung selama berabad-abad:</p>
+
+                <div class="race-grid" style="margin-top: 30px;">
+                    <div class="race-card accretia">
+                        <div class="race-icon">🤖</div>
+                        <h3>Accretia Empire</h3>
+                        <p class="concept">Robot / Mecha / Cyborg</p>
+                        <p class="lore">"Efisiensi adalah segalanya. Emosi adalah kelemahan."</p>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Peradaban mesin yang telah menggantikan tubuh biologis mereka dengan komponen mekanis demi mencapai kesempurnaan.</p>
+                    </div>
+                    
+                    <div class="race-card bellato">
+                        <div class="race-icon">👤</div>
+                        <h3>Bellato Union</h3>
+                        <p class="concept">Humanoid / Human</p>
+                        <p class="lore">"Dengan teknologi, kita menaklukkan keterbatasan."</p>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Keturunan manusia yang bertahan dengan kecerdikan dan teknologi MAU (Massive Armor Unit) mereka.</p>
+                    </div>
+                    
+                    <div class="race-card cora">
+                        <div class="race-icon">🧝</div>
+                        <h3>Cora Holy Alliance</h3>
+                        <p class="concept">Elf-like / Spiritual</p>
+                        <p class="lore">"DECEM membimbing kita menuju kemenangan."</p>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Ras spiritual yang terhubung dengan kekuatan mistis Force dan dapat memanggil makhluk Animus.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Core Fantasy -->
+            <section class="content-section">
+                <h2>Core Fantasy</h2>
+                
+                <p>Apa yang pemain akan <em>rasakan</em> saat bermain:</p>
+
+                <div class="collapsible active">
+                    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                        <h4>🦸 Power Fantasy</h4>
+                        <span class="collapsible-icon">▼</span>
+                    </div>
+                    <div class="collapsible-content">
+                        <p>Pemain merasakan pertumbuhan kekuatan yang nyata. Dari pemula lemah menjadi pahlawan yang ditakuti di medan perang. Equipment yang berkilau, skill yang devastating, dan kemampuan untuk mengubah arah pertempuran.</p>
+                        <div class="info-box success">
+                            <p><em>"Aku masih ingat saat pertama kali membunuh monster sendirian. Sekarang aku bisa solo boss yang dulu butuh party."</em></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="collapsible">
+                    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                        <h4>🏆 Competitive Fantasy</h4>
+                        <span class="collapsible-icon">▼</span>
+                    </div>
+                    <div class="collapsible-content">
+                        <p>Menjadi bagian dari sesuatu yang lebih besar. Kontribusi personal yang berarti untuk kemenangan ras. Glory saat memenangkan Chip War. Nama yang dikenal di server.</p>
+                        <div class="info-box success">
+                            <p><em>"Guild kami berhasil kill Archon musuh! Seluruh ras dapat buff 24 jam karena usaha kami!"</em></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="collapsible">
+                    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                        <h4>🤝 Social Fantasy</h4>
+                        <span class="collapsible-icon">▼</span>
+                    </div>
+                    <div class="collapsible-content">
+                        <p>Membangun hubungan dengan sesama pemain. Teman yang selalu party bersama. Guild yang terasa seperti keluarga kedua. Veteran yang membantu newbie.</p>
+                        <div class="info-box success">
+                            <p><em>"Teman-teman guild ku sudah main bareng 2 tahun. Kami bahkan pernah meetup offline!"</em></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Unique Experience -->
+            <section class="content-section">
+                <h2>Unique Experience</h2>
+                
+                <h3>The Chip War Moment</h3>
+                <p>Bayangkan momen ini:</p>
+                
+                <div class="example-box">
+                    <p style="color: var(--text-secondary); line-height: 2;">
+                        Jam menunjukkan <strong style="color: var(--accent);">19:55</strong>. Chat ras mulai ramai. 
+                        <em>"CW 5 menit lagi!"</em> <em>"Guild A siap!"</em> <em>"Healer kumpul di base!"</em>
+                    </p>
+                    <p style="color: var(--text-secondary); line-height: 2;">
+                        <strong style="color: var(--accent);">20:00</strong> - Chip War dimulai. Ratusan pemain dari 3 ras bergerak menuju Crag Mine. 
+                        Layar penuh dengan efek skill. FPS drop tapi adrenalin naik.
+                    </p>
+                    <p style="color: var(--text-secondary); line-height: 2;">
+                        <strong style="color: var(--accent);">20:15</strong> - Accretia hampir menghancurkan chip Bellato. Tapi MAU unit datang! 
+                        Counter attack berhasil! Chat meledak dengan <em>"NICE!"</em> <em>"GG MAU!"</em>
+                    </p>
+                    <p style="color: var(--text-secondary); line-height: 2;">
+                        <strong style="color: var(--accent);">20:29</strong> - 1 menit tersisa. Cora Archon spotted! Focus fire! 
+                        <strong style="color: var(--success);">KILL!</strong> Bellato menang! Mining rate +50% untuk 24 jam!
+                    </p>
+                </div>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">💡 Design Goal</div>
+                    <p>Setiap Chip War harus terasa seperti event epic yang pemain tunggu-tunggu. Bukan routine, tapi momen yang membuat jantung berdebar.</p>
+                </div>
+            </section>
+
+            <!-- Key Emotions -->
+            <section class="content-section">
+                <h2>Target Emotions</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Emotion</th>
+                                <th>Trigger</th>
+                                <th>Frequency</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>😤 Adrenaline</strong></td>
+                                <td>Chip War, PvP encounters, Boss fights</td>
+                                <td>3x daily (scheduled)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>😊 Satisfaction</strong></td>
+                                <td>Level up, Upgrade success, Quest complete</td>
+                                <td>Continuous</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🎉 Excitement</strong></td>
+                                <td>Rare drop, PvP kill, Achievement unlock</td>
+                                <td>Random/Occasional</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🤗 Belonging</strong></td>
+                                <td>Guild activities, Race victory, Community events</td>
+                                <td>Daily</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🎯 Determination</strong></td>
+                                <td>Losing CW, Failed upgrade, Ganked by enemy</td>
+                                <td>Occasional</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <nav class="page-nav">
+                <a href="01-concept-overview.html" class="prev">
+                    <span>←</span>
+                    <div>
+                        <div class="nav-label">Previous</div>
+                        <div class="nav-title">Concept Overview</div>
+                    </div>
+                </a>
+                <a href="03-gameplay-loop.html" class="next">
+                    <div>
+                        <div class="nav-label">Next</div>
+                        <div class="nav-title">Core Gameplay Loop</div>
+                    </div>
+                    <span>→</span>
+                </a>
+            </nav>
+        </main>
+    </div>
+
+    <script>
+        function toggleCollapsible(header) {
+            const collapsible = header.parentElement;
+            collapsible.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

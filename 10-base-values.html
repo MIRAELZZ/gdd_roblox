@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 - Base Values & Constants | Game Design Document</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Custom styling for economy flow code-block */
+        .economy-flow-block {
+            background: var(--bg-code);
+            border-radius: var(--radius-md);
+            padding: 25px 35px;
+            margin: 20px 0;
+            border: 2px solid var(--border-color);
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.8rem;
+            line-height: 1.6;
+            overflow-x: auto;
+        }
+
+        .economy-flow-block .flow-line {
+            white-space: nowrap;
+            margin: 2px 0;
+        }
+
+        .economy-flow-block .flow-title {
+            font-weight: 700;
+            color: var(--warning);
+            letter-spacing: 2px;
+        }
+
+        .economy-flow-block .flow-header {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .economy-flow-block .sep {
+            color: var(--text-muted);
+        }
+
+        .economy-flow-block .item {
+            color: var(--text-secondary);
+        }
+
+        .economy-flow-block .flow-ratio {
+            color: var(--warning);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"><span class="logo">⚔️</span><h2>Game Design Doc</h2></a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">PART A: GAME DESIGN</div>
+                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept Overview</a>
+                    <a href="02-high-concept.html" class="nav-link"><span class="icon">💡</span> High Concept</a>
+                    <a href="03-gameplay-loop.html" class="nav-link"><span class="icon">🔄</span> Gameplay Loop</a>
+                    <a href="04-core-mechanics.html" class="nav-link"><span class="icon">🎮</span> Core Mechanics</a>
+                    <a href="05-character-creation.html" class="nav-link"><span class="icon">👤</span> Character Creation</a>
+                    <a href="06-class-system.html" class="nav-link"><span class="icon">⚔️</span> Class System</a>
+                    <a href="07-pvp-systems.html" class="nav-link"><span class="icon">🏆</span> PvP Systems</a>
+                    <a href="08-economy-system.html" class="nav-link"><span class="icon">💰</span> Economy System</a>
+                    <a href="09-social-features.html" class="nav-link"><span class="icon">👥</span> Social Features</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART B: STATS & FORMULA</div>
+                    <a href="10-base-values.html" class="nav-link active"><span class="icon">📊</span> Base Values</a>
+                    <a href="11-offensive-stats.html" class="nav-link"><span class="icon">⚡</span> Offensive Stats</a>
+                    <a href="12-defensive-stats.html" class="nav-link"><span class="icon">🛡️</span> Defensive Stats</a>
+                    <a href="13-utility-stats.html" class="nav-link"><span class="icon">🔧</span> Utility Stats</a>
+                    <a href="14-sustain-stats.html" class="nav-link"><span class="icon">❤️</span> Sustain Stats</a>
+                    <a href="15-economy-stats.html" class="nav-link"><span class="icon">📈</span> Economy Stats</a>
+                    <a href="16-damage-calculation.html" class="nav-link"><span class="icon">🎯</span> Damage Calculation</a>
+                    <a href="17-full-stats-overview.html" class="nav-link"><span class="icon">📖</span> Full Stats Overview</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART C: DATABASE</div>
+                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster Information</a>
+                    <a href="19-item-information.html" class="nav-link"><span class="icon">🎒</span> Item Information</a>
+                    <a href="20-skill-information.html" class="nav-link"><span class="icon">✨</span> Skill Information</a>
+                    <a href="21-class-tree.html" class="nav-link"><span class="icon">🌳</span> Class Tree Information</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content-page">
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a><span>/</span><span>Base Values & Constants</span>
+                </div>
+                <h1><span class="icon">📊</span> Base Values & Constants</h1>
+                <p class="description">Dokumentasi teknis untuk character base stats, global constants, dan stat caps.</p>
+            </div>
+
+            <!-- Overview -->
+            <section class="content-section">
+                <h2>📋 Overview</h2>
+                
+                <div class="info-box info">
+                    <div class="info-box-title">🔧 Technical Documentation</div>
+                    <p>Bagian ini berisi nilai-nilai dasar yang digunakan untuk kalkulasi stats dalam game. Semua formula menggunakan nilai-nilai ini sebagai foundation.</p>
+                </div>
+
+                <div class="diagram">
+STAT CALCULATION PRIORITY:
+1. Base Stats (Level 1 values)
+2. Level Scaling (per-level growth)
+3. Equipment Stats (flat bonuses)
+4. Buff/Skill Modifiers (% bonuses)
+5. Final Caps Applied
+
+Final Stat = min(Cap, (Base + LevelGrowth + Equipment) × (1 + BuffModifiers))
+                </div>
+            </section>
+
+            <!-- Primary Attributes -->
+            <section class="content-section">
+                <h2>💪 Primary Attributes</h2>
+                
+                <p>Setiap karakter memiliki 4 Primary Attributes yang mempengaruhi derived stats:</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Attribute</th>
+                                <th>Abbr</th>
+                                <th>Effects</th>
+                                <th>Primary For</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>💪 Strength</strong></td>
+                                <td>STR</td>
+                                <td>Physical ATK, Accuracy</td>
+                                <td>Warrior classes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🎯 Dexterity</strong></td>
+                                <td>DEX</td>
+                                <td>Evasion, Critical Rate</td>
+                                <td>Ranger classes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🧠 Intelligence</strong></td>
+                                <td>INT</td>
+                                <td>Magic ATK, FP Pool</td>
+                                <td>Spiritualist classes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>❤️ Stamina</strong></td>
+                                <td>STA</td>
+                                <td>HP Pool, HP Regen, Physical DEF</td>
+                                <td>All classes</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Attribute → Stat Conversion</h3>
+                <div class="diagram">
+STRENGTH (STR):
+1 STR = +2 Physical ATK
+1 STR = +1 Accuracy
+
+DEXTERITY (DEX):
+1 DEX = +0.5 Evasion
+1 DEX = +0.05% Critical Rate
+
+INTELLIGENCE (INT):
+1 INT = +3 Magic ATK
+1 INT = +5 FP
+1 INT = +0.4 Magic DEF
+1 INT = +0.25% Elemental Affinity (INT/4 = Affinity%)
+
+STAMINA (STA):
+1 STA = +10 HP
+1 STA = +0.5 HP Regen
+1 STA = +0.3 Physical DEF
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ELEMENTAL AFFINITY FROM INT:
+Base Affinity = INT / 4
+
+Examples:
+- INT 40 = 10% affinity
+- INT 100 = 25% affinity (Specialist base)
+- INT 120 = 30% affinity (Spiritualist base)
+- INT 200 = 50% affinity (soft cap area)
+- INT 400 = 100% affinity (hard cap)
+
+NOTE: This is WHY Spiritualist (INT +10 class bonus) is primary
+elemental user and Specialist (INT +5) is secondary.
+                </div>
+            </section>
+
+            <!-- Race Base Stats -->
+            <section class="content-section">
+                <h2>🎭 Race Base Stats (Level 1)</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stat</th>
+                                <th>🤖 Accretia</th>
+                                <th>👤 Bellato</th>
+                                <th>🧝 Cora</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>HP</strong></td>
+                                <td>150</td>
+                                <td>120</td>
+                                <td>100</td>
+                            </tr>
+                            <tr>
+                                <td><strong>FP</strong></td>
+                                <td>80</td>
+                                <td>100</td>
+                                <td>130</td>
+                            </tr>
+                            <tr>
+                                <td><strong>STR</strong></td>
+                                <td>12</td>
+                                <td>10</td>
+                                <td>8</td>
+                            </tr>
+                            <tr>
+                                <td><strong>DEX</strong></td>
+                                <td>8</td>
+                                <td>10</td>
+                                <td>10</td>
+                            </tr>
+                            <tr>
+                                <td><strong>INT</strong></td>
+                                <td>6</td>
+                                <td>10</td>
+                                <td>14</td>
+                            </tr>
+                            <tr>
+                                <td><strong>STA</strong></td>
+                                <td>14</td>
+                                <td>10</td>
+                                <td>8</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Points</strong></td>
+                                <td>40</td>
+                                <td>40</td>
+                                <td>40</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Race Passive Bonuses</h3>
+                <div class="race-grid">
+                    <div class="race-card accretia">
+                        <div class="race-icon">🤖</div>
+                        <h3>Accretia Empire</h3>
+                        <p class="concept">Robot / Mecha / Cyborg</p>
+                        <div class="race-bonus">
+                            <h4>RACIAL BONUSES</h4>
+                            <ul>
+                                <li>+10% Physical ATK</li>
+                                <li>+10% Global Defense</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="race-card bellato">
+                        <div class="race-icon">👤</div>
+                        <h3>Bellato Union</h3>
+                        <p class="concept">Humanoid / Human-like</p>
+                        <div class="race-bonus">
+                            <h4>RACIAL BONUSES</h4>
+                            <ul>
+                                <li>+10% Global Defense</li>
+                                <li>+10 Avoid</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="race-card cora">
+                        <div class="race-icon">🧝</div>
+                        <h3>Cora Holy Alliance</h3>
+                        <p class="concept">Elf-like / Spiritual</p>
+                        <div class="race-bonus">
+                            <h4>RACIAL BONUSES</h4>
+                            <ul>
+                                <li>+10% Global ATK</li>
+                                <li>+10 Accurate</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Class Base Stats -->
+            <section class="content-section">
+                <h2>⚔️ Class Stat Modifiers</h2>
+                
+                <p>Setelah memilih class di level 30, karakter mendapat stat modifier tambahan:</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Class</th>
+                                <th>HP Mod</th>
+                                <th>FP Mod</th>
+                                <th>Primary Stat Bonus</th>
+                                <th>Special</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>⚔️ Warrior</strong></td>
+                                <td>+25%</td>
+                                <td>+0%</td>
+                                <td>+8 STR, +5 STA</td>
+                                <td>Heavy armor mastery, High physical damage</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🏹 Ranger</strong></td>
+                                <td>+10%</td>
+                                <td>+15%</td>
+                                <td>+8 DEX, +4 INT</td>
+                                <td>Range bonus, High mobility</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🔫 Ranger (Launcher - Accretia)</strong></td>
+                                <td>+20%</td>
+                                <td>+10%</td>
+                                <td>+6 DEX, +6 STR</td>
+                                <td>AoE specialist, Heavy firepower</td>
+                            </tr>
+                            <tr>
+                                <td><strong>✨ Spiritualist</strong></td>
+                                <td>+0%</td>
+                                <td>+35%</td>
+                                <td>+10 INT, +4 STA</td>
+                                <td>Spell power bonus, Support abilities</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🔧 Specialist</strong></td>
+                                <td>+15%</td>
+                                <td>+20%</td>
+                                <td>+5 INT, +5 DEX, +4 STA</td>
+                                <td>Versatile, Can use all armor types</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠️ Class Notes</div>
+                    <p><strong>Warrior:</strong> Pure melee DPS/Tank hybrid. Can use Knife (1H + Shield) or Sword/Spear (2H)<br>
+                    <strong>Ranger:</strong> Ranged DPS with Bow/Gun. High mobility and precision<br>
+                    <strong>Launcher (Accretia):</strong> Accretia-exclusive heavy weapon specialist. AoE focused<br>
+                    <strong>Spiritualist:</strong> Magic DPS and support. Uses Staff (Bellato/Cora only)<br>
+                    <strong>Specialist:</strong> Jack-of-all-trades. Can adapt to any playstyle and use any armor type</p>
+                </div>
+            </section>
+
+            <!-- Level Scaling -->
+            <section class="content-section">
+                <h2>📈 Level Scaling</h2>
+                
+                <h3>Stats Per Level</h3>
+                <div class="diagram">
+HP Per Level = BaseHP × (1 + (Level - 1) × 0.08)
+FP Per Level = BaseFP × (1 + (Level - 1) × 0.06)
+
+Example (Level 50 Accretia Warrior):
+- Base HP: 150
+- Class Mod: +25% = 187.5
+- Level Scaling: 187.5 × (1 + 49 × 0.08) = 187.5 × 4.92 = 922.5
+- Final HP: ~923
+
+Stat Points Per Level:
+- Level 1-30: +3 points per level
+- Level 31-50: +4 points per level
+- Level 51-65: +5 points per level
+
+Total Stat Points at Level 65:
+- Levels 1-30: 30 × 3 = 90 points
+- Levels 31-50: 20 × 4 = 80 points
+- Levels 51-65: 15 × 5 = 75 points
+- Total: 245 additional stat points
+                </div>
+
+                <h3>Experience Required Per Level</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Level Range</th>
+                                <th>EXP Formula</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1-20</td>
+                                <td>Level² × 100</td>
+                                <td>Lv10: 10,000 EXP</td>
+                            </tr>
+                            <tr>
+                                <td>21-40</td>
+                                <td>Level² × 200 + 50,000</td>
+                                <td>Lv30: 230,000 EXP</td>
+                            </tr>
+                            <tr>
+                                <td>41-55</td>
+                                <td>Level² × 400 + 200,000</td>
+                                <td>Lv50: 1,200,000 EXP</td>
+                            </tr>
+                            <tr>
+                                <td>56-65</td>
+                                <td>Level² × 800 + 500,000</td>
+                                <td>Lv60: 3,380,000 EXP</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Global Constants -->
+            <section class="content-section">
+                <h2>🌐 Global Constants</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Constant</th>
+                                <th>Value</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>MAX_LEVEL</code></td>
+                                <td>65</td>
+                                <td>Maximum character level</td>
+                            </tr>
+                            <tr>
+                                <td><code>BASE_CRIT_RATE</code></td>
+                                <td>3%</td>
+                                <td>Default critical hit chance</td>
+                            </tr>
+                            <tr>
+                                <td><code>BASE_CRIT_DMG</code></td>
+                                <td>150%</td>
+                                <td>Default critical damage multiplier</td>
+                            </tr>
+                            <tr>
+                                <td><code>BASE_ACCURACY</code></td>
+                                <td>100</td>
+                                <td>Starting accuracy value</td>
+                            </tr>
+                            <tr>
+                                <td><code>BASE_EVASION</code></td>
+                                <td>30</td>
+                                <td>Starting evasion value</td>
+                            </tr>
+                            <tr>
+                                <td><code>BASE_MOVE_SPEED</code></td>
+                                <td>5.5 m/s</td>
+                                <td>Default movement speed</td>
+                            </tr>
+                            <tr>
+                                <td><code>BASE_ATTACK_SPEED</code></td>
+                                <td>1.0</td>
+                                <td>Attacks per second multiplier</td>
+                            </tr>
+                            <tr>
+                                <td><code>LEVEL_DIFF_PENALTY</code></td>
+                                <td>4%/level</td>
+                                <td>Accuracy/Evasion penalty per level difference</td>
+                            </tr>
+                            <tr>
+                                <td><code>DEFENSE_CONSTANT</code></td>
+                                <td>350</td>
+                                <td>Used in damage reduction formula</td>
+                            </tr>
+                            <tr>
+                                <td><code>PENETRATION_CONSTANT</code></td>
+                                <td>0.6</td>
+                                <td>Armor penetration effectiveness scaling</td>
+                            </tr>
+                            <tr>
+                                <td><code>BLOCK_REDUCTION</code></td>
+                                <td>60%</td>
+                                <td>Damage reduction when block succeeds</td>
+                            </tr>
+                            <tr>
+                                <td><code>PARRY_WINDOW</code></td>
+                                <td>0.3s</td>
+                                <td>Perfect parry timing window</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Stat Caps -->
+            <section class="content-section">
+                <h2>🔒 Stat Caps</h2>
+                
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠️ Important</div>
+                    <p>Stat caps mencegah power creep dan memastikan balance. Nilai melebihi cap tidak memberikan benefit tambahan.</p>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stat</th>
+                                <th>Soft Cap</th>
+                                <th>Hard Cap</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Critical Rate</strong></td>
+                                <td>35%</td>
+                                <td>55%</td>
+                                <td>Diminishing returns after soft cap</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Critical Damage</strong></td>
+                                <td>220%</td>
+                                <td>300%</td>
+                                <td>Base 150% + max 150% bonus</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Attack Speed</strong></td>
+                                <td>1.8</td>
+                                <td>2.3</td>
+                                <td>Multiplier of base attack speed</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Move Speed</strong></td>
+                                <td>7.5 m/s</td>
+                                <td>9.5 m/s</td>
+                                <td>Base 5.5 + max 4.0 bonus</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Damage Reduction</strong></td>
+                                <td>55%</td>
+                                <td>70%</td>
+                                <td>From defense stat only</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Evasion Rate</strong></td>
+                                <td>35%</td>
+                                <td>48%</td>
+                                <td>Against same-level enemies</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Block Rate</strong></td>
+                                <td>45%</td>
+                                <td>60%</td>
+                                <td>With shield equipped</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Lifesteal</strong></td>
+                                <td>12%</td>
+                                <td>22%</td>
+                                <td>Of physical damage dealt</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cooldown Reduction</strong></td>
+                                <td>25%</td>
+                                <td>35%</td>
+                                <td>Cannot reduce below 1 second</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Armor Penetration</strong></td>
+                                <td>35%</td>
+                                <td>45%</td>
+                                <td>% of enemy defense ignored</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Magic Penetration</strong></td>
+                                <td>30%</td>
+                                <td>40%</td>
+                                <td>% of enemy magic defense ignored</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Diminishing Returns Formula</h3>
+                <div class="diagram">
+For stats with soft caps, diminishing returns apply:
+
+If (RawValue <= SoftCap):
+    FinalValue = RawValue
+Else:
+    OverCap = RawValue - SoftCap
+    DiminishedBonus = OverCap × 0.5 × (1 - (OverCap / (HardCap - SoftCap)) × 0.5)
+    FinalValue = min(HardCap, SoftCap + DiminishedBonus)
+
+Example (Crit Rate):
+- Raw Crit: 48%
+- Soft Cap: 35%
+- Hard Cap: 55%
+- OverCap: 13%
+- DiminishedBonus: 13 × 0.5 × (1 - (13/20) × 0.5) = 6.5 × 0.675 = 4.39%
+- Final Crit: 39.39%
+                </div>
+            </section>
+
+            <!-- Equipment Stat Ranges -->
+            <section class="content-section">
+                <h2>🗡️ Equipment Stat Ranges</h2>
+                
+                <h3>Weapon Base Damage (Level 50 examples)</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Weapon Type</th>
+                                <th>Hands</th>
+                                <th>Min DMG</th>
+                                <th>Max DMG</th>
+                                <th>Speed</th>
+                                <th>Special</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Knife</strong></td>
+                                <td>1H</td>
+                                <td>65</td>
+                                <td>95</td>
+                                <td>1.4</td>
+                                <td>Can use with Shield</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sword</strong></td>
+                                <td>2H</td>
+                                <td>145</td>
+                                <td>210</td>
+                                <td>0.9</td>
+                                <td>High physical damage</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Spear</strong></td>
+                                <td>2H</td>
+                                <td>130</td>
+                                <td>195</td>
+                                <td>1.0</td>
+                                <td>Balanced reach & damage</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Staff</strong></td>
+                                <td>2H</td>
+                                <td>95</td>
+                                <td>165</td>
+                                <td>1.0</td>
+                                <td>Bellato & Cora only, Magic damage</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bow</strong></td>
+                                <td>2H</td>
+                                <td>75</td>
+                                <td>135</td>
+                                <td>1.1</td>
+                                <td>Long range, precision</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gun</strong></td>
+                                <td>2H</td>
+                                <td>50</td>
+                                <td>85</td>
+                                <td>1.9</td>
+                                <td>High attack speed</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Launcher</strong></td>
+                                <td>2H</td>
+                                <td>190</td>
+                                <td>285</td>
+                                <td>0.6</td>
+                                <td>Accretia only, AoE specialist</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Shield</strong></td>
+                                <td>Left Hand</td>
+                                <td colspan="3" style="text-align: center;">Defense Item</td>
+                                <td>Use with Knife only</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Armor Defense Values (Level 50 Full Set)</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Armor Type</th>
+                                <th>Physical DEF</th>
+                                <th>Magic DEF</th>
+                                <th>Weight</th>
+                                <th>Usable By</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Warrior Armor</strong></td>
+                                <td>280</td>
+                                <td>85</td>
+                                <td>Heavy</td>
+                                <td>Warrior class only</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Launcher Armor (Accretia)</strong></td>
+                                <td>225</td>
+                                <td>115</td>
+                                <td>Heavy</td>
+                                <td>Ranger Launcher (Accretia) only</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ranger Armor</strong></td>
+                                <td>165</td>
+                                <td>145</td>
+                                <td>Medium</td>
+                                <td>Ranger class (Bow/Gun)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Force Armor</strong></td>
+                                <td>95</td>
+                                <td>215</td>
+                                <td>Light</td>
+                                <td>Spiritualist class only</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Specialist Armor</strong></td>
+                                <td>Varies</td>
+                                <td>Varies</td>
+                                <td>Varies</td>
+                                <td>Can wear any armor type</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Shield (Bonus)</strong></td>
+                                <td>+60-110</td>
+                                <td>+25-55</td>
+                                <td>Medium</td>
+                                <td>With Knife weapon</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box info">
+                    <div class="info-box-title">🛡️ Armor System Notes</div>
+                    <p><strong>Warrior Armor:</strong> Highest physical defense, heavy plate armor, lowest mobility<br>
+                    <strong>Launcher Armor:</strong> Accretia exclusive, heavy armor with better magical protection than warrior armor, balanced for AoE combat<br>
+                    <strong>Ranger Armor:</strong> Balanced defense for bow/gun users, moderate mobility<br>
+                    <strong>Force Armor:</strong> Highest magic defense, high mobility, low physical defense<br>
+                    <strong>Specialist:</strong> Unique class that can adapt by wearing any armor type based on playstyle</p>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <nav class="page-nav">
+                <a href="09-social-features.html" class="prev">
+                    <span>←</span>
+                    <div><div class="nav-label">Previous</div><div class="nav-title">Social Features</div></div>
+                </a>
+                <a href="11-offensive-stats.html" class="next">
+                    <div><div class="nav-label">Next</div><div class="nav-title">Offensive Stats</div></div>
+                    <span>→</span>
+                </a>
+            </nav>
+        </main>
+    </div>
+</body>
+</html>

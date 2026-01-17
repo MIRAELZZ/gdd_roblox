@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05 - Character Creation | Game Design Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"><span class="logo">⚔️</span><h2>Game Design Doc</h2></a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">PART A: GAME DESIGN</div>
+                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept Overview</a>
+                    <a href="02-high-concept.html" class="nav-link"><span class="icon">💡</span> High Concept</a>
+                    <a href="03-gameplay-loop.html" class="nav-link"><span class="icon">🔄</span> Gameplay Loop</a>
+                    <a href="04-core-mechanics.html" class="nav-link"><span class="icon">🎮</span> Core Mechanics</a>
+                    <a href="05-character-creation.html" class="nav-link active"><span class="icon">👤</span> Character Creation</a>
+                    <a href="06-class-system.html" class="nav-link"><span class="icon">⚔️</span> Class System</a>
+                    <a href="07-pvp-systems.html" class="nav-link"><span class="icon">🏆</span> PvP Systems</a>
+                    <a href="08-economy-system.html" class="nav-link "><span class="icon">💰</span> Economy System</a>
+                    <a href="09-social-features.html" class="nav-link"><span class="icon">👥</span> Social Features</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART B: STATS & FORMULA</div>
+                    <a href="10-base-values.html" class="nav-link"><span class="icon">📊</span> Base Values</a>
+                    <a href="11-offensive-stats.html" class="nav-link"><span class="icon">⚡</span> Offensive Stats</a>
+                    <a href="12-defensive-stats.html" class="nav-link"><span class="icon">🛡️</span> Defensive Stats</a>
+                    <a href="13-utility-stats.html" class="nav-link"><span class="icon">🔧</span> Utility Stats</a>
+                    <a href="14-sustain-stats.html" class="nav-link"><span class="icon">❤️</span> Sustain Stats</a>
+                    <a href="15-economy-stats.html" class="nav-link"><span class="icon">📈</span> Economy Stats</a>
+                    <a href="17-full-stats-overview.html" class="nav-link"><span class="icon">📖</span> Full Stats Overview</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART C: DATABASE</div>
+                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster Information</a>
+                    <a href="19-item-information.html" class="nav-link"><span class="icon">🎒</span> Item Information</a>
+                    <a href="20-skill-information.html" class="nav-link"><span class="icon">✨</span> Skill Information</a>
+                    <a href="21-class-tree.html" class="nav-link"><span class="icon">🌳</span> Class Tree Information</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content-page">
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a><span>/</span><span>Character Creation</span>
+                </div>
+                <h1><span class="icon">👤</span> Character Creation System</h1>
+                <p class="description">Sistem pembuatan karakter termasuk pemilihan ras dan kustomisasi visual.</p>
+            </div>
+
+            <!-- Race Selection -->
+            <section class="content-section">
+                <h2>Race Selection</h2>
+                <p>Saat pertama kali masuk, pemain akan memilih salah satu dari 3 ras. Pilihan ini <strong>permanen</strong> dan menentukan:</p>
+                <ul>
+                    <li>Faksi dalam Chip War</li>
+                    <li>Racial bonuses dan abilities</li>
+                    <li>Starting location</li>
+                    <li>Available classes</li>
+                    <li>Visual appearance options</li>
+                </ul>
+
+                <div class="race-grid">
+                    <!-- Accretia -->
+                    <div class="race-card accretia">
+                        <div class="race-icon">🤖</div>
+                        <h3>Accretia Empire</h3>
+                        <p class="concept">Robot / Mecha / Cyborg</p>
+                        <p class="lore">"Efisiensi adalah segalanya. Emosi adalah kelemahan yang harus dihilangkan."</p>
+                        <div class="race-bonus">
+                            <h4>Racial Bonuses</h4>
+                            <ul>
+                                <li>+10% PATK (Physical Attack)</li>
+                                <li>+10% GDEFF (Global Defense)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Bellato -->
+                    <div class="race-card bellato">
+                        <div class="race-icon">👤</div>
+                        <h3>Bellato Union</h3>
+                        <p class="concept">Humanoid / Human-like</p>
+                        <p class="lore">"Dengan kecerdikan dan teknologi, kita akan menaklukkan semua keterbatasan."</p>
+                        <div class="race-bonus">
+                            <h4>Racial Bonuses</h4>
+                            <ul>
+                                <li>+10% GDEFF (Global Defense)</li>
+                                <li>+10 Avoid</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Cora -->
+                    <div class="race-card cora">
+                        <div class="race-icon">🧝</div>
+                        <h3>Cora Holy Alliance</h3>
+                        <p class="concept">Elf-like / Spiritual</p>
+                        <p class="lore">"DECEM membimbing langkah kita. Force mengalir dalam darah kita."</p>
+                        <div class="race-bonus">
+                            <h4>Racial Bonuses</h4>
+                            <ul>
+                                <li>+10% GATK (Global Attack)</li>
+                                <li>+10 Accurate</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Race Comparison -->
+            <section class="content-section">
+                <h2>Race Comparison</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>🤖 Accretia</th>
+                                <th>👤 Bellato</th>
+                                <th>🧝 Cora</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Playstyle</strong></td>
+                                <td>Tanky, Physical DPS</td>
+                                <td>Balanced, Versatile</td>
+                                <td>Magic DPS, Support</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Survivability</strong></td>
+                                <td>★★★★★</td>
+                                <td>★★★☆☆</td>
+                                <td>★★☆☆☆</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Damage Output</strong></td>
+                                <td>★★★☆☆</td>
+                                <td>★★★☆☆</td>
+                                <td>★★★★★</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Utility</strong></td>
+                                <td>★★☆☆☆</td>
+                                <td>★★★★☆ (MAU)</td>
+                                <td>★★★★★ (Animus)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Solo Play</strong></td>
+                                <td>★★★★★</td>
+                                <td>★★★★☆</td>
+                                <td>★★★☆☆</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Group Play</strong></td>
+                                <td>★★★☆☆</td>
+                                <td>★★★★☆</td>
+                                <td>★★★★★</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Special Feature</strong></td>
+                                <td>Launcher weapons</td>
+                                <td>MAU (Mech suit)</td>
+                                <td>Animus (Summons)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Character Customization -->
+            <section class="content-section">
+                <h2>Character Customization (Jika Memungkinkan saja,jika tidak Default saja)</h2> 
+                
+                <p>Setelah memilih ras, pemain dapat menyesuaikan tampilan karakter:</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Option</th>
+                                <th>Accretia</th>
+                                <th>Bellato</th>
+                                <th>Cora</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Face Type</strong></td>
+                                <td>5 helmet designs</td>
+                                <td>10 face options</td>
+                                <td>10 face options</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hair Style</strong></td>
+                                <td>N/A (robot)</td>
+                                <td>15 styles</td>
+                                <td>15 styles</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hair Color</strong></td>
+                                <td>N/A</td>
+                                <td>Color picker</td>
+                                <td>Color picker</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Skin/Metal Tone</strong></td>
+                                <td>5 metal finishes</td>
+                                <td>8 skin tones</td>
+                                <td>6 skin tones</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Body Type</strong></td>
+                                <td>3 frame sizes</td>
+                                <td>3 body types</td>
+                                <td>3 body types</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Eye Color</strong></td>
+                                <td>5 LED colors</td>
+                                <td>Color picker</td>
+                                <td>Color picker</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Voice</strong></td>
+                                <td>3 robotic voices</td>
+                                <td>4 voice types</td>
+                                <td>4 voice types</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Character Name</h3>
+                <div class="info-box info">
+                    <div class="info-box-title">📝 Naming Rules</div>
+                    <ul>
+                        <li>Length: 3-16 characters</li>
+                        <li>Allowed: Letters (A-Z, a-z), Numbers (0-9)</li>
+                        <li>Must be unique server-wide</li>
+                        <li>No offensive words (filtered)</li>
+                        <li>Cannot start with numbers</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Class Selection -->
+            <section class="content-section">
+                <h2>Class Selection</h2>
+                
+                <p>Setelah kustomisasi visual, pemain memilih class. Lihat <a href="06-class-system.html">Class System</a> untuk detail lengkap.</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Class</th>
+                                <th>🤖 Accretia</th>
+                                <th>👤 Bellato</th>
+                                <th>🧝 Cora</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>⚔️ Warrior</strong></td>
+                                <td>✅ Destroyer</td>
+                                <td>✅ Knight</td>
+                                <td>✅ Champion</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🏹 Ranger</strong></td>
+                                <td>✅ Gunner</td>
+                                <td>✅ Archer</td>
+                                <td>✅ Scout</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🔮 Spiritualist</strong></td>
+                                <td>❌ (Launcher)</td>
+                                <td>✅ Caster</td>
+                                <td>✅ Summoner</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🔧 Specialist</strong></td>
+                                <td>✅ Scientist</td>
+                                <td>✅ Crafter</td>
+                                <td>✅ Artisan</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠️ Important Note</div>
+                    <p>Class dapat diganti melalui <strong>Class Change Ticket</strong> (item langka) atau saat <strong>Class Advancement</strong> di Level 30. Namun, ras tidak dapat diubah setelah karakter dibuat.</p>
+                </div>
+            </section>
+
+            <!-- Starting Experience -->
+            <section class="content-section">
+                <h2>Starting Experience</h2>
+                
+                <p>Setelah karakter selesai dibuat:</p>
+                
+                <ol>
+                    <li><strong>Intro Cinematic</strong> - Cutscene singkat tentang lore ras</li>
+                    <li><strong>Tutorial Zone</strong> - Area aman untuk belajar basic controls</li>
+                    <li><strong>First Quest</strong> - Guided quest yang mengajarkan gameplay</li>
+                    <li><strong>Starter Gear</strong> - Equipment dasar sesuai class</li>
+                    <li><strong>HQ Introduction</strong> - Mengenal NPC dan fasilitas di headquarters</li>
+                </ol>
+
+                <h3>Starter Package</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Quantity</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Starter Weapon</td>
+                                <td>1</td>
+                                <td>Class-appropriate weapon</td>
+                            </tr>
+                            <tr>
+                                <td>Starter Armor Set</td>
+                                <td>1 set (5 pcs)</td>
+                                <td>Basic protection</td>
+                            </tr>
+                            <tr>
+                                <td>HP Potion (Small)</td>
+                                <td>20</td>
+                                <td>Healing</td>
+                            </tr>
+                            <tr>
+                                <td>FP Potion (Small)</td>
+                                <td>20</td>
+                                <td>Mana recovery</td>
+                            </tr>
+                            <tr>
+                                <td>Return Scroll</td>
+                                <td>5</td>
+                                <td>Teleport to HQ</td>
+                            </tr>
+                            <tr>
+                                <td>Starter Gold</td>
+                                <td>1,000</td>
+                                <td>Initial currency</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <nav class="page-nav">
+                <a href="04-core-mechanics.html" class="prev">
+                    <span>←</span>
+                    <div><div class="nav-label">Previous</div><div class="nav-title">Core Mechanics</div></div>
+                </a>
+                <a href="06-class-system.html" class="next">
+                    <div><div class="nav-label">Next</div><div class="nav-title">Class System</div></div>
+                    <span>→</span>
+                </a>
+            </nav>
+        </main>
+    </div>
+</body>
+</html>

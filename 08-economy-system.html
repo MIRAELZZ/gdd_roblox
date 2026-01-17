@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>08 - Economy System | Game Design Document</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Custom styling for economy flow */
+        .economy-flow-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            margin: 25px 0;
+        }
+
+        .economy-flow-title {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--warning);
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--warning);
+        }
+
+        .economy-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .economy-column {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 20px;
+            border-radius: var(--radius-md);
+        }
+
+        .column-header {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .economy-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .economy-list li {
+            padding: 8px 0;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .economy-list li::before {
+            content: '•';
+            color: var(--success);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-right: 8px;
+        }
+
+        .economy-ratio {
+            text-align: center;
+            padding: 20px;
+            background: rgba(243, 156, 18, 0.1);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--warning);
+        }
+
+        .economy-ratio strong {
+            color: var(--warning);
+            font-size: 1.1rem;
+        }
+
+        .economy-ratio p {
+            margin: 10px 0 0 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .economy-columns {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"><span class="logo">⚔️</span><h2>Game Design Doc</h2></a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">PART A: GAME DESIGN</div>
+                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept Overview</a>
+                    <a href="02-high-concept.html" class="nav-link"><span class="icon">💡</span> High Concept</a>
+                    <a href="03-gameplay-loop.html" class="nav-link"><span class="icon">🔄</span> Gameplay Loop</a>
+                    <a href="04-core-mechanics.html" class="nav-link"><span class="icon">🎮</span> Core Mechanics</a>
+                    <a href="05-character-creation.html" class="nav-link"><span class="icon">👤</span> Character Creation</a>
+                    <a href="06-class-system.html" class="nav-link"><span class="icon">⚔️</span> Class System</a>
+                    <a href="07-pvp-systems.html" class="nav-link"><span class="icon">🏆</span> PvP Systems</a>
+                    <a href="08-economy-system.html" class="nav-link active"><span class="icon">💰</span> Economy System</a>
+                    <a href="09-social-features.html" class="nav-link"><span class="icon">👥</span> Social Features</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART B: STATS & FORMULA</div>
+                    <a href="10-base-values.html" class="nav-link"><span class="icon">📊</span> Base Values</a>
+                    <a href="11-offensive-stats.html" class="nav-link"><span class="icon">⚡</span> Offensive Stats</a>
+                    <a href="12-defensive-stats.html" class="nav-link"><span class="icon">🛡️</span> Defensive Stats</a>
+                    <a href="13-utility-stats.html" class="nav-link"><span class="icon">🔧</span> Utility Stats</a>
+                    <a href="14-sustain-stats.html" class="nav-link"><span class="icon">❤️</span> Sustain Stats</a>
+                    <a href="15-economy-stats.html" class="nav-link"><span class="icon">📈</span> Economy Stats</a>
+                    <a href="16-damage-calculation.html" class="nav-link"><span class="icon">🎯</span> Damage Calculation</a>
+					<a href="17-full-stats-overview.html" class="nav-link"><span class="icon">📖</span> Full Stats Overview</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART C: DATABASE</div>
+                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster Information</a>
+                    <a href="19-item-information.html" class="nav-link"><span class="icon">🎒</span> Item Information</a>
+                    <a href="20-skill-information.html" class="nav-link"><span class="icon">✨</span> Skill Information</a>
+                    <a href="21-class-tree.html" class="nav-link"><span class="icon">🌳</span> Class Tree Information</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content-page">
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a><span>/</span><span>Economy System</span>
+                </div>
+                <h1><span class="icon">💰</span> Economy System</h1>
+                <p class="description">Sistem ekonomi game termasuk currency, trading, crafting, dan market.</p>
+            </div>
+
+            <!-- Currency Types -->
+            <section class="content-section">
+                <h2>💎 Currency Types</h2>
+                
+                <div class="info-box info">
+                    <div class="info-box-title">💡 Dual Currency System</div>
+                    <p>Game menggunakan dual currency: Gold (in-game) dan CP (premium). Keduanya bisa didapat tanpa real money.</p>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Currency</th>
+                                <th>Symbol</th>
+                                <th>How to Obtain</th>
+                                <th>Primary Use</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>💰 Gold</strong></td>
+                                <td>G</td>
+                                <td>Monster drops, Quests, Selling items, Trading</td>
+                                <td>NPC shops, Repairs, Crafting, Trading</td>
+                            </tr>
+                            <tr>
+                                <td><strong>💎 Contribution Points (CP)</strong></td>
+                                <td>CP</td>
+                                <td>Chip War, PvP, Achievements, Daily Login</td>
+                                <td>Premium items, Cosmetics, Convenience</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🎖️ Honor Points</strong></td>
+                                <td>HP</td>
+                                <td>PvP activities only</td>
+                                <td>PvP gear, Titles, Special items</td>
+                            </tr>
+                            <tr>
+                                <td><strong>⚙️ Guild Points</strong></td>
+                                <td>GP</td>
+                                <td>Guild activities, Donations</td>
+                                <td>Guild upgrades, Guild shop items</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🔮 Arcane Tokens</strong></td>
+                                <td>AT</td>
+                                <td>Dungeons, Raids, Events</td>
+                                <td>High-end gear, Rare materials</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>💰 Gold Economy Flow</h3>
+                <div class="economy-flow-container">
+                    <div class="economy-flow-title">GOLD ECONOMY FLOW</div>
+                    
+                    <div class="economy-columns">
+                        <div class="economy-column">
+                            <div class="column-header">GOLD SOURCES (Faucets)</div>
+                            <ul class="economy-list">
+                                <li>Monster Drops (40%)</li>
+                                <li>Quest Rewards (25%)</li>
+                                <li>Item Sales to NPC (15%)</li>
+                                <li>Daily/Event Rewards (10%)</li>
+                                <li>Mining/Gathering (10%)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="economy-column">
+                            <div class="column-header">GOLD SINKS (Drains)</div>
+                            <ul class="economy-list">
+                                <li>Equipment Repair (25%)</li>
+                                <li>Crafting Fees (20%)</li>
+                                <li>Enhancement Fees (20%)</li>
+                                <li>Teleport Costs (10%)</li>
+                                <li>Market Tax (15%)</li>
+                                <li>Skill Books (10%)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="economy-ratio">
+                        <strong>Target Ratio: Faucet : Sink = 1 : 0.85</strong>
+                        <p>(Slight inflation to reward active players)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trading System -->
+            <section class="content-section">
+                <h2>🔄 Trading System</h2>
+                
+                <h3>Player-to-Player Trade</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Detail</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Trade Window</strong></td>
+                                <td>Right-click player → Request Trade</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Max Items</strong></td>
+                                <td>12 items per trade</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Max Gold</strong></td>
+                                <td>999,999,999 Gold per trade</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Trade Lock</strong></td>
+                                <td>Both parties must confirm twice</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Trade Tax</strong></td>
+                                <td>2% dari total Gold (paid by receiver)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Trade Restrictions</strong></td>
+                                <td>Same race only (Neutral zone exception)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Item Restrictions</h3>
+                <div class="stat-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: var(--success);">✅</div>
+                        <div class="stat-label">Tradeable</div>
+                        <p style="font-size: 12px; margin-top: 10px;">Regular equipment, Materials, Consumables, Most crafted items</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: var(--warning);">⚠️</div>
+                        <div class="stat-label">Limited Trade</div>
+                        <p style="font-size: 12px; margin-top: 10px;">Enhanced items (1x trade only), Event items (race-locked)</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: var(--danger);">❌</div>
+                        <div class="stat-label">Untradeable</div>
+                        <p style="font-size: 12px; margin-top: 10px;">Quest items, Bound items, Honor gear, Premium bound items</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Auction House -->
+            <section class="content-section">
+                <h2>🏪 Auction House / Market</h2>
+                
+                <div class="info-box success">
+                    <div class="info-box-title">🌐 Cross-Race Market</div>
+                    <p>Auction House tersedia untuk semua race di Neutral Zone. Memungkinkan ekonomi global.</p>
+                </div>
+
+                <h3>Market Features</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Detail</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Listing Duration</strong></td>
+                                <td>24h / 48h / 72h (fee varies)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Listing Fee</strong></td>
+                                <td>1% / 2% / 3% of asking price</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sale Tax</strong></td>
+                                <td>5% of final sale price</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Max Listings</strong></td>
+                                <td>20 per character (upgradeable to 50)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Buyout Option</strong></td>
+                                <td>Instant purchase at set price</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bidding</strong></td>
+                                <td>Minimum increment: 5% of current bid</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Market Categories</h3>
+                <ul>
+                    <li><strong>Weapons:</strong> All weapon types, sorted by class/level</li>
+                    <li><strong>Armor:</strong> All armor pieces, sorted by class/level</li>
+                    <li><strong>Accessories:</strong> Rings, Necklaces, Earrings</li>
+                    <li><strong>Materials:</strong> Ores, Herbs, Monster drops</li>
+                    <li><strong>Consumables:</strong> Potions, Scrolls, Buffs</li>
+                    <li><strong>Crafting:</strong> Recipes, Blueprints, Components</li>
+                    <li><strong>Cosmetics:</strong> Costumes, Mounts, Pets (tradeable ones)</li>
+                </ul>
+            </section>
+
+            <!-- Crafting System -->
+            <section class="content-section">
+                <h2>🔨 Crafting System</h2>
+                
+                <h3>Crafting Professions</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Profession</th>
+                                <th>Creates</th>
+                                <th>Key Materials</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>⚔️ Weaponsmith</strong></td>
+                                <td>Melee weapons, Launchers</td>
+                                <td>Metal Ores, Crystals</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🛡️ Armorsmith</strong></td>
+                                <td>Armor pieces, Shields</td>
+                                <td>Metal Ores, Leather</td>
+                            </tr>
+                            <tr>
+                                <td><strong>💫 Jeweler</strong></td>
+                                <td>Accessories, Gems</td>
+                                <td>Gems, Rare metals</td>
+                            </tr>
+                            <tr>
+                                <td><strong>⚗️ Alchemist</strong></td>
+                                <td>Potions, Buffs, Upgrade materials</td>
+                                <td>Herbs, Monster parts</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🔧 Technician</strong></td>
+                                <td>MAU parts, Siege weapons (Bellato only)</td>
+                                <td>Tech components, Circuits</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Crafting Skill Levels</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Level</th>
+                                <th>Skill Points</th>
+                                <th>Can Craft</th>
+                                <th>Success Rate Bonus</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Novice</td>
+                                <td>0-99</td>
+                                <td>Lv 1-20 items</td>
+                                <td>+0%</td>
+                            </tr>
+                            <tr>
+                                <td>Apprentice</td>
+                                <td>100-299</td>
+                                <td>Lv 21-35 items</td>
+                                <td>+5%</td>
+                            </tr>
+                            <tr>
+                                <td>Journeyman</td>
+                                <td>300-499</td>
+                                <td>Lv 36-45 items</td>
+                                <td>+10%</td>
+                            </tr>
+                            <tr>
+                                <td>Expert</td>
+                                <td>500-749</td>
+                                <td>Lv 46-55 items</td>
+                                <td>+15%</td>
+                            </tr>
+                            <tr>
+                                <td>Master</td>
+                                <td>750-999</td>
+                                <td>Lv 56-65 items</td>
+                                <td>+20%</td>
+                            </tr>
+                            <tr>
+                                <td>Grandmaster</td>
+                                <td>1000</td>
+                                <td>All items + Special recipes</td>
+                                <td>+25%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Crafting Success Rate</h3>
+                <div class="diagram">
+Base Success Rate = Recipe Base Rate (60-95%)
+Final Success Rate = Base Rate + Skill Bonus + Tool Bonus + Buff Bonus
+
+Example:
+- Recipe Base: 70%
+- Master Skill Bonus: +20%
+- Premium Tool: +5%
+- Crafting Buff: +5%
+- Final Rate: 100% (capped)
+
+Failed Craft:
+- 50% chance: Lose all materials
+- 30% chance: Lose 50% materials
+- 20% chance: Get inferior quality item
+                </div>
+            </section>
+
+            <!-- Enhancement System -->
+            <section class="content-section">
+                <h2>⬆️ Enhancement System</h2>
+                
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠️ Risk vs Reward</div>
+                    <p>Enhancement memberikan boost signifikan tapi ada risiko kegagalan. Gunakan protection items untuk high-level upgrades.</p>
+                </div>
+
+                <h3>Upgrade Levels</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Level</th>
+                                <th>Success Rate</th>
+                                <th>Fail Effect</th>
+                                <th>Stat Bonus</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>+1 to +3</td>
+                                <td>95% / 90% / 85%</td>
+                                <td>Nothing happens</td>
+                                <td>+3% per level</td>
+                            </tr>
+                            <tr>
+                                <td>+4 to +5</td>
+                                <td>75% / 65%</td>
+                                <td>-1 level</td>
+                                <td>+4% per level</td>
+                            </tr>
+                            <tr>
+                                <td>+6 to +7</td>
+                                <td>50% / 40%</td>
+                                <td>-2 levels atau destroy</td>
+                                <td>+5% per level</td>
+                            </tr>
+                            <tr>
+                                <td>+8 to +9</td>
+                                <td>30% / 20%</td>
+                                <td>Destroy (75% chance)</td>
+                                <td>+7% per level</td>
+                            </tr>
+                            <tr>
+                                <td>+10 (MAX)</td>
+                                <td>10%</td>
+                                <td>Destroy (90% chance)</td>
+                                <td>+10% + Glow effect</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Protection Items</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Effect</th>
+                                <th>Obtainable From</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Luck Charm</strong></td>
+                                <td>+10% success rate</td>
+                                <td>Crafting, Events</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Protection Scroll</strong></td>
+                                <td>Prevents destruction on fail</td>
+                                <td>CP Shop, Rare drops</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Blessed Upgrade Stone</strong></td>
+                                <td>+20% rate, no downgrade on fail</td>
+                                <td>Raids, Events</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Perfect Upgrade Stone</strong></td>
+                                <td>100% success (up to +7)</td>
+                                <td>Special events only</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Mining System -->
+            <section class="content-section">
+                <h2>⛏️ Mining & Gathering</h2>
+                
+                <h3>Mining Nodes</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ore Type</th>
+                                <th>Location</th>
+                                <th>Rarity</th>
+                                <th>Uses</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Iron Ore</td>
+                                <td>All starting zones</td>
+                                <td><span class="tag">Common</span></td>
+                                <td>Basic crafting</td>
+                            </tr>
+                            <tr>
+                                <td>Silver Ore</td>
+                                <td>Mid-level zones</td>
+                                <td><span class="tag tag-primary">Uncommon</span></td>
+                                <td>Intermediate gear</td>
+                            </tr>
+                            <tr>
+                                <td>Gold Ore</td>
+                                <td>High-level zones</td>
+                                <td><span class="tag tag-warning">Rare</span></td>
+                                <td>Advanced gear, Jewelry</td>
+                            </tr>
+                            <tr>
+                                <td>Mithril Ore</td>
+                                <td>Crag Mine only</td>
+                                <td><span class="tag tag-danger">Epic</span></td>
+                                <td>Top-tier weapons</td>
+                            </tr>
+                            <tr>
+                                <td>Orichalcum</td>
+                                <td>Chip War reward zone</td>
+                                <td><span class="tag tag-success">Legendary</span></td>
+                                <td>Legendary crafting</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Mining Mechanics</h3>
+                <ul>
+                    <li><strong>Mining Tool:</strong> Required, affects speed and yield</li>
+                    <li><strong>Mining Skill:</strong> Levels up with use, unlocks better nodes</li>
+                    <li><strong>Node Respawn:</strong> 5-15 minutes depending on rarity</li>
+                    <li><strong>PvP Risk:</strong> Mining in contested zones = PvP enabled</li>
+                    <li><strong>Chip War Bonus:</strong> Winning race gets +50% yield in Crag Mine</li>
+                </ul>
+            </section>
+
+            <!-- NPC Shops -->
+            <section class="content-section">
+                <h2>🏬 NPC Shops</h2>
+                
+                <h3>Shop Types</h3>
+                <div class="stat-grid" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="stat-card" style="text-align: left; padding: 20px;">
+                        <h4 style="margin-bottom: 15px;">🗡️ Weapon Merchant</h4>
+                        <ul style="font-size: 13px;">
+                            <li>Basic weapons (Lv 1-30)</li>
+                            <li>Ammunition</li>
+                            <li>Weapon repair kits</li>
+                        </ul>
+                    </div>
+                    <div class="stat-card" style="text-align: left; padding: 20px;">
+                        <h4 style="margin-bottom: 15px;">🛡️ Armor Merchant</h4>
+                        <ul style="font-size: 13px;">
+                            <li>Basic armor (Lv 1-30)</li>
+                            <li>Shields</li>
+                            <li>Armor repair kits</li>
+                        </ul>
+                    </div>
+                    <div class="stat-card" style="text-align: left; padding: 20px;">
+                        <h4 style="margin-bottom: 15px;">⚗️ Potion Merchant</h4>
+                        <ul style="font-size: 13px;">
+                            <li>HP/FP Potions</li>
+                            <li>Buff scrolls</li>
+                            <li>Antidotes</li>
+                        </ul>
+                    </div>
+                    <div class="stat-card" style="text-align: left; padding: 20px;">
+                        <h4 style="margin-bottom: 15px;">📜 Skill Merchant</h4>
+                        <ul style="font-size: 13px;">
+                            <li>Skill books</li>
+                            <li>Class change items</li>
+                            <li>Stat reset scrolls</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Special Shops</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Shop</th>
+                                <th>Currency</th>
+                                <th>Items</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>💎 CP Shop</strong></td>
+                                <td>Contribution Points</td>
+                                <td>Premium consumables, Cosmetics, Convenience items</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🎖️ Honor Shop</strong></td>
+                                <td>Honor Points</td>
+                                <td>PvP gear, Titles, Special mounts</td>
+                            </tr>
+                            <tr>
+                                <td><strong>⚔️ Guild Shop</strong></td>
+                                <td>Guild Points</td>
+                                <td>Guild buffs, Banners, Territory items</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🔮 Arcane Shop</strong></td>
+                                <td>Arcane Tokens</td>
+                                <td>Raid gear, Legendary materials</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <nav class="page-nav">
+                <a href="07-pvp-systems.html" class="prev">
+                    <span>←</span>
+                    <div><div class="nav-label">Previous</div><div class="nav-title">PvP Systems</div></div>
+                </a>
+                <a href="09-social-features.html" class="next">
+                    <div><div class="nav-label">Next</div><div class="nav-title">Social Features</div></div>
+                    <span>→</span>
+                </a>
+            </nav>
+        </main>
+    </div>
+</body>
+</html>

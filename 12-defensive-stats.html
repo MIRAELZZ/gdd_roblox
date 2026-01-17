@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12 - Defensive Stats | Game Design Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"><span class="logo">⚔️</span><h2>Game Design Doc</h2></a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">PART A: GAME DESIGN</div>
+                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept Overview</a>
+                    <a href="02-high-concept.html" class="nav-link"><span class="icon">💡</span> High Concept</a>
+                    <a href="03-gameplay-loop.html" class="nav-link"><span class="icon">🔄</span> Gameplay Loop</a>
+                    <a href="04-core-mechanics.html" class="nav-link"><span class="icon">🎮</span> Core Mechanics</a>
+                    <a href="05-character-creation.html" class="nav-link"><span class="icon">👤</span> Character Creation</a>
+                    <a href="06-class-system.html" class="nav-link"><span class="icon">⚔️</span> Class System</a>
+                    <a href="07-pvp-systems.html" class="nav-link"><span class="icon">🏆</span> PvP Systems</a>
+                    <a href="08-economy-system.html" class="nav-link"><span class="icon">💰</span> Economy System</a>
+                    <a href="09-social-features.html" class="nav-link"><span class="icon">👥</span> Social Features</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART B: STATS & FORMULA</div>
+                    <a href="10-base-values.html" class="nav-link"><span class="icon">📊</span> Base Values</a>
+                    <a href="11-offensive-stats.html" class="nav-link"><span class="icon">⚡</span> Offensive Stats</a>
+                    <a href="12-defensive-stats.html" class="nav-link active"><span class="icon">🛡️</span> Defensive Stats</a>
+                    <a href="13-utility-stats.html" class="nav-link"><span class="icon">🔧</span> Utility Stats</a>
+                    <a href="14-sustain-stats.html" class="nav-link"><span class="icon">❤️</span> Sustain Stats</a>
+                    <a href="15-economy-stats.html" class="nav-link"><span class="icon">📈</span> Economy Stats</a>
+                    <a href="16-damage-calculation.html" class="nav-link"><span class="icon">🎯</span> Damage Calculation</a>
+                    <a href="17-full-stats-overview.html" class="nav-link"><span class="icon">📖</span> Full Stats Overview</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART C: DATABASE</div>
+                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster Information</a>
+                    <a href="19-item-information.html" class="nav-link"><span class="icon">🎒</span> Item Information</a>
+                    <a href="20-skill-information.html" class="nav-link"><span class="icon">✨</span> Skill Information</a>
+                    <a href="21-class-tree.html" class="nav-link"><span class="icon">🌳</span> Class Tree Information</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content-page">
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a><span>/</span><span>Defensive Stats</span>
+                </div>
+                <h1><span class="icon">🛡️</span> Defensive Stats</h1>
+                <p class="description">Dokumentasi lengkap untuk PDEF, MDEF, Evasion, Block, dan Status Resistance.</p>
+            </div>
+
+            <!-- Overview -->
+            <section class="content-section">
+                <h2>📋 Defensive Stats Overview</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stat</th>
+                                <th>Abbr</th>
+                                <th>Effect</th>
+                                <th>Primary Source</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Physical Defense</strong></td><td>PDEF</td><td>Reduces physical damage</td><td>Armor (by job type), STA</td></tr>
+                            <tr><td><strong>Magic Defense</strong></td><td>MDEF</td><td>Reduces magic damage</td><td>INT, Armor (by job type)</td></tr>
+                            <tr><td><strong>Global Defense</strong></td><td>GDEF</td><td>Bonus to BOTH PDEF & MDEF</td><td>Race passive, Equipment, Buffs</td></tr>
+                            <tr><td><strong>Evasion</strong></td><td>EVA</td><td>Chance to dodge attacks</td><td>DEX, Armor type</td></tr>
+                            <tr><td><strong>Block Rate</strong></td><td>BLOCK%</td><td>Chance to block with shield</td><td>Shield (Buckler only)</td></tr>
+                            <tr><td><strong>Block Value</strong></td><td>BVAL</td><td>Damage reduced when blocking</td><td>Shield (Buckler only)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Global Stats -->
+            <section class="content-section">
+                <h2>🌐 Global Stats (GATK & GDEF)</h2>
+                
+                <div class="info-box info">
+                    <div class="info-box-title">📝 Global Stats Definition</div>
+                    <p><strong>Global</strong> berarti bonus yang berlaku untuk KEDUA tipe (Physical & Magic) sekaligus.</p>
+                </div>
+
+                <div class="diagram">
+GLOBAL ATTACK (GATK):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Global ATK = Physical ATK + Magic ATK (combined)
+
+When you get "+10% Global ATK" bonus:
+→ Your Physical ATK increases by 10%
+→ Your Magic ATK increases by 10%
+
+Sources:
+- Race Passive (Cora: +10% Global ATK)
+- Equipment set bonuses
+- Buff skills
+- Potions
+
+
+GLOBAL DEFENSE (GDEF):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Global DEF = Physical DEF + Magic DEF (combined)
+
+When you get "+10% Global DEF" bonus:
+→ Your Physical DEF increases by 10%
+→ Your Magic DEF increases by 10%
+
+Sources:
+- Race Passive (Accretia & Bellato: +10% Global DEF)
+- Equipment set bonuses
+- Buff skills
+- Potions
+                </div>
+
+                <h3>Race Global Bonuses</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Race</th>
+                                <th>Global ATK</th>
+                                <th>Global DEF</th>
+                                <th>Other Bonus</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>🤖 Accretia</strong></td>
+                                <td>+10% Physical ATK</td>
+                                <td>+10% Global DEF</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>👤 Bellato</strong></td>
+                                <td>-</td>
+                                <td>+10% Global DEF</td>
+                                <td>+10 Evasion</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🧝 Cora</strong></td>
+                                <td>+10% Global ATK</td>
+                                <td>-</td>
+                                <td>+10 Accuracy</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box success">
+                    <div class="info-box-title">💡 Calculation Example</div>
+                    <p><strong>Cora Spiritualist with +10% Global ATK:</strong><br>
+                    Base PATK: 100 → Final PATK: 110 (+10%)<br>
+                    Base MATK: 300 → Final MATK: 330 (+10%)<br><br>
+                    <strong>Accretia Warrior with +10% Global DEF:</strong><br>
+                    Base PDEF: 400 → Final PDEF: 440 (+10%)<br>
+                    Base MDEF: 100 → Final MDEF: 110 (+10%)</p>
+                </div>
+            </section>
+
+            <!-- Physical Defense -->
+            <section class="content-section">
+                <h2>🛡️ Physical Defense (PDEF)</h2>
+                
+                <div class="info-box info">
+                    <div class="info-box-title">📖 How Defense Works</div>
+                    <p>Defense dikonversi ke Damage Reduction percentage menggunakan formula diminishing returns. Higher defense = better protection, but with diminishing efficiency.</p>
+                </div>
+
+                <div class="diagram">
+PDEF Calculation:
+PDEF = ArmorPDEF + (STA × 0.3) + ShieldPDEF + PotionPDEF
+
+Damage Reduction Formula:
+DamageReduction% = PDEF / (PDEF + DefenseConstant + AttackerLevel × 10)
+
+DefenseConstant = 350
+
+Example (Lv50 Warrior with 400 PDEF vs Lv50 attacker):
+DR% = 400 / (400 + 350 + 500) = 400/1250 = 32%
+
+If raw damage = 1000:
+Final damage = 1000 × (1 - 0.32) = 680
+                </div>
+
+                <h3>PDEF by Armor Type (Level 50 Full Set)</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Armor Type</th>
+                                <th>PDEF</th>
+                                <th>MDEF</th>
+                                <th>Weight</th>
+                                <th>Used By</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>⚔️ Warrior Armor</strong></td>
+                                <td>280</td>
+                                <td>85</td>
+                                <td>Heavy</td>
+                                <td>Warrior class only</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🔫 Launcher Armor</strong></td>
+                                <td>225</td>
+                                <td>115</td>
+                                <td>Heavy</td>
+                                <td>Ranger (Launcher - Accretia only)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🏹 Ranger Armor</strong></td>
+                                <td>165</td>
+                                <td>145</td>
+                                <td>Medium</td>
+                                <td>Ranger (Bow/Gun)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>✨ Force Armor</strong></td>
+                                <td>95</td>
+                                <td>215</td>
+                                <td>Light</td>
+                                <td>Spiritualist class only</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🔧 Specialist Armor</strong></td>
+                                <td>Varies</td>
+                                <td>Varies</td>
+                                <td>Varies</td>
+                                <td>Can wear any armor type</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box success">
+                    <div class="info-box-title">✅ Specialist Versatility</div>
+                    <p>Specialist dapat memakai semua jenis armor, memungkinkan adaptasi build:<br>
+                    • <strong>Warrior Armor</strong> → Tank/Melee Specialist<br>
+                    • <strong>Ranger Armor</strong> → Balanced Specialist<br>
+                    • <strong>Force Armor</strong> → Magic Specialist</p>
+                </div>
+
+                <h3>Defense to Damage Reduction (vs Lv50)</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PDEF</th>
+                                <th>Damage Reduction %</th>
+                                <th>Example (1000 raw dmg)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>200</td><td>19%</td><td>810 damage taken</td></tr>
+                            <tr><td>400</td><td>32%</td><td>680 damage taken</td></tr>
+                            <tr><td>600</td><td>41%</td><td>590 damage taken</td></tr>
+                            <tr><td>800</td><td>48%</td><td>520 damage taken</td></tr>
+                            <tr><td>1000</td><td>54%</td><td>460 damage taken</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Magic Defense -->
+            <section class="content-section">
+                <h2>✨ Magic Defense (MDEF)</h2>
+                
+                <div class="diagram">
+MDEF Calculation:
+MDEF = ArmorMDEF + (INT × 0.4) + PotionMDEF
+
+Magic Damage Reduction Formula:
+MagicDR% = MDEF / (MDEF + DefenseConstant + AttackerLevel × 8)
+
+DefenseConstant = 350
+
+Note: Magic defense scaling is slightly different than physical
+(×8 vs ×10 for attacker level factor)
+
+Example (Lv50 Spiritualist with 300 MDEF vs Lv50 caster):
+MagicDR% = 300 / (300 + 350 + 400) = 300/1050 = 28.6%
+                </div>
+
+                <h3>MDEF by Armor Type Comparison</h3>
+                <div class="stat-grid" style="grid-template-columns: repeat(4, 1fr);">
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: var(--danger);">280</div>
+                        <div class="stat-label">Warrior PDEF</div>
+                        <p style="font-size: 11px; margin-top: 8px; color: var(--text-muted);">85 MDEF<br>Lowest magic protection</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: var(--warning);">225</div>
+                        <div class="stat-label">Launcher PDEF</div>
+                        <p style="font-size: 11px; margin-top: 8px; color: var(--text-muted);">115 MDEF<br>Balanced protection</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: var(--primary);">165</div>
+                        <div class="stat-label">Ranger PDEF</div>
+                        <p style="font-size: 11px; margin-top: 8px; color: var(--text-muted);">145 MDEF<br>Balanced defense</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: var(--success);">95</div>
+                        <div class="stat-label">Force PDEF</div>
+                        <p style="font-size: 11px; margin-top: 8px; color: var(--text-muted);">215 MDEF<br>Highest magic protection</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Evasion -->
+            <section class="content-section">
+                <h2>💨 Evasion (EVA)</h2>
+                
+                <div class="info-box success">
+                    <div class="info-box-title">💡 Evasion vs Defense</div>
+                    <p>Evasion adalah "all or nothing" - either you dodge completely (0 damage) or you take full hit. Defense selalu mengurangi damage.</p>
+                </div>
+
+                <div class="diagram">
+EVA Calculation:
+EVA = BaseEVA + (DEX × 0.5) + EquipmentEVA + PotionEVA
+
+Base EVA = 30 (all characters)
+
+Evasion Chance Formula:
+EVAChance% = min(48%, (Your EVA - Enemy ACC) × 0.1 + 30%)
+
+Caps:
+- Soft Cap: 35%
+- Hard Cap: 48%
+
+Example (Ranger with 100 DEX):
+- Base EVA: 30
+- DEX 100: +50 EVA
+- Equipment: +20 EVA
+- Total EVA: 100
+
+vs Enemy ACC 400:
+EVAChance = (100 - 400) × 0.1 + 30% = -30 + 30 = 0%
+(Need more EVA or enemy needs lower ACC)
+                </div>
+
+                <h3>EVA by Armor Type</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Armor Type</th>
+                                <th>EVA Modifier</th>
+                                <th>Typical EVA%</th>
+                                <th>Best For</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Warrior Armor</td><td>-10%</td><td>5-15%</td><td>Tanking with defense</td></tr>
+                            <tr><td>Launcher Armor</td><td>-5%</td><td>10-20%</td><td>Mid-range combat</td></tr>
+                            <tr><td>Ranger Armor</td><td>+10%</td><td>25-35%</td><td>High mobility DPS</td></tr>
+                            <tr><td>Force Armor</td><td>+15%</td><td>30-40%</td><td>Kiting casters</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Block -->
+            <section class="content-section">
+                <h2>🛡️ Block (Shield - Buckler Only)</h2>
+                
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠️ Shield Required</div>
+                    <p>Block hanya berfungsi dengan Shield (Buckler). Hanya bisa diequip dengan Knife (1H weapon). Two-handed weapon users tidak bisa block.</p>
+                </div>
+
+                <div class="diagram">
+Shield Stats (Buckler):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Block Rate: +10% (Default)
+Block Value: 10% damage reduction
+Can only equip with: Knife (1H)
+
+Total Block Rate Calculation:
+BLOCK% = ShieldBase(10%) + Enhancements
+
+When Block Succeeds:
+BlockedDamage = RawDamage × (1 - 0.10)
+
+Example:
+- Base Block Rate: 10%
+- Shield +3 Enhancement: +3%
+- Total Block Rate: 13%
+
+When 13% block triggers on 1000 damage:
+Damage taken = 1000 × 0.90 = 900
+                </div>
+
+                <h3>Shield Enhancement Bonuses</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Enhancement</th>
+                                <th>Block Rate Bonus</th>
+                                <th>PDEF Bonus</th>
+                                <th>Total Block %</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>+0 (Base)</td><td>+0%</td><td>+60-110</td><td>10%</td></tr>
+                            <tr><td>+3</td><td>+3%</td><td>+66-121</td><td>13%</td></tr>
+                            <tr><td>+5</td><td>+5%</td><td>+72-133</td><td>15%</td></tr>
+                            <tr><td>+7</td><td>+7%</td><td>+78-144</td><td>17%</td></tr>
+                            <tr><td>+10 (MAX)</td><td>+10%</td><td>+90-165</td><td>20%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box info">
+                    <div class="info-box-title">🔄 Attack Resolution Order</div>
+                    <p>1. Check Evasion first (complete dodge)<br>
+                    2. If not evaded, check Block (10% damage reduction)<br>
+                    3. If not blocked, apply full damage with PDEF reduction</p>
+                </div>
+
+                <h3>Block Example Calculation</h3>
+                <div class="diagram">
+Scenario: Warrior with Knife + Shield (+7)
+
+Enemy attacks with 1000 raw damage:
+
+Step 1 - Evasion Check:
+- EVA: 50, Enemy ACC: 400
+- Evade chance: ~10%
+- Roll: 45 → Not evaded, proceed to step 2
+
+Step 2 - Block Check:
+- Block Rate: 17% (Shield +7)
+- Roll: 12 → Blocked!
+- Damage reduced by 10%: 1000 × 0.90 = 900
+
+Step 3 - Defense Reduction:
+- PDEF: 400 → 32% DR
+- Final damage: 900 × 0.68 = 612
+
+Without Shield (2H Sword):
+- Skip block step
+- Final damage: 1000 × 0.68 = 680
+                </div>
+            </section>
+
+            <!-- Status Resistance -->
+            <section class="content-section">
+                <h2>🛡️ Status Resistance</h2>
+                
+                <div class="diagram">
+Status Resistance Formula:
+ResistChance% = (STA × 0.1) + EquipmentResist + PotionResist
+
+Effect:
+- Reduces application chance
+- Reduces duration if applied
+
+Duration Reduction:
+ReducedDuration = BaseDuration × (1 - ResistChance% × 0.5)
+                </div>
+
+                <h3>Status Effects & Resistance</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Status Effect</th>
+                                <th>Base Resistance Source</th>
+                                <th>Additional Sources</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Stun</strong></td>
+                                <td>STA × 0.1%</td>
+                                <td>Heavy armor, Warrior passives</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Slow</strong></td>
+                                <td>STA × 0.1%</td>
+                                <td>Movement speed potions</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Silence</strong></td>
+                                <td>STA × 0.1%</td>
+                                <td>Spiritualist passives</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Knockback</strong></td>
+                                <td>STA × 0.1%</td>
+                                <td>Heavy armor (Warrior/Launcher)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Status Resistance by STA</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>STA</th>
+                                <th>Base Resist %</th>
+                                <th>With Equipment (+20%)</th>
+                                <th>Duration Reduction</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>50</td><td>5%</td><td>25%</td><td>12.5%</td></tr>
+                            <tr><td>80</td><td>8%</td><td>28%</td><td>14%</td></tr>
+                            <tr><td>100</td><td>10%</td><td>30%</td><td>15%</td></tr>
+                            <tr><td>150</td><td>15%</td><td>35%</td><td>17.5%</td></tr>
+                            <tr><td>200</td><td>20%</td><td>40%</td><td>20%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <nav class="page-nav">
+                <a href="11-offensive-stats.html" class="prev">
+                    <span>←</span>
+                    <div><div class="nav-label">Previous</div><div class="nav-title">Offensive Stats</div></div>
+                </a>
+                <a href="13-utility-stats.html" class="next">
+                    <div><div class="nav-label">Next</div><div class="nav-title">Utility Stats</div></div>
+                    <span>→</span>
+                </a>
+            </nav>
+        </main>
+    </div>
+</body>
+</html>

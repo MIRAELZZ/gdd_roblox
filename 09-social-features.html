@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>09 - Social Features | Game Design Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"><span class="logo">⚔️</span><h2>Game Design Doc</h2></a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">PART A: GAME DESIGN</div>
+                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept Overview</a>
+                    <a href="02-high-concept.html" class="nav-link"><span class="icon">💡</span> High Concept</a>
+                    <a href="03-gameplay-loop.html" class="nav-link"><span class="icon">🔄</span> Gameplay Loop</a>
+                    <a href="04-core-mechanics.html" class="nav-link"><span class="icon">🎮</span> Core Mechanics</a>
+                    <a href="05-character-creation.html" class="nav-link"><span class="icon">👤</span> Character Creation</a>
+                    <a href="06-class-system.html" class="nav-link"><span class="icon">⚔️</span> Class System</a>
+                    <a href="07-pvp-systems.html" class="nav-link"><span class="icon">🏆</span> PvP Systems</a>
+                    <a href="08-economy-system.html" class="nav-link"><span class="icon">💰</span> Economy System</a>
+                    <a href="09-social-features.html" class="nav-link active"><span class="icon">👥</span> Social Features</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART B: STATS & FORMULA</div>
+                    <a href="10-base-values.html" class="nav-link"><span class="icon">📊</span> Base Values</a>
+                    <a href="11-offensive-stats.html" class="nav-link"><span class="icon">⚡</span> Offensive Stats</a>
+                    <a href="12-defensive-stats.html" class="nav-link"><span class="icon">🛡️</span> Defensive Stats</a>
+                    <a href="13-utility-stats.html" class="nav-link"><span class="icon">🔧</span> Utility Stats</a>
+                    <a href="14-sustain-stats.html" class="nav-link"><span class="icon">❤️</span> Sustain Stats</a>
+                    <a href="15-economy-stats.html" class="nav-link"><span class="icon">📈</span> Economy Stats</a>
+                    <a href="16-damage-calculation.html" class="nav-link"><span class="icon">🎯</span> Damage Calculation</a>
+                <a href="17-full-stats-overview.html" class="nav-link"><span class="icon">📖</span> Full Stats Overview</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART C: DATABASE</div>
+                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster Information</a>
+                    <a href="19-item-information.html" class="nav-link"><span class="icon">🎒</span> Item Information</a>
+                    <a href="20-skill-information.html" class="nav-link"><span class="icon">✨</span> Skill Information</a>
+                    <a href="21-class-tree.html" class="nav-link"><span class="icon">🌳</span> Class Tree Information</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content-page">
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a><span>/</span><span>Social Features</span>
+                </div>
+                <h1><span class="icon">👥</span> Social Features</h1>
+                <p class="description">Fitur sosial termasuk Party, Guild, Friends list, dan Chat systems.</p>
+            </div>
+
+            <!-- Party System -->
+            <section class="content-section">
+                <h2>👨‍👩‍👧‍👦 Party System</h2>
+                
+                <div class="info-box info">
+                    <div class="info-box-title">🎮 Cooperative Gameplay</div>
+                    <p>Party system memungkinkan pemain untuk berbagi EXP, loot, dan menghadapi konten yang lebih sulit bersama.</p>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>Detail</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Max Members</strong></td>
+                                <td>8 players per party</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Race Restriction</strong></td>
+                                <td>Same race only (cross-race in neutral zones)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Level Range</strong></td>
+                                <td>±10 levels untuk optimal EXP share</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Distance Limit</strong></td>
+                                <td>Within 100m untuk EXP/loot share</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Party Roles</h3>
+                <div class="stat-grid" style="grid-template-columns: repeat(4, 1fr);">
+                    <div class="stat-card">
+                        <div class="stat-value">👑</div>
+                        <div class="stat-label">Leader</div>
+                        <p style="font-size: 11px; margin-top: 8px;">Invite, Kick, Set loot rules</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">⭐</div>
+                        <div class="stat-label">Sub-Leader</div>
+                        <p style="font-size: 11px; margin-top: 8px;">Invite members, Mark targets</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">👤</div>
+                        <div class="stat-label">Member</div>
+                        <p style="font-size: 11px; margin-top: 8px;">Standard participation</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">🔇</div>
+                        <div class="stat-label">Muted</div>
+                        <p style="font-size: 11px; margin-top: 8px;">Cannot use party chat</p>
+                    </div>
+                </div>
+
+                <h3>Loot Distribution Modes</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mode</th>
+                                <th>How It Works</th>
+                                <th>Best For</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Free For All</strong></td>
+                                <td>First to pick up gets it</td>
+                                <td>Casual grinding</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Round Robin</strong></td>
+                                <td>Rotates between members</td>
+                                <td>Fair distribution</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Need/Greed</strong></td>
+                                <td>Roll for rare items</td>
+                                <td>Dungeons, Raids</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Leader Distribute</strong></td>
+                                <td>Leader assigns all loot</td>
+                                <td>Organized groups</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Party EXP Bonus</h3>
+                <div class="diagram">
+Party EXP Bonus:
+- 2 members: +5% EXP
+- 3 members: +10% EXP
+- 4 members: +15% EXP
+- 5 members: +20% EXP
+- 6 members: +25% EXP
+- 7 members: +28% EXP
+- 8 members: +30% EXP
+
+Note: EXP dibagi rata, tapi bonus menutupi pembagian
+Full party (8) dengan +30% bonus = lebih efisien dari solo
+                </div>
+            </section>
+
+            <!-- Guild System -->
+            <section class="content-section">
+                <h2>🏰 Guild System</h2>
+                
+                <div class="info-box success">
+                    <div class="info-box-title">🌟 Core Social Feature</div>
+                    <p>Guild adalah fondasi sosial game. Memberikan akses ke Guild War, Territory, dan exclusive rewards.</p>
+                </div>
+
+                <h3>Guild Creation</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Requirement</th>
+                                <th>Detail</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Minimum Level</strong></td>
+                                <td>Level 20</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Creation Cost</strong></td>
+                                <td>100,000 Gold</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Founding Members</strong></td>
+                                <td>5 players required</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Name Length</strong></td>
+                                <td>3-16 characters</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Initial Capacity</strong></td>
+                                <td>30 members</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Guild Ranks</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Permissions</th>
+                                <th>Max Slots</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>👑 Guild Master</strong></td>
+                                <td>All permissions, Disband guild</td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <td><strong>⭐ Vice Master</strong></td>
+                                <td>Invite, Kick, Promote/Demote, War declaration</td>
+                                <td>3</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🎖️ Officer</strong></td>
+                                <td>Invite, Use guild bank, Edit MOTD</td>
+                                <td>10</td>
+                            </tr>
+                            <tr>
+                                <td><strong>⚔️ Elite</strong></td>
+                                <td>Invite, Limited bank access</td>
+                                <td>20</td>
+                            </tr>
+                            <tr>
+                                <td><strong>👤 Member</strong></td>
+                                <td>Basic guild features</td>
+                                <td>Unlimited</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🆕 Recruit</strong></td>
+                                <td>Limited features, 7-day probation</td>
+                                <td>Unlimited</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Guild Levels & Upgrades</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Guild Level</th>
+                                <th>EXP Required</th>
+                                <th>Max Members</th>
+                                <th>Perks Unlocked</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Level 1</td>
+                                <td>0</td>
+                                <td>30</td>
+                                <td>Basic guild features</td>
+                            </tr>
+                            <tr>
+                                <td>Level 2</td>
+                                <td>50,000</td>
+                                <td>40</td>
+                                <td>Guild Bank (50 slots)</td>
+                            </tr>
+                            <tr>
+                                <td>Level 3</td>
+                                <td>150,000</td>
+                                <td>50</td>
+                                <td>Guild Buff I (+5% EXP)</td>
+                            </tr>
+                            <tr>
+                                <td>Level 4</td>
+                                <td>350,000</td>
+                                <td>60</td>
+                                <td>Guild War participation</td>
+                            </tr>
+                            <tr>
+                                <td>Level 5</td>
+                                <td>700,000</td>
+                                <td>70</td>
+                                <td>Territory claim, Guild Buff II</td>
+                            </tr>
+                            <tr>
+                                <td>Level 6</td>
+                                <td>1,200,000</td>
+                                <td>80</td>
+                                <td>Guild Bank II (100 slots)</td>
+                            </tr>
+                            <tr>
+                                <td>Level 7</td>
+                                <td>2,000,000</td>
+                                <td>90</td>
+                                <td>Guild Buff III (+15% EXP)</td>
+                            </tr>
+                            <tr>
+                                <td>Level 8</td>
+                                <td>3,500,000</td>
+                                <td>100</td>
+                                <td>Guild Hall, All perks</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Guild Features</h3>
+                <div class="stat-grid" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="stat-card" style="text-align: left; padding: 20px;">
+                        <h4 style="margin-bottom: 15px;">🏦 Guild Bank</h4>
+                        <ul style="font-size: 13px;">
+                            <li>Shared storage for guild items</li>
+                            <li>Deposit/Withdraw logs</li>
+                            <li>Rank-based access control</li>
+                            <li>Gold storage dengan daily limits</li>
+                        </ul>
+                    </div>
+                    <div class="stat-card" style="text-align: left; padding: 20px;">
+                        <h4 style="margin-bottom: 15px;">🏰 Guild Hall</h4>
+                        <ul style="font-size: 13px;">
+                            <li>Private instance untuk guild</li>
+                            <li>NPC vendors dengan discount</li>
+                            <li>Training dummies</li>
+                            <li>Buff altars</li>
+                        </ul>
+                    </div>
+                    <div class="stat-card" style="text-align: left; padding: 20px;">
+                        <h4 style="margin-bottom: 15px;">🗺️ Territory System</h4>
+                        <ul style="font-size: 13px;">
+                            <li>Claim zones untuk guild</li>
+                            <li>Tax collection dari zone</li>
+                            <li>Defend dari other guilds</li>
+                            <li>Weekly territory wars</li>
+                        </ul>
+                    </div>
+                    <div class="stat-card" style="text-align: left; padding: 20px;">
+                        <h4 style="margin-bottom: 15px;">📊 Guild Missions</h4>
+                        <ul style="font-size: 13px;">
+                            <li>Daily guild quests</li>
+                            <li>Weekly challenges</li>
+                            <li>Guild boss raids</li>
+                            <li>Contribution rewards</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Friends System -->
+            <section class="content-section">
+                <h2>🤝 Friends System</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Detail</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Max Friends</strong></td>
+                                <td>100 (expandable to 200 with CP)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cross-Race Friends</strong></td>
+                                <td>Yes, but limited communication</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Online Status</strong></td>
+                                <td>Online, Away, Busy, Invisible</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Location Sharing</strong></td>
+                                <td>Optional, shows current zone</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Friend Features</h3>
+                <ul>
+                    <li><strong>Teleport to Friend:</strong> Cooldown 30 menit, biaya 5,000 Gold</li>
+                    <li><strong>Friend Party Bonus:</strong> +5% additional EXP saat party dengan friends</li>
+                    <li><strong>Gift System:</strong> Send tradeable items langsung ke friend</li>
+                    <li><strong>Friend Notes:</strong> Add private notes untuk setiap friend</li>
+                </ul>
+
+                <h3>Block List</h3>
+                <div class="info-box warning">
+                    <div class="info-box-title">🚫 Player Blocking</div>
+                    <p>Blocked players tidak bisa: whisper, trade, party invite, atau see your location.</p>
+                </div>
+            </section>
+
+            <!-- Chat System -->
+            <section class="content-section">
+                <h2>💬 Chat System</h2>
+                
+                <h3>Chat Channels</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Channel</th>
+                                <th>Color</th>
+                                <th>Range</th>
+                                <th>Command</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Local</strong></td>
+                                <td style="color: white;">White</td>
+                                <td>50m radius</td>
+                                <td>/s or /say</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Shout</strong></td>
+                                <td style="color: #f1c40f;">Yellow</td>
+                                <td>Current zone</td>
+                                <td>/sh or /shout</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Trade</strong></td>
+                                <td style="color: #2ecc71;">Green</td>
+                                <td>Current zone</td>
+                                <td>/tr or /trade</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Party</strong></td>
+                                <td style="color: #3498db;">Blue</td>
+                                <td>Party members</td>
+                                <td>/p or /party</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Guild</strong></td>
+                                <td style="color: #9b59b6;">Purple</td>
+                                <td>Guild members</td>
+                                <td>/g or /guild</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Race</strong></td>
+                                <td style="color: #e67e22;">Orange</td>
+                                <td>All same-race players</td>
+                                <td>/r or /race</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Whisper</strong></td>
+                                <td style="color: #e91e63;">Pink</td>
+                                <td>Specific player</td>
+                                <td>/w [name] or /whisper</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Global</strong></td>
+                                <td style="color: #e74c3c;">Red</td>
+                                <td>All players (costs 1,000 Gold)</td>
+                                <td>/gl or /global</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Chat Features</h3>
+                <ul>
+                    <li><strong>Chat Filters:</strong> Toggle channels on/off</li>
+                    <li><strong>Profanity Filter:</strong> Automatic (can be toggled)</li>
+                    <li><strong>Link Sharing:</strong> Item links, Location links</li>
+                    <li><strong>Emotes:</strong> /dance, /wave, /sit, etc.</li>
+                    <li><strong>Chat Macros:</strong> Save frequently used messages</li>
+                </ul>
+
+                <h3>Chat Moderation</h3>
+                <div class="diagram">
+Spam Protection:
+- Max 5 messages per 10 seconds
+- Repeat message cooldown: 30 seconds
+- Global chat cooldown: 5 minutes
+
+Penalties:
+- 1st offense: 10 minute mute
+- 2nd offense: 1 hour mute
+- 3rd offense: 24 hour mute
+- Repeated: Account review
+                </div>
+            </section>
+
+            <!-- Mentoring System -->
+            <section class="content-section">
+                <h2>📚 Mentoring System</h2>
+                
+                <div class="info-box info">
+                    <div class="info-box-title">🎓 Help New Players</div>
+                    <p>Veteran players dapat menjadi Mentor dan mendapat rewards saat membantu newbie.</p>
+                </div>
+
+                <h3>Mentor Requirements</h3>
+                <ul>
+                    <li>Level 50+ dengan at least 1 class mastered</li>
+                    <li>Account age minimal 30 hari</li>
+                    <li>Good standing (no recent bans)</li>
+                    <li>Pass mentor quiz tentang game mechanics</li>
+                </ul>
+
+                <h3>Mentee Eligibility</h3>
+                <ul>
+                    <li>Level 1-30</li>
+                    <li>Account age kurang dari 14 hari</li>
+                    <li>Belum pernah punya mentor</li>
+                </ul>
+
+                <h3>Mentor Rewards</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Milestone</th>
+                                <th>Reward</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Mentee reaches Level 20</td>
+                                <td>500 CP + Mentor EXP</td>
+                            </tr>
+                            <tr>
+                                <td>Mentee reaches Level 30</td>
+                                <td>1,000 CP + Mentor Title</td>
+                            </tr>
+                            <tr>
+                                <td>Mentee joins a Guild</td>
+                                <td>200 CP</td>
+                            </tr>
+                            <tr>
+                                <td>Mentee first Chip War</td>
+                                <td>300 CP</td>
+                            </tr>
+                            <tr>
+                                <td>5 Successful Mentees</td>
+                                <td>Exclusive Mentor Mount</td>
+                            </tr>
+                            <tr>
+                                <td>10 Successful Mentees</td>
+                                <td>Mentor Aura Effect</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Mail System -->
+            <section class="content-section">
+                <h2>📧 Mail System</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Detail</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Max Inbox</strong></td>
+                                <td>50 messages (100 with premium)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Attachment</strong></td>
+                                <td>Up to 5 items + Gold</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cross-Race Mail</strong></td>
+                                <td>Text only, no attachments</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mail Expiry</strong></td>
+                                <td>30 days</td>
+                            </tr>
+                            <tr>
+                                <td><strong>COD (Cash on Delivery)</strong></td>
+                                <td>Recipient pays Gold to receive</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sending Cost</strong></td>
+                                <td>100 Gold base + 1% of attachment value</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <nav class="page-nav">
+                <a href="08-economy-system.html" class="prev">
+                    <span>←</span>
+                    <div><div class="nav-label">Previous</div><div class="nav-title">Economy System</div></div>
+                </a>
+                <a href="10-base-values.html" class="next">
+                    <div><div class="nav-label">Next</div><div class="nav-title">Base Values & Constants</div></div>
+                    <span>→</span>
+                </a>
+            </nav>
+        </main>
+    </div>
+</body>
+</html>

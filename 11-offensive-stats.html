@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11 - Offensive Stats | Game Design Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"><span class="logo">⚔️</span><h2>Game Design Doc</h2></a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">PART A: GAME DESIGN</div>
+                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept Overview</a>
+                    <a href="02-high-concept.html" class="nav-link"><span class="icon">💡</span> High Concept</a>
+                    <a href="03-gameplay-loop.html" class="nav-link"><span class="icon">🔄</span> Gameplay Loop</a>
+                    <a href="04-core-mechanics.html" class="nav-link"><span class="icon">🎮</span> Core Mechanics</a>
+                    <a href="05-character-creation.html" class="nav-link"><span class="icon">👤</span> Character Creation</a>
+                    <a href="06-class-system.html" class="nav-link"><span class="icon">⚔️</span> Class System</a>
+                    <a href="07-pvp-systems.html" class="nav-link"><span class="icon">🏆</span> PvP Systems</a>
+                    <a href="08-economy-system.html" class="nav-link"><span class="icon">💰</span> Economy System</a>
+                    <a href="09-social-features.html" class="nav-link"><span class="icon">👥</span> Social Features</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART B: STATS & FORMULA</div>
+                    <a href="10-base-values.html" class="nav-link"><span class="icon">📊</span> Base Values</a>
+                    <a href="11-offensive-stats.html" class="nav-link active"><span class="icon">⚡</span> Offensive Stats</a>
+                    <a href="12-defensive-stats.html" class="nav-link"><span class="icon">🛡️</span> Defensive Stats</a>
+                    <a href="13-utility-stats.html" class="nav-link"><span class="icon">🔧</span> Utility Stats</a>
+                    <a href="14-sustain-stats.html" class="nav-link"><span class="icon">❤️</span> Sustain Stats</a>
+                    <a href="15-economy-stats.html" class="nav-link"><span class="icon">📈</span> Economy Stats</a>
+                    <a href="16-damage-calculation.html" class="nav-link"><span class="icon">🎯</span> Damage Calculation</a>
+                    <a href="17-full-stats-overview.html" class="nav-link"><span class="icon">📖</span> Full Stats Overview</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART C: DATABASE</div>
+                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster Information</a>
+                    <a href="19-item-information.html" class="nav-link"><span class="icon">🎒</span> Item Information</a>
+                    <a href="20-skill-information.html" class="nav-link"><span class="icon">✨</span> Skill Information</a>
+                    <a href="21-class-tree.html" class="nav-link"><span class="icon">🌳</span> Class Tree Information</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content-page">
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a><span>/</span><span>Offensive Stats</span>
+                </div>
+                <h1><span class="icon">⚡</span> Offensive Stats</h1>
+                <p class="description">Dokumentasi lengkap untuk Physical Attack, Magic Attack, Critical, Accuracy, dan Penetration.</p>
+            </div>
+
+            <!-- Overview -->
+            <section class="content-section">
+                <h2>📋 Offensive Stats Overview</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stat</th>
+                                <th>Abbr</th>
+                                <th>Type</th>
+                                <th>Primary Source</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Physical Attack</strong></td><td>PATK</td><td>Flat</td><td>STR, Weapon, Equipment</td></tr>
+                            <tr><td><strong>Magic Attack</strong></td><td>MATK</td><td>Flat</td><td>INT, Staff, Equipment</td></tr>
+                            <tr><td><strong>Global Attack</strong></td><td>GATK</td><td>Percentage</td><td>Race passive, Equipment, Buffs</td></tr>
+                            <tr><td><strong>Critical Rate</strong></td><td>CRIT</td><td>Percentage</td><td>DEX, Equipment, Potions</td></tr>
+                            <tr><td><strong>Critical Damage</strong></td><td>CDMG</td><td>Percentage</td><td>Equipment, Passives</td></tr>
+                            <tr><td><strong>Accuracy</strong></td><td>ACC</td><td>Flat</td><td>STR, Equipment, Level</td></tr>
+                            <tr><td><strong>Attack Speed</strong></td><td>ASPD</td><td>Multiplier</td><td>Weapon type, Equipment</td></tr>
+                            <tr><td><strong>Armor Penetration</strong></td><td>ARPEN</td><td>Percentage</td><td>Equipment, Skills</td></tr>
+                            <tr><td><strong>Magic Penetration</strong></td><td>MPEN</td><td>Percentage</td><td>Equipment, Skills</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- PATK -->
+            <section class="content-section">
+                <h2>💪 Physical Attack (PATK)</h2>
+                
+                <div class="info-box info">
+                    <div class="info-box-title">📖 Definition</div>
+                    <p>PATK adalah base damage untuk physical attacks (melee dan ranged). Digunakan oleh Warrior dan Ranger classes.</p>
+                </div>
+
+                <div class="diagram">
+PATK = (STR × 2) + WeaponPATK + EquipmentPATK + PotionPATK
+
+Components:
+- Base from STR: STR × 2
+- Weapon bonus: Listed on weapon
+- Equipment: Accessories, armor bonuses
+- Potion: Attack potions (+10% PATK)
+
+Example (Lv50 Warrior with 100 STR):
+- STR: 100 → 200 base PATK
+- Weapon: +60 PATK
+- Accessories: +40 PATK
+- Potion (Attack): +10% = +30
+- Total PATK: 330
+                </div>
+
+                <h3>PATK Sources by Level</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Level Range</th>
+                                <th>STR Range</th>
+                                <th>Weapon PATK</th>
+                                <th>Equipment PATK</th>
+                                <th>Total Estimate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1-20</td><td>10-30</td><td>10-25</td><td>5-15</td><td>40-90</td></tr>
+                            <tr><td>21-35</td><td>30-50</td><td>25-40</td><td>15-30</td><td>105-180</td></tr>
+                            <tr><td>36-45</td><td>50-75</td><td>40-55</td><td>30-50</td><td>190-305</td></tr>
+                            <tr><td>46-55</td><td>75-100</td><td>55-70</td><td>50-75</td><td>330-495</td></tr>
+                            <tr><td>56-65</td><td>100-130</td><td>70-90</td><td>75-110</td><td>525-750</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Global ATK -->
+            <section class="content-section">
+                <h2>🌐 Global Attack (GATK)</h2>
+                
+                <div class="info-box info">
+                    <div class="info-box-title">📝 Definition</div>
+                    <p><strong>Global Attack</strong> adalah bonus percentage yang berlaku untuk KEDUA Physical ATK dan Magic ATK sekaligus.</p>
+                </div>
+
+                <div class="diagram">
+GLOBAL ATK CALCULATION:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+When you have "+X% Global ATK" bonus:
+
+Final PATK = Base PATK × (1 + Global ATK%)
+Final MATK = Base MATK × (1 + Global ATK%)
+
+Sources:
+- Race Passive (Cora: +10% Global ATK)
+- Equipment set bonuses
+- Buff skills
+- Special potions
+
+Example (Cora with +10% Global ATK):
+- Base PATK: 150 → Final PATK: 165 (+15)
+- Base MATK: 400 → Final MATK: 440 (+40)
+                </div>
+
+                <h3>Global ATK Sources</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th>Global ATK Bonus</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Cora Race Passive</td><td>+10%</td><td>Permanent</td></tr>
+                            <tr><td>Accretia Race Passive</td><td>+10% Physical only</td><td>Not Global (PATK only)</td></tr>
+                            <tr><td>Elite Equipment Set</td><td>+5-15%</td><td>Set bonus</td></tr>
+                            <tr><td>Attack Buff Skills</td><td>+10-25%</td><td>Temporary</td></tr>
+                            <tr><td>Special Event Potions</td><td>+5-10%</td><td>Rare items</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠️ Important Note</div>
+                    <p>Accretia's <strong>+10% Physical ATK</strong> is NOT Global ATK - it only affects PATK, not MATK. Only Cora has true Global ATK as race passive.</p>
+                </div>
+            </section>
+
+            <!-- MATK -->
+            <section class="content-section">
+                <h2>✨ Magic Attack (MATK)</h2>
+                
+                <div class="diagram">
+MATK = (INT × 3) + WeaponMATK + EquipmentMATK + PotionMATK
+
+Components:
+- Base from INT: INT × 3 (higher scaling than PATK)
+- Weapon bonus: Staff MATK
+- Equipment: Accessories, Force armor bonuses
+- Potion: Attack potions (+10% MATK)
+
+Example (Lv50 Spiritualist with 120 INT):
+- INT: 120 → 360 base MATK
+- Staff: +90 MATK
+- Accessories: +50 MATK
+- Potion (Attack): +10% = +50
+- Total MATK: 550
+                </div>
+
+                <h3>Magic Elements (4 Elements)</h3>
+                <div class="stat-grid" style="grid-template-columns: repeat(4, 1fr);">
+                    <div class="stat-card" style="text-align: center; padding: 25px;">
+                        <div style="font-size: 3rem; margin-bottom: 10px;">🔥</div>
+                        <h4 style="color: #E74C3C; margin-bottom: 10px;">Fire</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">High burst damage<br>DoT (Burn) effects<br>Strong vs Earth</p>
+                    </div>
+                    <div class="stat-card" style="text-align: center; padding: 25px;">
+                        <div style="font-size: 3rem; margin-bottom: 10px;">💧</div>
+                        <h4 style="color: #3498DB; margin-bottom: 10px;">Water</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Healing boost<br>Slow effects<br>Strong vs Fire</p>
+                    </div>
+                    <div class="stat-card" style="text-align: center; padding: 25px;">
+                        <div style="font-size: 3rem; margin-bottom: 10px;">🌍</div>
+                        <h4 style="color: #8B4513; margin-bottom: 10px;">Earth</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Defense boost<br>Stun effects<br>Strong vs Wind</p>
+                    </div>
+                    <div class="stat-card" style="text-align: center; padding: 25px;">
+                        <div style="font-size: 3rem; margin-bottom: 10px;">💨</div>
+                        <h4 style="color: #95A5A6; margin-bottom: 10px;">Wind</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Speed boost<br>Knockback effects<br>Strong vs Water</p>
+                    </div>
+                </div>
+
+                <div class="info-box success">
+                    <div class="info-box-title">🔄 Element Rock-Paper-Scissors</div>
+                    <p><strong>Fire → Earth → Wind → Water → Fire</strong><br>
+                    Strong attacks deal +25% damage, Weak attacks deal -25% damage</p>
+                </div>
+            </section>
+
+            <!-- Critical Rate -->
+            <section class="content-section">
+                <h2>🎯 Critical Rate (CRIT)</h2>
+                
+                <div class="diagram">
+CRIT% = BaseCrit + (DEX × 0.05) + EquipmentCrit + PotionCrit
+
+Constants:
+- BaseCrit = 3% (all characters)
+- DEX scaling = 0.05% per point
+- Soft Cap = 35%
+- Hard Cap = 55%
+
+Example (Ranger with 100 DEX):
+- Base: 3%
+- DEX 100: +5%
+- Weapon: +6%
+- Accessories: +10%
+- Crit Potion: +10%
+- Raw Total: 34% (under soft cap)
+
+Level Difference Effect:
+- Attacking higher level: -4% crit per level diff
+- Attacking lower level: +2% crit per level diff (cap +10%)
+                </div>
+
+                <h3>Critical Rate by Class</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Class</th>
+                                <th>Typical DEX</th>
+                                <th>Base Crit from DEX</th>
+                                <th>Equipment Bonus</th>
+                                <th>Total Range</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Warrior</td><td>60-80</td><td>3-4%</td><td>10-15%</td><td>16-22%</td></tr>
+                            <tr><td>Ranger (Bow/Gun)</td><td>100-130</td><td>5-6.5%</td><td>15-25%</td><td>23-34%</td></tr>
+                            <tr><td>Ranger (Launcher)</td><td>80-100</td><td>4-5%</td><td>10-20%</td><td>17-28%</td></tr>
+                            <tr><td>Spiritualist</td><td>60-80</td><td>3-4%</td><td>5-15%</td><td>11-22%</td></tr>
+                            <tr><td>Specialist</td><td>80-100</td><td>4-5%</td><td>10-20%</td><td>17-28%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Critical Damage -->
+            <section class="content-section">
+                <h2>💥 Critical Damage (CDMG)</h2>
+                
+                <div class="diagram">
+CDMG% = BaseCDMG + EquipmentCDMG + PassiveCDMG
+
+Constants:
+- BaseCDMG = 150% (all characters)
+- Soft Cap = 220%
+- Hard Cap = 300%
+
+On Critical Hit:
+FinalDamage = NormalDamage × (CDMG% / 100)
+
+Example:
+- Base: 150%
+- Weapon: +25%
+- Accessories: +20%
+- Passive Skill: +10%
+- Total CDMG: 205%
+
+If normal hit = 1000 damage:
+Critical hit = 1000 × 2.05 = 2050 damage
+                </div>
+
+                <h3>CDMG Sources</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th>Typical Bonus</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Weapon (Enhanced)</td><td>+15-30%</td><td>Higher tier weapons</td></tr>
+                            <tr><td>Accessories (Ring/Necklace)</td><td>+10-20% each</td><td>Can stack multiple</td></tr>
+                            <tr><td>Armor Set Bonus</td><td>+10-20%</td><td>Requires full set</td></tr>
+                            <tr><td>Class Passive Skills</td><td>+10-15%</td><td>Ranger/Specialist focus</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Accuracy -->
+            <section class="content-section">
+                <h2>🎯 Accuracy (ACC)</h2>
+                
+                <div class="diagram">
+Accuracy = BaseACC + (STR × 1) + EquipmentACC + LevelBonus
+
+Constants:
+- BaseACC = 100 (all characters)
+- STR scaling = 1 ACC per point
+- Level bonus = 2 ACC per level
+
+Hit Chance Formula:
+HitChance% = min(95, max(5, 80 + (YourACC - EnemyEVA) × 0.1))
+
+Example (Lv50 Warrior vs Lv50 Enemy):
+- Base: 100
+- STR 100: +100
+- Level 50: +100
+- Equipment: +50
+- Total ACC: 350
+
+Enemy EVA: 200
+HitChance = 80 + (350 - 200) × 0.1 = 95% (capped)
+                </div>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠️ Level Difference Penalty</div>
+                    <p>Attacking targets higher level than you applies accuracy penalty:<br>
+                    <strong>-4% hit chance per level difference</strong></p>
+                </div>
+            </section>
+
+            <!-- Attack Speed -->
+            <section class="content-section">
+                <h2>⚡ Attack Speed (ASPD)</h2>
+                
+                <div class="diagram">
+ASPD = WeaponBaseSpeed × (1 + EquipBonus + PotionBonus)
+
+Attacks Per Second = WeaponBaseAPS × ASPD
+
+Constants:
+- Minimum ASPD = 0.5 (half speed)
+- Base ASPD = 1.0 (no bonus)
+- Soft Cap = 1.8
+- Hard Cap = 2.3
+
+Example (Sword):
+- Weapon Base Speed: 0.9 APS
+- Equipment: +20% ASPD
+- Speed Potion: +20% ASPD
+- ASPD Multiplier: 1.40
+- Final APS: 0.9 × 1.40 = 1.26 attacks/sec
+                </div>
+
+                <h3>Weapon Base Attack Speeds</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Weapon</th>
+                                <th>Base APS</th>
+                                <th>Category</th>
+                                <th>Primary Class</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Knife (1H)</td><td>1.4</td><td>Fast</td><td>Warrior</td></tr>
+                            <tr><td>Sword (2H)</td><td>0.9</td><td>Slow</td><td>Warrior</td></tr>
+                            <tr><td>Spear (2H)</td><td>1.0</td><td>Normal</td><td>Warrior</td></tr>
+                            <tr><td>Bow</td><td>1.1</td><td>Normal</td><td>Ranger</td></tr>
+                            <tr><td>Gun</td><td>1.9</td><td>Very Fast</td><td>Ranger</td></tr>
+                            <tr><td>Launcher</td><td>0.6</td><td>Very Slow</td><td>Ranger (Accretia)</td></tr>
+                            <tr><td>Staff</td><td>1.0</td><td>Normal</td><td>Spiritualist</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Penetration -->
+            <section class="content-section">
+                <h2>🔱 Penetration (ARPEN/MPEN)</h2>
+                
+                <div class="diagram">
+Armor Penetration (ARPEN) ignores % of enemy's Physical DEF
+Magic Penetration (MPEN) ignores % of enemy's Magic DEF
+
+EffectiveDEF = EnemyDEF × (1 - PEN%)
+
+Constants:
+- Soft Cap = 35%
+- Hard Cap = 45%
+
+Example:
+- Enemy PDEF: 400
+- Your ARPEN: 25%
+- Effective DEF: 400 × 0.75 = 300
+- You deal more damage due to lower effective defense
+                </div>
+
+                <h3>Penetration Sources</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th>ARPEN</th>
+                                <th>MPEN</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Weapons (Enhanced)</td><td>5-15%</td><td>5-15%</td></tr>
+                            <tr><td>Accessories</td><td>5-10%</td><td>5-10%</td></tr>
+                            <tr><td>Class Passive Skills</td><td>10-20%</td><td>10-20%</td></tr>
+                            <tr><td>Armor Set Bonus</td><td>5-10%</td><td>5-10%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Elemental Affinity -->
+            <section class="content-section">
+                <h2>✨ Elemental Affinity (ELEM AFF)</h2>
+                
+                <div class="info-box info">
+                    <div class="info-box-title">📖 Definition</div>
+                    <p>Elemental Affinity adalah multiplier untuk elemental spell damage. Scales dengan INT dan equipment, bukan class passive.</p>
+                </div>
+
+                <div class="diagram">
+ELEMENTAL AFFINITY FORMULA:
+Affinity% = (INT / 4) + Equipment + Skills + Buffs
+
+SCALING FROM INT:
+- INT 40:  10% affinity
+- INT 80:  20% affinity
+- INT 120: 30% affinity (Spiritualist typical)
+- INT 160: 40% affinity (soft cap area)
+- INT 200: 50% affinity (soft cap)
+- INT 400: 100% affinity (hard cap)
+
+CLASS CAPABILITY:
+✨ Spiritualist: INT 14-24+ → Can reach 100% affinity
+🔧 Specialist: INT 10-20 → Can reach 60-70% affinity
+⚔️ Warrior/Ranger: INT 6-14 → NOT viable (1-3% affinity)
+
+EQUIPMENT BONUS (Additional):
+- Element gear: +5-15%
+- Element stone: +10-25%
+- Element relic: +20-40%
+- Element ring: +10%
+- Element amulet: +12-15%
+
+SKILL PASSIVES (Per-skill):
+- Element Mastery: +10-15% (when using that element)
+- Element Attunement: +5-10%
+
+TEMPORARY BUFFS:
+- Elemental Buff: +15-25% (duration)
+
+CAPS:
+Soft Cap: 50% (diminishing returns above)
+Hard Cap: 100% (absolute maximum)
+                </div>
+
+                <h3>Affinity by Class Level Range</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Class</th>
+                                <th>INT Range</th>
+                                <th>Base Affinity (INT/4)</th>
+                                <th>With Gear</th>
+                                <th>Max Potential</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Spiritualist</strong></td>
+                                <td>14-24+</td>
+                                <td>3.5-6%</td>
+                                <td>40-50%</td>
+                                <td>100%+ (PRIMARY)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Specialist</strong></td>
+                                <td>10-20</td>
+                                <td>2.5-5%</td>
+                                <td>30-40%</td>
+                                <td>60-70% (SECONDARY)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Warrior</strong></td>
+                                <td>6-14</td>
+                                <td>1.5-3.5%</td>
+                                <td>20-30%</td>
+                                <td>NOT VIABLE</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ranger</strong></td>
+                                <td>4-10</td>
+                                <td>1-2.5%</td>
+                                <td>15-25%</td>
+                                <td>NOT VIABLE</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Launcher</strong></td>
+                                <td>6-12</td>
+                                <td>1.5-3%</td>
+                                <td>15-25%</td>
+                                <td>NOT VIABLE</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- DPS Calculation -->
+            <section class="content-section">
+                <h2>📊 DPS (Damage Per Second)</h2>
+                
+                <div class="diagram">
+Simplified DPS Formula:
+
+DPS = AvgDamagePerHit × AttacksPerSecond × (1 + CritContribution)
+
+Where:
+- AvgDamagePerHit = Weapon damage + ATK (after defense reduction)
+- AttacksPerSecond = WeaponAPS × ASPD multiplier
+- CritContribution = CRIT% × (CDMG% - 100%) / 100
+
+Example (Warrior):
+- Avg Damage per hit: 600
+- APS: 0.9 (Sword base)
+- ASPD: 1.2x = 1.08 attacks/sec
+- Crit Rate: 20%
+- Crit Damage: 200%
+
+CritContribution = 0.20 × (2.0 - 1.0) = 0.20
+DPS = 600 × 1.08 × 1.20 = 777.6 DPS
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <nav class="page-nav">
+                <a href="10-base-values.html" class="prev">
+                    <span>←</span>
+                    <div><div class="nav-label">Previous</div><div class="nav-title">Base Values</div></div>
+                </a>
+                <a href="12-defensive-stats.html" class="next">
+                    <div><div class="nav-label">Next</div><div class="nav-title">Defensive Stats</div></div>
+                    <span>→</span>
+                </a>
+            </nav>
+        </main>
+    </div>
+</body>
+</html>

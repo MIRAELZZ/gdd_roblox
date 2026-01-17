@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>07 - PvP Systems | Game Design Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"><span class="logo">⚔️</span><h2>Game Design Doc</h2></a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">PART A: GAME DESIGN</div>
+                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept Overview</a>
+                    <a href="02-high-concept.html" class="nav-link"><span class="icon">💡</span> High Concept</a>
+                    <a href="03-gameplay-loop.html" class="nav-link"><span class="icon">🔄</span> Gameplay Loop</a>
+                    <a href="04-core-mechanics.html" class="nav-link"><span class="icon">🎮</span> Core Mechanics</a>
+                    <a href="05-character-creation.html" class="nav-link"><span class="icon">👤</span> Character Creation</a>
+                    <a href="06-class-system.html" class="nav-link"><span class="icon">⚔️</span> Class System</a>
+                    <a href="07-pvp-systems.html" class="nav-link active"><span class="icon">🏆</span> PvP Systems</a>
+                    <a href="08-economy-system.html" class="nav-link"><span class="icon">💰</span> Economy System</a>
+                    <a href="09-social-features.html" class="nav-link"><span class="icon">👥</span> Social Features</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART B: STATS & FORMULA</div>
+                    <a href="10-base-values.html" class="nav-link"><span class="icon">📊</span> Base Values</a>
+                    <a href="11-offensive-stats.html" class="nav-link"><span class="icon">⚡</span> Offensive Stats</a>
+                    <a href="12-defensive-stats.html" class="nav-link"><span class="icon">🛡️</span> Defensive Stats</a>
+                    <a href="13-utility-stats.html" class="nav-link"><span class="icon">🔧</span> Utility Stats</a>
+                    <a href="14-sustain-stats.html" class="nav-link"><span class="icon">❤️</span> Sustain Stats</a>
+                    <a href="15-economy-stats.html" class="nav-link"><span class="icon">📈</span> Economy Stats</a>
+                    <a href="16-damage-calculation.html" class="nav-link"><span class="icon">🎯</span> Damage Calculation</a>
+					<a href="17-full-stats-overview.html" class="nav-link"><span class="icon">📖</span> Full Stats Overview</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART C: DATABASE</div>
+                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster Information</a>
+                    <a href="19-item-information.html" class="nav-link"><span class="icon">🎒</span> Item Information</a>
+                    <a href="20-skill-information.html" class="nav-link"><span class="icon">✨</span> Skill Information</a>
+                    <a href="21-class-tree.html" class="nav-link"><span class="icon">🌳</span> Class Tree Information</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content-page">
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a><span>/</span><span>PvP Systems</span>
+                </div>
+                <h1><span class="icon">🏆</span> PvP Systems</h1>
+                <p class="description">Sistem Player vs Player termasuk Chip War, Open World PvP, dan Guild Wars.</p>
+            </div>
+
+            <!-- Chip War -->
+            <section class="content-section">
+                <h2>⚔️ Chip War - Core Feature</h2>
+                
+                <div class="info-box success">
+                    <div class="info-box-title">🌟 Flagship Feature</div>
+                    <p>Chip War adalah fitur PvP utama yang menjadi identitas game. Pertempuran massal 3 ras untuk menguasai Crag Mine.</p>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>Detail</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Schedule</strong></td>
+                                <td>3x sehari: 08:00, 14:00, 20:00 WIB</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Duration</strong></td>
+                                <td>30 menit per session</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Location</strong></td>
+                                <td>Crag Mine (central contested zone)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Min Level</strong></td>
+                                <td>Level 30</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Max Players</strong></td>
+                                <td>Unlimited (server capacity)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Victory Conditions</h3>
+                <div class="stat-grid" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="stat-card" style="text-align: left; padding: 25px;">
+                        <h4 style="color: var(--danger); margin-bottom: 15px;">🎯 Primary: Destroy Enemy Chip</h4>
+                        <p style="color: var(--text-secondary);">Setiap ras memiliki Chip di base mereka. Hancurkan chip musuh untuk instant victory.</p>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li>Chip HP: 1,000,000</li>
+                            <li>Regenerates 1% HP/sec jika tidak attacked</li>
+                            <li>Protected by NPC guards</li>
+                        </ul>
+                    </div>
+                    <div class="stat-card" style="text-align: left; padding: 25px;">
+                        <h4 style="color: var(--warning); margin-bottom: 15px;">👑 Secondary: Kill Enemy Archon</h4>
+                        <p style="color: var(--text-secondary);">Archon adalah pemimpin terpilih setiap ras. Membunuh Archon = major advantage.</p>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li>Archon death = Race debuff 5 menit</li>
+                            <li>Archon respawn: 3 menit</li>
+                            <li>Bonus CP untuk killer</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Winner Rewards</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Reward</th>
+                                <th>Duration</th>
+                                <th>Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Mining Bonus</strong></td>
+                                <td>24 hours</td>
+                                <td>+50% mining yield di Crag Mine</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Race Buff</strong></td>
+                                <td>Until next CW</td>
+                                <td>+10% EXP, +10% Drop Rate</td>
+                            </tr>
+                            <tr>
+                                <td><strong>CP Bonus</strong></td>
+                                <td>Immediate</td>
+                                <td>+500 CP untuk semua participants</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Honor Points</strong></td>
+                                <td>Immediate</td>
+                                <td>Based on kills & contribution</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Archon System</h3>
+                <div class="info-box info">
+                    <div class="info-box-title">👑 Archon - Race Leader</div>
+                    <p>Archon dipilih dari Guild Leaders dengan kontribusi tertinggi. Masa jabatan: 1 minggu.</p>
+                </div>
+                <ul>
+                    <li><strong>Archon Powers:</strong> Special skills, Buff aura, Rally command</li>
+                    <li><strong>Archon Stats:</strong> +100% HP, +50% All Stats during CW</li>
+                    <li><strong>Responsibility:</strong> Lead race strategy, Coordinate guilds</li>
+                </ul>
+            </section>
+
+            <!-- PvP Zones -->
+            <section class="content-section">
+                <h2>🗺️ PvP Zones</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Zone Type</th>
+                                <th>PvP Rules</th>
+                                <th>Death Penalty</th>
+                                <th>Areas</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="tag tag-success">Safe Zone</span></td>
+                                <td>No PvP allowed</td>
+                                <td>None</td>
+                                <td>HQ, Towns, Starting areas</td>
+                            </tr>
+                            <tr>
+                                <td><span class="tag tag-warning">Neutral Zone</span></td>
+                                <td>PvP enabled, flagging system</td>
+                                <td>10% EXP loss</td>
+                                <td>Hunting grounds, Quest areas</td>
+                            </tr>
+                            <tr>
+                                <td><span class="tag tag-danger">War Zone</span></td>
+                                <td>Full PvP, no flagging needed</td>
+                                <td>15% EXP loss, Item drop chance</td>
+                                <td>Border areas, Crag Mine</td>
+                            </tr>
+                            <tr>
+                                <td><span class="tag tag-primary">Guild Territory</span></td>
+                                <td>Guild rules apply</td>
+                                <td>Varies</td>
+                                <td>Claimed territories</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>PvP Flagging System (Neutral Zone)</h3>
+                <ol>
+                    <li>Player A attacks Player B dari ras berbeda</li>
+                    <li>Player A mendapat <span class="tag tag-danger">PvP Flag</span> selama 5 menit</li>
+                    <li>Selama flagged, Player A bisa diserang siapapun</li>
+                    <li>Kill saat flagged = no penalty untuk killer</li>
+                    <li>Flag hilang setelah 5 menit tanpa combat</li>
+                </ol>
+            </section>
+
+            <!-- Guild War -->
+            <section class="content-section">
+                <h2>⚔️ Guild War</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>Detail</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Declaration</strong></td>
+                                <td>Guild Leader declares war via Guild Menu</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cost</strong></td>
+                                <td>100,000 Gold (refundable if declined)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Duration</strong></td>
+                                <td>24 hours atau sampai surrender</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rules</strong></td>
+                                <td>Members bisa attack di semua zone (kecuali Safe)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Victory</strong></td>
+                                <td>Most kills setelah 24 jam, atau surrender</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Reward</strong></td>
+                                <td>Guild EXP, Honor, Bragging rights</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Arena/Duel -->
+            <section class="content-section">
+                <h2>🏟️ Arena & Duel System</h2>
+                
+                <h3>1v1 Duel</h3>
+                <ul>
+                    <li>Request duel via right-click player menu</li>
+                    <li>Both players must accept</li>
+                    <li>No death penalty</li>
+                    <li>Winner gets small Honor bonus</li>
+                </ul>
+
+                <h3>Arena Battleground</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mode</th>
+                                <th>Players</th>
+                                <th>Objective</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Solo Arena</td>
+                                <td>1v1</td>
+                                <td>First to 3 kills</td>
+                                <td>5 min max</td>
+                            </tr>
+                            <tr>
+                                <td>Team Deathmatch</td>
+                                <td>5v5</td>
+                                <td>First to 30 kills</td>
+                                <td>10 min max</td>
+                            </tr>
+                            <tr>
+                                <td>Capture Point</td>
+                                <td>10v10</td>
+                                <td>Hold 3 points</td>
+                                <td>15 min max</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Honor System -->
+            <section class="content-section">
+                <h2>🎖️ Honor System</h2>
+                
+                <p>Honor Points didapat dari aktivitas PvP dan digunakan untuk membeli exclusive gear.</p>
+
+                <h3>Honor Sources</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Honor Gained</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Kill enemy player (same level ±5)</td><td>+10 Honor</td></tr>
+                            <tr><td>Kill enemy player (higher level)</td><td>+15-25 Honor</td></tr>
+                            <tr><td>Chip War participation</td><td>+50 Honor</td></tr>
+                            <tr><td>Chip War victory</td><td>+100 Honor bonus</td></tr>
+                            <tr><td>Archon kill</td><td>+200 Honor</td></tr>
+                            <tr><td>Arena win</td><td>+20-50 Honor</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Honor Ranks</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Honor Required</th>
+                                <th>Perks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>🔰 Recruit</td><td>0</td><td>None</td></tr>
+                            <tr><td>⚔️ Soldier</td><td>1,000</td><td>Basic PvP gear access</td></tr>
+                            <tr><td>🗡️ Veteran</td><td>5,000</td><td>Intermediate gear, Title</td></tr>
+                            <tr><td>🛡️ Elite</td><td>15,000</td><td>Advanced gear, Special mount</td></tr>
+                            <tr><td>👑 Champion</td><td>50,000</td><td>Best gear, Unique cosmetics</td></tr>
+                            <tr><td>⭐ Legend</td><td>100,000</td><td>Legendary title, Aura effect</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <nav class="page-nav">
+                <a href="06-class-system.html" class="prev">
+                    <span>←</span>
+                    <div><div class="nav-label">Previous</div><div class="nav-title">Class System</div></div>
+                </a>
+                <a href="08-economy-system.html" class="next">
+                    <div><div class="nav-label">Next</div><div class="nav-title">Economy System</div></div>
+                    <span>→</span>
+                </a>
+            </nav>
+        </main>
+    </div>
+</body>
+</html>
