@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>19 - Item Information | Game Design Document</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .rarity-normal {
+            color: #FFFFFF;
+            font-weight: bold;
+        }
+
+        .rarity-uncommon {
+            color: #1EFF00;
+            font-weight: bold;
+        }
+
+        .rarity-rare {
+            color: #0070DD;
+            font-weight: bold;
+        }
+
+        .rarity-epic {
+            color: #A335EE;
+            font-weight: bold;
+        }
+
+        .rarity-legendary {
+            color: #FF8000;
+            font-weight: bold;
+        }
+
+        .rarity-mythic {
+            color: #FF0000;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"><span class="logo">⚔️</span>
+                    <h2>Game Design Doc</h2>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">PART A: GAME DESIGN</div>
+                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept
+                        Overview</a>
+                    <a href="02-high-concept.html" class="nav-link"><span class="icon">💡</span> High Concept</a>
+                    <a href="03-gameplay-loop.html" class="nav-link"><span class="icon">🔄</span> Gameplay Loop</a>
+                    <a href="04-core-mechanics.html" class="nav-link"><span class="icon">🎮</span> Core Mechanics</a>
+                    <a href="05-character-creation.html" class="nav-link"><span class="icon">👤</span> Character
+                        Creation</a>
+                    <a href="06-class-system.html" class="nav-link"><span class="icon">⚔️</span> Class System</a>
+                    <a href="07-pvp-systems.html" class="nav-link"><span class="icon">🏆</span> PvP Systems</a>
+                    <a href="08-economy-system.html" class="nav-link"><span class="icon">💰</span> Economy System</a>
+                    <a href="09-social-features.html" class="nav-link"><span class="icon">👥</span> Social Features</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART B: STATS & FORMULA</div>
+                    <a href="10-base-values.html" class="nav-link"><span class="icon">📊</span> Base Values</a>
+                    <a href="11-offensive-stats.html" class="nav-link"><span class="icon">⚡</span> Offensive Stats</a>
+                    <a href="12-defensive-stats.html" class="nav-link"><span class="icon">🛡️</span> Defensive Stats</a>
+                    <a href="13-utility-stats.html" class="nav-link"><span class="icon">🔧</span> Utility Stats</a>
+                    <a href="14-sustain-stats.html" class="nav-link"><span class="icon">❤️</span> Sustain Stats</a>
+                    <a href="15-economy-stats.html" class="nav-link"><span class="icon">📈</span> Economy Stats</a>
+                    <a href="16-damage-calculation.html" class="nav-link"><span class="icon">🎯</span> Damage
+                        Calculation</a>
+                    <a href="17-full-stats-overview.html" class="nav-link"><span class="icon">📖</span> Full Stats
+                        Overview</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART C: DATABASE</div>
+                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster
+                        Information</a>
+                    <a href="19-item-information.html" class="nav-link active"><span class="icon">📦</span> Item
+                        Information</a>
+                    <a href="20-skill-information.html" class="nav-link"><span class="icon">✨</span> Skill
+                        Information</a>
+                    <a href="21-class-tree.html" class="nav-link"><span class="icon">🌳</span> Class Tree
+                        Information</a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content-page">
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a><span>/</span><span>Monster Information</span>
+                </div>
+                <h1><span class="icon">👹</span> Monster Information</h1>
+                <p class="description">
+                    Complete database of monsters, entities, and bosses within the game world, including detailed combat
+                    stats and behavioral patterns.
+                </p>
+            </div>
+
+            <section class="content-section">
+                <div class="info-box info">
+                    <div class="info-box-title">📌 Disclaimer</div>
+                    <p>Daftar monster di bawah ini merupakan <strong>sampel data</strong> untuk keperluan pengembangan
+                        sistem dan penyeimbangan awal. Daftar lengkap monster akan mencakup lebih dari 100 entitas unik
+                        di berbagai wilayah.</p>
+                </div>
+
+                <div class="info-box warning">
+                    <div class="info-box-title">⚠️ Race Code Logic</div>
+                    <p>If a monster has a <code>Race Code</code> (e.g., Bellato), it is considered an ally to that race.
+                        Players of the same race <strong>cannot</strong> attack it. This system is used to identify
+                        racial guards and territory protectors.</p>
+                </div>
+
+                <div class="info-box info">
+                    <div class="info-box-title">✨ Elemental Affinity Logic</div>
+                    <ul>
+                        <li><strong>Neutral:</strong> All Element Affinities reach 100% (Balanced resistance).</li>
+                        <li><strong>None:</strong> No Elemental Affinity (Purely physical entity).</li>
+                    </ul>
+                </div>
+
+                <div class="scroll-container">
+                    <table class="monster-table">
+                        <thead>
+                            <tr>
+                                <th class="sticky-col">Code</th>
+                                <th class="sticky-col">Name</th>
+                                <th>Grade</th>
+                                <th>Race Code</th>
+                                <th>Move (Min/Max)</th>
+                                <th>Aggro</th>
+                                <th>Guard Name</th>
+                                <th>Count</th>
+                                <th>Lvl</th>
+                                <th>Exp</th>
+                                <th>Attack</th>
+                                <th>Defense</th>
+                                <th>HP</th>
+                                <th>Affinity</th>
+                                <th>Block</th>
+                                <th>Accu</th>
+                                <th>Avoid</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Normal Monsters -->
+                            <tr>
+                                <td class="sticky-col">MNST-001</td>
+                                <td class="sticky-col"><strong>Flem</strong></td>
+                                <td class="grade-normal">Normal</td>
+                                <td class="race-neutral">Neutral</td>
+                                <td>2 / 4</td>
+                                <td>0</td>
+                                <td>—</td>
+                                <td>0</td>
+                                <td>1</td>
+                                <td>15</td>
+                                <td>5-8</td>
+                                <td>2</td>
+                                <td>120</td>
+                                <td>None</td>
+                                <td>0%</td>
+                                <td>90</td>
+                                <td>10</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col">MNST-002</td>
+                                <td class="sticky-col"><strong>Wing</strong></td>
+                                <td class="grade-normal">Normal</td>
+                                <td class="race-neutral">Neutral</td>
+                                <td>3 / 6</td>
+                                <td>0</td>
+                                <td>—</td>
+                                <td>0</td>
+                                <td>3</td>
+                                <td>45</td>
+                                <td>12-18</td>
+                                <td>5</td>
+                                <td>350</td>
+                                <td>Wind</td>
+                                <td>0%</td>
+                                <td>105</td>
+                                <td>25</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col">MNST-003</td>
+                                <td class="sticky-col"><strong>Draba</strong></td>
+                                <td class="grade-normal">Normal</td>
+                                <td class="race-neutral">Neutral</td>
+                                <td>2 / 5</td>
+                                <td>1</td>
+                                <td>—</td>
+                                <td>0</td>
+                                <td>5</td>
+                                <td>120</td>
+                                <td>25-35</td>
+                                <td>12</td>
+                                <td>850</td>
+                                <td>Earth</td>
+                                <td>2%</td>
+                                <td>120</td>
+                                <td>15</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col">MNST-004</td>
+                                <td class="sticky-col"><strong>Young Flym</strong></td>
+                                <td class="grade-normal">Normal</td>
+                                <td class="race-neutral">Neutral</td>
+                                <td>5 / 10</td>
+                                <td>0</td>
+                                <td>—</td>
+                                <td>0</td>
+                                <td>8</td>
+                                <td>250</td>
+                                <td>45-60</td>
+                                <td>25</td>
+                                <td>1,450</td>
+                                <td>Wind</td>
+                                <td>0%</td>
+                                <td>145</td>
+                                <td>55</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col">MNST-005</td>
+                                <td class="sticky-col"><strong>Splinter</strong></td>
+                                <td class="grade-normal">Normal</td>
+                                <td class="race-neutral">Neutral</td>
+                                <td>4 / 8</td>
+                                <td>1</td>
+                                <td>—</td>
+                                <td>0</td>
+                                <td>12</td>
+                                <td>600</td>
+                                <td>85-110</td>
+                                <td>45</td>
+                                <td>3,200</td>
+                                <td>Fire</td>
+                                <td>5%</td>
+                                <td>180</td>
+                                <td>35</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col">MNST-006</td>
+                                <td class="sticky-col"><strong>Great Flem</strong></td>
+                                <td class="grade-elite">Elite</td>
+                                <td class="race-neutral">Neutral</td>
+                                <td>2 / 4</td>
+                                <td>1</td>
+                                <td>—</td>
+                                <td>0</td>
+                                <td>15</td>
+                                <td>1,800</td>
+                                <td>220-280</td>
+                                <td>120</td>
+                                <td>12,500</td>
+                                <td>None</td>
+                                <td>15%</td>
+                                <td>250</td>
+                                <td>10</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col">MNST-007</td>
+                                <td class="sticky-col"><strong>Crawler</strong></td>
+                                <td class="grade-normal">Normal</td>
+                                <td class="race-neutral">Neutral</td>
+                                <td>6 / 12</td>
+                                <td>1</td>
+                                <td>—</td>
+                                <td>0</td>
+                                <td>20</td>
+                                <td>1,200</td>
+                                <td>350-420</td>
+                                <td>180</td>
+                                <td>8,400</td>
+                                <td>Earth</td>
+                                <td>0%</td>
+                                <td>320</td>
+                                <td>85</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col">MNST-008</td>
+                                <td class="sticky-col"><strong>Lunker</strong></td>
+                                <td class="grade-normal">Normal</td>
+                                <td class="race-neutral">Neutral</td>
+                                <td>3 / 6</td>
+                                <td>1</td>
+                                <td>—</td>
+                                <td>0</td>
+                                <td>25</td>
+                                <td>2,500</td>
+                                <td>580-720</td>
+                                <td>320</td>
+                                <td>15,800</td>
+                                <td>Water</td>
+                                <td>10%</td>
+                                <td>400</td>
+                                <td>45</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col">MNST-009</td>
+                                <td class="sticky-col"><strong>Desert Crawler</strong></td>
+                                <td class="grade-normal">Normal</td>
+                                <td class="race-neutral">Neutral</td>
+                                <td>7 / 14</td>
+                                <td>1</td>
+                                <td>—</td>
+                                <td>0</td>
+                                <td>30</td>
+                                <td>5,400</td>
+                                <td>950-1,150</td>
+                                <td>500</td>
+                                <td>28,000</td>
+                                <td>Poison</td>
+                                <td>5%</td>
+                                <td>550</td>
+                                <td>120</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col">MNST-010</td>
+                                <td class="sticky-col"><strong>Heavy Mecha</strong></td>
+                                <td class="grade-normal">Normal</td>
+                                <td class="race-accretia">Accretia</td>
+                                <td>4 / 8</td>
+                                <td>1</td>
+                                <td>—</td>
+                                <td>0</td>
+                                <td>35</td>
+                                <td>12,000</td>
+                                <td>1,450-1,800</td>
+                                <td>850</td>
+                                <td>45,000</td>
+                                <td>None</td>
+                                <td>25%</td>
+                                <td>750</td>
+                                <td>35</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col">MNST-011</td>
+                                <td class="sticky-col"><strong>Holy Scout</strong></td>
+                                <td class="grade-normal">Normal</td>
+                                <td class="race-bellato">Bellato</td>
+                                <td>6 / 12</td>
+                                <td>0</td>
+                                <td>—</td>
+                                <td>0</td>
+                                <td>40</td>
+                                <td>24,000</td>
+                                <td>2,100-2,600</td>
+                                <td>1,200</td>
+                                <td>72,000</td>
+                                <td>Neutral</td>
+                                <td>10%</td>
+                                <td>900</td>
+                                <td>220</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col">MNST-012</td>
+                                <td class="sticky-col"><strong>Dark Ritualist</strong></td>
+                                <td class="grade-elite">Elite</td>
+                                <td class="race-cora">Cora</td>
+                                <td>3 / 6</td>
+                                <td>1</td>
+                                <td>—</td>
+                                <td>0</td>
+                                <td>45</td>
+                                <td>55,000</td>
+                                <td>4,500-5,800</td>
+                                <td>1,500</td>
+                                <td>185,000</td>
+                                <td>Neutral</td>
+                                <td>12%</td>
+                                <td>1,200</td>
+                                <td>150</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col">MNST-013</td>
+                                <td class="sticky-col"><strong>Brutal Rex</strong></td>
+                                <td class="grade-elite">Elite</td>
+                                <td class="race-neutral">Neutral</td>
+                                <td>8 / 12</td>
+                                <td>1</td>
+                                <td>—</td>
+                                <td>0</td>
+                                <td>50</td>
+                                <td>120,000</td>
+                                <td>7,800-9,500</td>
+                                <td>2,800</td>
+                                <td>450,000</td>
+                                <td>Earth</td>
+                                <td>20%</td>
+                                <td>1,800</td>
+                                <td>85</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col">MNST-014</td>
+                                <td class="sticky-col"><strong>Earth Golem</strong></td>
+                                <td class="grade-elite">Elite</td>
+                                <td class="race-neutral">Neutral</td>
+                                <td>2 / 4</td>
+                                <td>1</td>
+                                <td>—</td>
+                                <td>0</td>
+                                <td>55</td>
+                                <td>280,000</td>
+                                <td>12,500-14,000</td>
+                                <td>8,500</td>
+                                <td>950,000</td>
+                                <td>Earth</td>
+                                <td>50%</td>
+                                <td>2,400</td>
+                                <td>30</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col">MNST-015</td>
+                                <td class="sticky-col"><strong>Void Stalker</strong></td>
+                                <td class="grade-elite">Elite</td>
+                                <td class="race-neutral">Neutral</td>
+                                <td>10 / 20</td>
+                                <td>1</td>
+                                <td>—</td>
+                                <td>0</td>
+                                <td>60</td>
+                                <td>550,000</td>
+                                <td>18,000-22,000</td>
+                                <td>5,000</td>
+                                <td>1,800,000</td>
+                                <td>Neutral</td>
+                                <td>10%</td>
+                                <td>3,500</td>
+                                <td>850</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col">MNST-016</td>
+                                <td class="sticky-col"><strong>Dagon</strong></td>
+                                <td class="grade-pitboss">Pitboss</td>
+                                <td class="race-neutral">Neutral</td>
+                                <td>4 / 8</td>
+                                <td>1</td>
+                                <td>Sea Guard</td>
+                                <td>4</td>
+                                <td>65</td>
+                                <td>5,000,000</td>
+                                <td>85k-110k</td>
+                                <td>25,000</td>
+                                <td>250M</td>
+                                <td>Water</td>
+                                <td>35%</td>
+                                <td>8,500</td>
+                                <td>1,200</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col">MNST-017</td>
+                                <td class="sticky-col"><strong>Dagan</strong></td>
+                                <td class="grade-pitboss">Pitboss</td>
+                                <td class="race-neutral">Neutral</td>
+                                <td>6 / 10</td>
+                                <td>1</td>
+                                <td>Void Guard</td>
+                                <td>4</td>
+                                <td>65</td>
+                                <td>5,000,000</td>
+                                <td>95k-125k</td>
+                                <td>35,000</td>
+                                <td>350M</td>
+                                <td>Wind</td>
+                                <td>30%</td>
+                                <td>9,500</td>
+                                <td>1,800</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col">MNST-018</td>
+                                <td class="sticky-col"><strong>Dagnu</strong></td>
+                                <td class="grade-pitboss">Pitboss</td>
+                                <td class="race-neutral">Neutral</td>
+                                <td>2 / 4</td>
+                                <td>1</td>
+                                <td>Shadow Guard</td>
+                                <td>4</td>
+                                <td>65</td>
+                                <td>5,000,000</td>
+                                <td>120k-150k</td>
+                                <td>50,000</td>
+                                <td>500M</td>
+                                <td>Neutral</td>
+                                <td>45%</td>
+                                <td>12,000</td>
+                                <td>650</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <nav class="page-nav">
+                <a href="17-full-stats-overview.html" class="prev">
+                    <span>←</span>
+                    <div>
+                        <div class="nav-label">Previous</div>
+                        <div class="nav-title">Full Stats Overview</div>
+                    </div>
+                </a>
+                <a href="19-item-information.html" class="next">
+                    <div>
+                        <div class="nav-label">Next</div>
+                        <div class="nav-title">Item Information</div>
+                    </div>
+                    <span>→</span>
+                </a>
+            </nav>
+        </main>
+    </div>
+</body>
+
+</html>

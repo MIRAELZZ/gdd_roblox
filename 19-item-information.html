@@ -1,33 +1,62 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>19 - Item Information | Game Design Document</title>
     <link rel="stylesheet" href="css/style.css">
     <style>
-        .rarity-normal { color: #FFFFFF; font-weight: bold; }
-        .rarity-uncommon { color: #1EFF00; font-weight: bold; }
-        .rarity-rare { color: #0070DD; font-weight: bold; }
-        .rarity-epic { color: #A335EE; font-weight: bold; }
-        .rarity-legendary { color: #FF8000; font-weight: bold; }
-        .rarity-mythic { color: #FF0000; font-weight: bold; }
+        .rarity-normal {
+            color: #FFFFFF;
+            font-weight: bold;
+        }
+
+        .rarity-uncommon {
+            color: #1EFF00;
+            font-weight: bold;
+        }
+
+        .rarity-rare {
+            color: #0070DD;
+            font-weight: bold;
+        }
+
+        .rarity-epic {
+            color: #A335EE;
+            font-weight: bold;
+        }
+
+        .rarity-legendary {
+            color: #FF8000;
+            font-weight: bold;
+        }
+
+        .rarity-mythic {
+            color: #FF0000;
+            font-weight: bold;
+        }
     </style>
 </head>
+
 <body>
     <div class="page-container">
         <aside class="sidebar">
             <div class="sidebar-header">
-                <a href="index.html"><span class="logo">⚔️</span><h2>Game Design Doc</h2></a>
+                <a href="index.html"><span class="logo">⚔️</span>
+                    <h2>Game Design Doc</h2>
+                </a>
             </div>
             <nav class="sidebar-nav">
                 <div class="nav-section">
                     <div class="nav-section-title">PART A: GAME DESIGN</div>
-                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept Overview</a>
+                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept
+                        Overview</a>
                     <a href="02-high-concept.html" class="nav-link"><span class="icon">💡</span> High Concept</a>
                     <a href="03-gameplay-loop.html" class="nav-link"><span class="icon">🔄</span> Gameplay Loop</a>
                     <a href="04-core-mechanics.html" class="nav-link"><span class="icon">🎮</span> Core Mechanics</a>
-                    <a href="05-character-creation.html" class="nav-link"><span class="icon">👤</span> Character Creation</a>
+                    <a href="05-character-creation.html" class="nav-link"><span class="icon">👤</span> Character
+                        Creation</a>
                     <a href="06-class-system.html" class="nav-link"><span class="icon">⚔️</span> Class System</a>
                     <a href="07-pvp-systems.html" class="nav-link"><span class="icon">🏆</span> PvP Systems</a>
                     <a href="08-economy-system.html" class="nav-link"><span class="icon">💰</span> Economy System</a>
@@ -41,34 +70,44 @@
                     <a href="13-utility-stats.html" class="nav-link"><span class="icon">🔧</span> Utility Stats</a>
                     <a href="14-sustain-stats.html" class="nav-link"><span class="icon">❤️</span> Sustain Stats</a>
                     <a href="15-economy-stats.html" class="nav-link"><span class="icon">📈</span> Economy Stats</a>
-                    <a href="16-damage-calculation.html" class="nav-link"><span class="icon">🎯</span> Damage Calculation</a>
-                    <a href="17-full-stats-overview.html" class="nav-link"><span class="icon">📖</span> Full Stats Overview</a>
+                    <a href="16-damage-calculation.html" class="nav-link"><span class="icon">🎯</span> Damage
+                        Calculation</a>
+                    <a href="17-full-stats-overview.html" class="nav-link"><span class="icon">📖</span> Full Stats
+                        Overview</a>
                 </div>
                 <div class="nav-section">
                     <div class="nav-section-title">PART C: DATABASE</div>
-                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster Information</a>
-                    <a href="19-item-information.html" class="nav-link active"><span class="icon">📦</span> Item Information</a>
-                    <a href="20-skill-information.html" class="nav-link"><span class="icon">✨</span> Skill Information</a>
-                    <a href="21-class-tree.html" class="nav-link"><span class="icon">🌳</span> Class Tree Information</a>
+                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster
+                        Information</a>
+                    <a href="19-item-information.html" class="nav-link active"><span class="icon">📦</span> Item
+                        Information</a>
+                    <a href="20-skill-information.html" class="nav-link"><span class="icon">✨</span> Skill
+                        Information</a>
+                    <a href="21-class-tree.html" class="nav-link"><span class="icon">🌳</span> Class Tree
+                        Information</a>
                 </div>
             </nav>
         </aside>
 
         <main class="main-content-page">
             <div class="page-header">
-                <span class="page-number">19</span>
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a><span>/</span><span>Item Information</span>
+                </div>
                 <h1>📦 Item Information System</h1>
-                <p class="page-subtitle">Complete equipment database with rarity tiers, enhancement system, and stat formulas</p>
+                <p class="page-subtitle">Complete equipment database with rarity tiers, enhancement system, and stat
+                    formulas</p>
             </div>
 
             <div class="content-section">
                 <h2>🎯 Overview</h2>
-                <p>This document defines the comprehensive item system including equipment stats, rarity tiers, scaling formulas, enhancement mechanics, special options, and drop rates for the MMORPG.</p>
+                <p>This document defines the comprehensive item system including equipment stats, rarity tiers, scaling
+                    formulas, enhancement mechanics, special options, and drop rates for the MMORPG.</p>
             </div>
 
             <div class="content-section">
                 <h2>🌟 Rarity System</h2>
-                
+
                 <div class="info-box">
                     <strong>6 Rarity Tiers:</strong> Normal → Uncommon → Rare → Epic → Legendary → Mythic
                 </div>
@@ -147,19 +186,22 @@
                     <h4>📊 Example Calculations</h4>
                     <p><strong>Epic Sword +5:</strong></p>
                     <p>Base: 145-210 | Rarity: 1.60x | Enhancement: 5 × 15% = +75%</p>
-                    <p>Final: 145 × 1.60 × 1.75 = <span class="highlight">406</span> | 210 × 1.60 × 1.75 = <span class="highlight">588</span></p>
-                    
+                    <p>Final: 145 × 1.60 × 1.75 = <span class="highlight">406</span> | 210 × 1.60 × 1.75 = <span
+                            class="highlight">588</span></p>
+
                     <p><strong>Mythic Sword +10:</strong></p>
                     <p>Base: 145-210 | Rarity: 2.5x | Enhancement: 10 × 25% = +250%</p>
-                    <p>Final: 145 × 2.5 × 3.5 = <span class="highlight">1,269</span> | 210 × 2.5 × 3.5 = <span class="highlight">1,838</span></p>
+                    <p>Final: 145 × 2.5 × 3.5 = <span class="highlight">1,269</span> | 210 × 2.5 × 3.5 = <span
+                            class="highlight">1,838</span></p>
                 </div>
             </div>
-			
-			<div class="content-section">
+
+            <div class="content-section">
                 <h2>👔 Equipment Slots System</h2>
-                
+
                 <div class="info-box">
-                    <p>Characters have <strong>15 equipment slots</strong> divided into Combat Equipment (11 slots) and Cosmetic Equipment (3 slots).</p>
+                    <p>Characters have <strong>15 equipment slots</strong> divided into Combat Equipment (11 slots) and
+                        Cosmetic Equipment (3 slots).</p>
                 </div>
 
                 <h3>💍 Jewelry Slots (4 total)</h3>
@@ -297,7 +339,8 @@
                 </table>
 
                 <div class="info-box">
-                    <p><strong>Cosmetic Note:</strong> Cosmetic equipment is purely visual and does NOT provide any stat bonuses. They are optional slots for character customization and can be obtained through:</p>
+                    <p><strong>Cosmetic Note:</strong> Cosmetic equipment is purely visual and does NOT provide any stat
+                        bonuses. They are optional slots for character customization and can be obtained through:</p>
                     <ul>
                         <li>Cash shop / Premium currency</li>
                         <li>Special events</li>
@@ -332,7 +375,8 @@
                                 <li>🦅 Cosmetic Mantle × 1 (Wings/Back Aura)</li>
                                 <li>⚡ Cosmetic Shoes × 1 (Foot Aura)</li>
                             </ul>
-                            <p style="margin-top: 15px; font-size: 0.9em; color: var(--text-secondary);"><em>Cosmetic slots provide NO stats - purely visual customization</em></p>
+                            <p style="margin-top: 15px; font-size: 0.9em; color: var(--text-secondary);"><em>Cosmetic
+                                    slots provide NO stats - purely visual customization</em></p>
                         </div>
                     </div>
                 </div>
@@ -348,11 +392,13 @@
                     <tbody>
                         <tr>
                             <td><strong>Weapon-Shield Compatibility</strong></td>
-                            <td>Shield can ONLY be equipped with 1-Handed weapons (Knife). 2-Handed weapons (Sword, Spear, Staff, Bow, Gun, Launcher) cannot use shields.</td>
+                            <td>Shield can ONLY be equipped with 1-Handed weapons (Knife). 2-Handed weapons (Sword,
+                                Spear, Staff, Bow, Gun, Launcher) cannot use shields.</td>
                         </tr>
                         <tr>
                             <td><strong>Armor Type by Class</strong></td>
-                            <td>Warriors use Heavy armor, Rangers use Medium armor, Spiritualists use Light armor. Specialists can use any armor type.</td>
+                            <td>Warriors use Heavy armor, Rangers use Medium armor, Spiritualists use Light armor.
+                                Specialists can use any armor type.</td>
                         </tr>
                         <tr>
                             <td><strong>Race-Specific Weapons</strong></td>
@@ -364,7 +410,8 @@
                         </tr>
                         <tr>
                             <td><strong>Cosmetic Independence</strong></td>
-                            <td>Cosmetic slots are completely separate from combat equipment. Cosmetic weapon does not replace actual weapon.</td>
+                            <td>Cosmetic slots are completely separate from combat equipment. Cosmetic weapon does not
+                                replace actual weapon.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -372,12 +419,13 @@
 
             <div class="content-section">
                 <h2>✨ Special Options System</h2>
-                
+
                 <div class="info-box">
-                    <p>Special Options are randomly assigned based on item rarity. Each option provides additional bonuses beyond base stats.</p>
+                    <p>Special Options are randomly assigned based on item rarity. Each option provides additional
+                        bonuses beyond base stats.</p>
                 </div>
 
-                                        <h3>🔴 Offensive Options (15)</h3>
+                <h3>🔴 Offensive Options (15)</h3>
                 <table class="data-table">
                     <thead>
                         <tr>
@@ -389,18 +437,90 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td>Physical Attack</td><td>+PATK</td><td>Increases physical damage</td><td>+10</td><td>+50</td></tr>
-                        <tr><td>Magic Attack</td><td>+MATK</td><td>Increases magic damage</td><td>+15</td><td>+75</td></tr>
-                        <tr><td>Critical Rate</td><td>+CRIT</td><td>Increases critical hit chance</td><td>+3%</td><td>+12%</td></tr>
-                        <tr><td>Critical Damage</td><td>+CDMG</td><td>Increases critical hit multiplier</td><td>+10%</td><td>+30%</td></tr>
-                        <tr><td>Attack Speed</td><td>+ASPD</td><td>Increases attack frequency</td><td>+5%</td><td>+20%</td></tr>
-                        <tr><td>Armor Penetration</td><td>+ARPEN</td><td>Ignores enemy physical defense</td><td>+5%</td><td>+15%</td></tr>
-                        <tr><td>Magic Penetration</td><td>+MPEN</td><td>Ignores enemy magic defense</td><td>+5%</td><td>+15%</td></tr>
-                        <tr><td>Global Attack</td><td>+GATK</td><td>Bonus to both PATK & MATK</td><td>+3%</td><td>+10%</td></tr>
-                        <tr><td>Elemental Affinity (All)</td><td>+ELEM-F</td><td>Fire/Water/Earth/Wind damage multiplier</td><td>+5%</td><td>+20%</td></tr>
-                        <tr><td>PVE Damage</td><td>+PVEDMG</td><td>Bonus damage to all monsters</td><td>+5%</td><td>+25%</td></tr>
-                        <tr><td>PVE Damage (Non-Boss)</td><td>+PVEDMG-NB</td><td>Bonus damage to regular mobs</td><td>+10%</td><td>+30%</td></tr>
-                        <tr><td>PVE Damage (Boss)</td><td>+PVEDMG-B</td><td>Bonus damage to boss monsters</td><td>+5%</td><td>+20%</td></tr>
+                        <tr>
+                            <td>Physical Attack</td>
+                            <td>+PATK</td>
+                            <td>Increases physical damage</td>
+                            <td>+10</td>
+                            <td>+50</td>
+                        </tr>
+                        <tr>
+                            <td>Magic Attack</td>
+                            <td>+MATK</td>
+                            <td>Increases magic damage</td>
+                            <td>+15</td>
+                            <td>+75</td>
+                        </tr>
+                        <tr>
+                            <td>Critical Rate</td>
+                            <td>+CRIT</td>
+                            <td>Increases critical hit chance</td>
+                            <td>+3%</td>
+                            <td>+12%</td>
+                        </tr>
+                        <tr>
+                            <td>Critical Damage</td>
+                            <td>+CDMG</td>
+                            <td>Increases critical hit multiplier</td>
+                            <td>+10%</td>
+                            <td>+30%</td>
+                        </tr>
+                        <tr>
+                            <td>Attack Speed</td>
+                            <td>+ASPD</td>
+                            <td>Increases attack frequency</td>
+                            <td>+5%</td>
+                            <td>+20%</td>
+                        </tr>
+                        <tr>
+                            <td>Armor Penetration</td>
+                            <td>+ARPEN</td>
+                            <td>Ignores enemy physical defense</td>
+                            <td>+5%</td>
+                            <td>+15%</td>
+                        </tr>
+                        <tr>
+                            <td>Magic Penetration</td>
+                            <td>+MPEN</td>
+                            <td>Ignores enemy magic defense</td>
+                            <td>+5%</td>
+                            <td>+15%</td>
+                        </tr>
+                        <tr>
+                            <td>Global Attack</td>
+                            <td>+GATK</td>
+                            <td>Bonus to both PATK & MATK</td>
+                            <td>+3%</td>
+                            <td>+10%</td>
+                        </tr>
+                        <tr>
+                            <td>Elemental Affinity (All)</td>
+                            <td>+ELEM-F</td>
+                            <td>Fire/Water/Earth/Wind damage multiplier</td>
+                            <td>+5%</td>
+                            <td>+20%</td>
+                        </tr>
+                        <tr>
+                            <td>PVE Damage</td>
+                            <td>+PVEDMG</td>
+                            <td>Bonus damage to all monsters</td>
+                            <td>+5%</td>
+                            <td>+25%</td>
+                        </tr>
+                        <tr>
+                            <td>PVE Damage (Non-Boss)</td>
+                            <td>+PVEDMG-NB</td>
+                            <td>Bonus damage to regular mobs</td>
+                            <td>+10%</td>
+                            <td>+30%</td>
+                        </tr>
+                        <tr>
+                            <td>PVE Damage (Boss)</td>
+                            <td>+PVEDMG-B</td>
+                            <td>Bonus damage to boss monsters</td>
+                            <td>+5%</td>
+                            <td>+20%</td>
+                        </tr>
                     </tbody>
                 </table>
 
@@ -416,15 +536,69 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td>Physical Defense</td><td>+PDEF</td><td>Reduces physical damage taken</td><td>+20</td><td>+100</td></tr>
-                        <tr><td>Magic Defense</td><td>+MDEF</td><td>Reduces magic damage taken</td><td>+20</td><td>+100</td></tr>
-                        <tr><td>Evasion</td><td>+EVA</td><td>Chance to dodge attacks</td><td>+10</td><td>+50</td></tr>
-                        <tr><td>Block Rate</td><td>+BLOCK%</td><td>Chance to block (shield only)</td><td>+3%</td><td>+10%</td></tr>
-                        <tr><td>Block Value</td><td>+BVAL</td><td>Damage reduction when blocking</td><td>+5%</td><td>+15%</td></tr>
-                        <tr><td>Global Defense</td><td>+GDEF</td><td>Bonus to both PDEF & MDEF</td><td>+3%</td><td>+10%</td></tr>
-                        <tr><td>Damage Reduction</td><td>+DMG-RED</td><td>Flat damage reduction percentage</td><td>+2%</td><td>+8%</td></tr>
-                        <tr><td>Elemental Resistance</td><td>+RES-F</td><td>Reduces Fire/Water/Wind/Earth damage taken</td><td>+5%</td><td>+20%</td></tr>
-                        <tr><td>Status Resistance</td><td>+STATRES</td><td>Reduces CC duration & chance</td><td>+5%</td><td>+20%</td></tr>
+                        <tr>
+                            <td>Physical Defense</td>
+                            <td>+PDEF</td>
+                            <td>Reduces physical damage taken</td>
+                            <td>+20</td>
+                            <td>+100</td>
+                        </tr>
+                        <tr>
+                            <td>Magic Defense</td>
+                            <td>+MDEF</td>
+                            <td>Reduces magic damage taken</td>
+                            <td>+20</td>
+                            <td>+100</td>
+                        </tr>
+                        <tr>
+                            <td>Evasion</td>
+                            <td>+EVA</td>
+                            <td>Chance to dodge attacks</td>
+                            <td>+10</td>
+                            <td>+50</td>
+                        </tr>
+                        <tr>
+                            <td>Block Rate</td>
+                            <td>+BLOCK%</td>
+                            <td>Chance to block (shield only)</td>
+                            <td>+3%</td>
+                            <td>+10%</td>
+                        </tr>
+                        <tr>
+                            <td>Block Value</td>
+                            <td>+BVAL</td>
+                            <td>Damage reduction when blocking</td>
+                            <td>+5%</td>
+                            <td>+15%</td>
+                        </tr>
+                        <tr>
+                            <td>Global Defense</td>
+                            <td>+GDEF</td>
+                            <td>Bonus to both PDEF & MDEF</td>
+                            <td>+3%</td>
+                            <td>+10%</td>
+                        </tr>
+                        <tr>
+                            <td>Damage Reduction</td>
+                            <td>+DMG-RED</td>
+                            <td>Flat damage reduction percentage</td>
+                            <td>+2%</td>
+                            <td>+8%</td>
+                        </tr>
+                        <tr>
+                            <td>Elemental Resistance</td>
+                            <td>+RES-F</td>
+                            <td>Reduces Fire/Water/Wind/Earth damage taken</td>
+                            <td>+5%</td>
+                            <td>+20%</td>
+                        </tr>
+                        <tr>
+                            <td>Status Resistance</td>
+                            <td>+STATRES</td>
+                            <td>Reduces CC duration & chance</td>
+                            <td>+5%</td>
+                            <td>+20%</td>
+                        </tr>
                     </tbody>
                 </table>
 
@@ -440,16 +614,76 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td>Accuracy</td><td>+ACC</td><td>Increases hit chance</td><td>+10</td><td>+50</td></tr>
-                        <tr><td>Movement Speed</td><td>+MOVSPD</td><td>Increases movement velocity</td><td>+5%</td><td>+15%</td></tr>
-                        <tr><td>Cast Speed</td><td>+CASTSPD</td><td>Reduces spell cast time</td><td>+5%</td><td>+20%</td></tr>
-                        <tr><td>Cooldown Reduction</td><td>+CDR</td><td>Reduces skill cooldown</td><td>+3%</td><td>+15%</td></tr>
-                        <tr><td>Stealth</td><td>+STEALTH</td><td>Reduces detection range</td><td>+10</td><td>+40</td></tr>
-                        <tr><td>Perception</td><td>+PERCEP</td><td>Detects stealth units</td><td>+10</td><td>+40</td></tr>
-                        <tr><td>All Stats</td><td>+ALL</td><td>Bonus to STR/DEX/INT/STA</td><td>+2</td><td>+10</td></tr>
-                        <tr><td>Strength</td><td>+STR</td><td>Increases physical power</td><td>+5</td><td>+25</td></tr>
-                        <tr><td>Dexterity</td><td>+DEX</td><td>Increases accuracy & evasion</td><td>+5</td><td>+25</td></tr>
-                        <tr><td>Intelligence</td><td>+INT</td><td>Increases magic power & FP Pool</td><td>+5</td><td>+25</td></tr>
+                        <tr>
+                            <td>Accuracy</td>
+                            <td>+ACC</td>
+                            <td>Increases hit chance</td>
+                            <td>+10</td>
+                            <td>+50</td>
+                        </tr>
+                        <tr>
+                            <td>Movement Speed</td>
+                            <td>+MOVSPD</td>
+                            <td>Increases movement velocity</td>
+                            <td>+5%</td>
+                            <td>+15%</td>
+                        </tr>
+                        <tr>
+                            <td>Cast Speed</td>
+                            <td>+CASTSPD</td>
+                            <td>Reduces spell cast time</td>
+                            <td>+5%</td>
+                            <td>+20%</td>
+                        </tr>
+                        <tr>
+                            <td>Cooldown Reduction</td>
+                            <td>+CDR</td>
+                            <td>Reduces skill cooldown</td>
+                            <td>+3%</td>
+                            <td>+15%</td>
+                        </tr>
+                        <tr>
+                            <td>Stealth</td>
+                            <td>+STEALTH</td>
+                            <td>Reduces detection range</td>
+                            <td>+10</td>
+                            <td>+40</td>
+                        </tr>
+                        <tr>
+                            <td>Perception</td>
+                            <td>+PERCEP</td>
+                            <td>Detects stealth units</td>
+                            <td>+10</td>
+                            <td>+40</td>
+                        </tr>
+                        <tr>
+                            <td>All Stats</td>
+                            <td>+ALL</td>
+                            <td>Bonus to STR/DEX/INT/STA</td>
+                            <td>+2</td>
+                            <td>+10</td>
+                        </tr>
+                        <tr>
+                            <td>Strength</td>
+                            <td>+STR</td>
+                            <td>Increases physical power</td>
+                            <td>+5</td>
+                            <td>+25</td>
+                        </tr>
+                        <tr>
+                            <td>Dexterity</td>
+                            <td>+DEX</td>
+                            <td>Increases accuracy & evasion</td>
+                            <td>+5</td>
+                            <td>+25</td>
+                        </tr>
+                        <tr>
+                            <td>Intelligence</td>
+                            <td>+INT</td>
+                            <td>Increases magic power & FP Pool</td>
+                            <td>+5</td>
+                            <td>+25</td>
+                        </tr>
                     </tbody>
                 </table>
 
@@ -465,26 +699,76 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td>Life Steal</td><td>+VAMP</td><td>Heal from damage dealt</td><td>+2%</td><td>+8%</td></tr>
-                        <tr><td>HP Regeneration</td><td>+HPREGEN</td><td>Passive HP recovery per tick</td><td>+10</td><td>+50</td></tr>
-                        <tr><td>FP Regeneration</td><td>+FPREGEN</td><td>Passive FP recovery per tick</td><td>+5</td><td>+25</td></tr>
-                        <tr><td>Heal Efficiency</td><td>+HEALEFF</td><td>Bonus healing received</td><td>+5%</td><td>+20%</td></tr>
-                        <tr><td>Heal Power</td><td>+HEALPOW</td><td>Bonus healing done</td><td>+5%</td><td>+25%</td></tr>
-                        <tr><td>Max HP</td><td>+MAXHP</td><td>Increases maximum HP</td><td>+50</td><td>+250</td></tr>
-                        <tr><td>Max FP</td><td>+MAXFP</td><td>Increases maximum FP</td><td>+30</td><td>+150</td></tr>
-                        <tr><td>Stamina</td><td>+STA</td><td>Increases HP & defense</td><td>+5</td><td>+25</td></tr>
+                        <tr>
+                            <td>Life Steal</td>
+                            <td>+VAMP</td>
+                            <td>Heal from damage dealt</td>
+                            <td>+2%</td>
+                            <td>+8%</td>
+                        </tr>
+                        <tr>
+                            <td>HP Regeneration</td>
+                            <td>+HPREGEN</td>
+                            <td>Passive HP recovery per tick</td>
+                            <td>+10</td>
+                            <td>+50</td>
+                        </tr>
+                        <tr>
+                            <td>FP Regeneration</td>
+                            <td>+FPREGEN</td>
+                            <td>Passive FP recovery per tick</td>
+                            <td>+5</td>
+                            <td>+25</td>
+                        </tr>
+                        <tr>
+                            <td>Heal Efficiency</td>
+                            <td>+HEALEFF</td>
+                            <td>Bonus healing received</td>
+                            <td>+5%</td>
+                            <td>+20%</td>
+                        </tr>
+                        <tr>
+                            <td>Heal Power</td>
+                            <td>+HEALPOW</td>
+                            <td>Bonus healing done</td>
+                            <td>+5%</td>
+                            <td>+25%</td>
+                        </tr>
+                        <tr>
+                            <td>Max HP</td>
+                            <td>+MAXHP</td>
+                            <td>Increases maximum HP</td>
+                            <td>+50</td>
+                            <td>+250</td>
+                        </tr>
+                        <tr>
+                            <td>Max FP</td>
+                            <td>+MAXFP</td>
+                            <td>Increases maximum FP</td>
+                            <td>+30</td>
+                            <td>+150</td>
+                        </tr>
+                        <tr>
+                            <td>Stamina</td>
+                            <td>+STA</td>
+                            <td>Increases HP & defense</td>
+                            <td>+5</td>
+                            <td>+25</td>
+                        </tr>
                     </tbody>
                 </table>
-                
+
                 <div class="info-box">
-                    <p><strong>Total: 45 Special Options</strong> across 4 categories - Randomly assigned based on item rarity (see distribution rules above).</p>
+                    <p><strong>Total: 45 Special Options</strong> across 4 categories - Randomly assigned based on item
+                        rarity (see distribution rules above).</p>
                 </div>
             </div>
 
             <div class="content-section">
                 <h2>⚔️ Weapon Base Stats (Level 50)</h2>
-                
-                <p><em>All weapon tables show stats for each rarity tier. Special options are rolled randomly based on rarity.</em></p>
+
+                <p><em>All weapon tables show stats for each rarity tier. Special options are rolled randomly based on
+                        rarity.</em></p>
 
                 <h3>Knife (1-Handed - Can use with Shield)</h3>
                 <table class="data-table">
@@ -938,9 +1222,10 @@
 
             <div class="content-section">
                 <h2>💎 Enhancement System</h2>
-                
+
                 <div class="info-box">
-                    <p>Items can be enhanced from +0 to +10, with each level providing cumulative bonuses based on rarity tier.</p>
+                    <p>Items can be enhanced from +0 to +10, with each level providing cumulative bonuses based on
+                        rarity tier.</p>
                 </div>
 
                 <table class="data-table">
@@ -1018,30 +1303,33 @@
 
                 <div class="example-box">
                     <h4>📊 Enhancement Examples</h4>
-                    
+
                     <p><strong>Normal Sword +5:</strong></p>
                     <p>Base: 145-210 | Enhancement: 5 × 5% = +25%</p>
-                    <p>Final: 145 × 1.25 = <span class="highlight">181</span> | 210 × 1.25 = <span class="highlight">263</span></p>
-                    
+                    <p>Final: 145 × 1.25 = <span class="highlight">181</span> | 210 × 1.25 = <span
+                            class="highlight">263</span></p>
+
                     <p><strong>Epic Sword +5:</strong></p>
                     <p>Base: 145-210 | Rarity: 1.60x | Enhancement: 5 × 15% = +75%</p>
-                    <p>Final: 145 × 1.60 × 1.75 = <span class="highlight">406</span> | 210 × 1.60 × 1.75 = <span class="highlight">588</span></p>
-                    
+                    <p>Final: 145 × 1.60 × 1.75 = <span class="highlight">406</span> | 210 × 1.60 × 1.75 = <span
+                            class="highlight">588</span></p>
+
                     <p><strong>Mythic Sword +10:</strong></p>
                     <p>Base: 145-210 | Rarity: 2.5x | Enhancement: 10 × 25% = +250%</p>
-                    <p>Final: 145 × 2.5 × 3.5 = <span class="highlight">1,269</span> | 210 × 2.5 × 3.5 = <span class="highlight">1,838</span></p>
+                    <p>Final: 145 × 2.5 × 3.5 = <span class="highlight">1,269</span> | 210 × 2.5 × 3.5 = <span
+                            class="highlight">1,838</span></p>
                 </div>
             </div>
 
             <div class="content-section">
                 <h2>📊 Drop Rate Mechanics</h2>
-                
+
                 <div class="formula-box">
                     <h3>Monster Drop Formula</h3>
                     <div class="formula">
                         Base_Drop_Rate × Monster_Level_Modifier × Player_Luck_Stat × Boss_Multiplier
                     </div>
-                    
+
                     <h4>Level Modifiers:</h4>
                     <ul>
                         <li>Same Level: 1.0x</li>
@@ -1118,12 +1406,24 @@
                 </table>
             </div>
 
-            <div class="page-navigation">
-                <a href="17-full-stats-overview.html" class="nav-btn prev">← 17: Full Stats Overview</a>
-                <a href="index.html" class="nav-btn home">🏠 Home</a>
-                <a href="index.html" class="nav-btn next">20: Skill Information →</a>
-            </div>
+            <nav class="page-nav">
+                <a href="18-monster-information.html" class="prev">
+                    <span>←</span>
+                    <div>
+                        <div class="nav-label">Previous</div>
+                        <div class="nav-title">Monster Information</div>
+                    </div>
+                </a>
+                <a href="20-skill-information.html" class="next">
+                    <div>
+                        <div class="nav-label">Next</div>
+                        <div class="nav-title">Skill Information</div>
+                    </div>
+                    <span>→</span>
+                </a>
+            </nav>
         </main>
     </div>
 </body>
+
 </html>

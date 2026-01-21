@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20 - Skill Information | Game Design Document</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .skill-type-active {
+            color: #FF6B35;
+        }
+
+        .skill-type-passive {
+            color: #00D4FF;
+        }
+
+        .skill-type-utility {
+            color: #95E1D3;
+        }
+
+        .skill-tier-basic {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .skill-tier-intermediate {
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .skill-tier-advanced {
+            background: rgba(255, 107, 53, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"><span class="logo">⚔️</span>
+                    <h2>Game Design Doc</h2>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">PART A: GAME DESIGN</div>
+                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept
+                        Overview</a>
+                    <a href="02-high-concept.html" class="nav-link"><span class="icon">💡</span> High Concept</a>
+                    <a href="03-gameplay-loop.html" class="nav-link"><span class="icon">🔄</span> Gameplay Loop</a>
+                    <a href="04-core-mechanics.html" class="nav-link"><span class="icon">🎮</span> Core Mechanics</a>
+                    <a href="05-character-creation.html" class="nav-link"><span class="icon">👤</span> Character
+                        Creation</a>
+                    <a href="06-class-system.html" class="nav-link"><span class="icon">⚔️</span> Class System</a>
+                    <a href="07-pvp-systems.html" class="nav-link"><span class="icon">🏆</span> PvP Systems</a>
+                    <a href="08-economy-system.html" class="nav-link"><span class="icon">💰</span> Economy System</a>
+                    <a href="09-social-features.html" class="nav-link"><span class="icon">👥</span> Social Features</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART B: STATS & FORMULA</div>
+                    <a href="10-base-values.html" class="nav-link"><span class="icon">📊</span> Base Values</a>
+                    <a href="11-offensive-stats.html" class="nav-link"><span class="icon">⚡</span> Offensive Stats</a>
+                    <a href="12-defensive-stats.html" class="nav-link"><span class="icon">🛡️</span> Defensive Stats</a>
+                    <a href="13-utility-stats.html" class="nav-link"><span class="icon">🔧</span> Utility Stats</a>
+                    <a href="14-sustain-stats.html" class="nav-link"><span class="icon">❤️</span> Sustain Stats</a>
+                    <a href="15-economy-stats.html" class="nav-link"><span class="icon">📈</span> Economy Stats</a>
+                    <a href="16-damage-calculation.html" class="nav-link"><span class="icon">🎯</span> Damage
+                        Calculation</a>
+                    <a href="17-full-stats-overview.html" class="nav-link"><span class="icon">📖</span> Full Stats
+                        Overview</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART C: DATABASE</div>
+                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster
+                        Information</a>
+                    <a href="19-item-information.html" class="nav-link"><span class="icon">🎒</span> Item
+                        Information</a>
+                    <a href="20-skill-information.html" class="nav-link active"><span class="icon">✨</span> Skill
+                        Information</a>
+                    <a href="21-class-tree.html" class="nav-link"><span class="icon">🌳</span> Class Tree
+                        Information</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content-page">
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a><span>/</span><span>Skill Information</span>
+                </div>
+                <h1>✨ Skill Information System</h1>
+                <p class="page-subtitle">Complete skill database with mechanics, progression trees, and class-specific
+                    abilities</p>
+            </div>
+
+            <div class="content-section">
+                <h2>🎯 Overview</h2>
+                <p>This document defines the comprehensive skill system including skill types, mechanics, progression,
+                    cooldown formulas, and class-specific ability trees for all four classes across three playable
+                    races.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>📚 Skill Categories</h2>
+
+                <div class="info-box">
+                    <strong>3 Skill Types:</strong> Active (Combat) → Passive (Permanent Bonuses) → Utility
+                    (Support/Buff)
+                </div>
+
+                <h3>🔴 Active Skills (Combat)</h3>
+                <p>Skills that require activation and consume resources (FP or cooldown). Deal damage or apply effects.
+                </p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Property</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Resource Cost</strong></td>
+                                <td>FP (Mana) or Cooldown-only. Melee = Lower FP, Magic = Higher FP</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cooldown</strong></td>
+                                <td>Time before skill can be used again. Subject to CDR stat reduction</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Damage Type</strong></td>
+                                <td>Physical (PATK scaling) or Magic (MATK scaling)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Element</strong></td>
+                                <td>None, Fire, Water, Earth, Wind. Affects elemental damage calculation</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Range</strong></td>
+                                <td>Melee (5m) or Ranged (15m+). Determines valid targets</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Effect</strong></td>
+                                <td>Damage, Stun, Slow, Knockback, Heal, etc.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>🟢 Passive Skills (Permanent)</h3>
+                <p>Skills that are always active and provide permanent bonuses to stats or mechanics.</p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Property</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Bonus Type</strong></td>
+                                <td>Stat bonus (+STR, +PATK), Mechanic bonus (+Crit Rate), Resistance bonus</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Scaling</strong></td>
+                                <td>Flat (e.g., +10 STR) or Percentage (e.g., +5% PATK)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Conditions</strong></td>
+                                <td>Some passives only work with certain weapon types or in specific situations</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Stack Behavior</strong></td>
+                                <td>Additive (all bonuses add together) or specific stacking rules</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>🔵 Utility Skills (Support)</h3>
+                <p>Skills that provide buffs, debuffs, crowd control, or movement enhancement.</p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Property</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Duration</strong></td>
+                                <td>How long the buff/debuff lasts (seconds or until removed)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Target</strong></td>
+                                <td>Self, Single Target, AoE, or Party-wide</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Effect Type</strong></td>
+                                <td>Buff (beneficial), Debuff (harmful), CC (crowd control)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dispellable</strong></td>
+                                <td>Whether another player can remove the effect</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>⏱️ Cooldown System</h2>
+
+                <div class="info-box">
+                    <p>Cooldown Reduction (CDR) stat reduces skill cooldown time. Formula: <strong>Effective_CD =
+                            Base_CD × (1 - CDR%)</strong></p>
+                </div>
+
+                <h3>Cooldown Calculation</h3>
+                <div class="diagram">
+                    Base Cooldown: Defined per skill (e.g., 5 seconds)
+                    CDR Stat Cap: 35% (hard cap)
+
+                    Formula:
+                    Effective_CD = Base_CD × (1 - CDR%)
+
+                    Examples (Base 10s skill):
+                    - No CDR: 10s
+                    - 10% CDR: 10 × (1 - 0.10) = 9s
+                    - 25% CDR: 10 × (1 - 0.25) = 7.5s
+                    - 35% CDR (max): 10 × (1 - 0.35) = 6.5s
+
+                    Minimum Cooldown:
+                    - Cannot reduce below 1 second (hard limit)
+                    - Even with 99% CDR, skill has 1s minimum CD
+                </div>
+
+                <h3>Cooldown Categories</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Base CD Range</th>
+                                <th>Use Case</th>
+                                <th>Examples</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Instant Cast</strong></td>
+                                <td>0.5 - 1.5s</td>
+                                <td>Quick, spammable abilities</td>
+                                <td>Basic attack combos, quick stuns</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Short CD</strong></td>
+                                <td>3 - 6s</td>
+                                <td>Regular combat rotation</td>
+                                <td>Basic skills, AOE damage</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Medium CD</strong></td>
+                                <td>8 - 15s</td>
+                                <td>Signature abilities</td>
+                                <td>Major damage skills, key utility</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Long CD</strong></td>
+                                <td>20 - 45s</td>
+                                <td>Powerful abilities</td>
+                                <td>Ultimate-style abilities, party buffs</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Very Long CD</strong></td>
+                                <td>60s+</td>
+                                <td>Game-changing abilities</td>
+                                <td>Revival, mass teleport, major buffs</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>💪 Skill Scaling System</h2>
+
+                <h3>Damage Scaling Formula</h3>
+                <div class="diagram">
+                    Skill_Damage = Base_Damage × Multiplier + Stat_Scaling × Stat_Value + Flat_Bonus
+
+                    Where:
+                    - Base_Damage: Weapon damage (for physical skills)
+                    - Multiplier: Skill's % of base damage (e.g., 150% = 1.5)
+                    - Stat_Scaling: How much each stat point adds (e.g., 2.0 means +2 damage per STR)
+                    - Stat_Value: Character's stat value (STR, INT, DEX, etc.)
+                    - Flat_Bonus: Fixed damage bonus from skill
+
+                    Examples:
+
+                    ⚔️ PHYSICAL SKILL (Power Strike - Warrior):
+                    Multiplier: 150%
+                    Scaling: STR × 2.0 (high scaling, melee focused)
+                    Flat Bonus: +30
+
+                    Calculation at STR 100, Weapon 200:
+                    Skill_Damage = 200 × 1.5 + 100 × 2.0 + 30 = 300 + 200 + 30 = 530 damage
+
+                    ✨ MAGIC SKILL (Fireball - Spiritualist):
+                    Multiplier: 180%
+                    Scaling: INT × 3.0 (very high INT scaling)
+                    Flat Bonus: +50
+
+                    Calculation at INT 120, Weapon 150:
+                    Skill_Damage = 150 × 1.8 + 120 × 3.0 + 50 = 270 + 360 + 50 = 680 damage
+
+                </div>
+
+                <h3>Scaling Stat by Skill Type</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Skill Type</th>
+                                <th>Primary Stat</th>
+                                <th>Scaling Factor</th>
+                                <th>Secondary Scaling</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Physical (Melee)</strong></td>
+                                <td>STR</td>
+                                <td>1.5 - 3.0x</td>
+                                <td>+Weapon damage multiplier, +DEX for crit bonus</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Physical (Ranged)</strong></td>
+                                <td>STR</td>
+                                <td>1.0 - 2.0x</td>
+                                <td>+DEX for crit rate & accuracy, +PATK × 0.3-0.5</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Magic</strong></td>
+                                <td>INT</td>
+                                <td>2.0 - 4.0x</td>
+                                <td>+Elemental Affinity bonus, +DEX for crit</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hybrid</strong></td>
+                                <td>STR or INT</td>
+                                <td>1.0 - 2.0x each</td>
+                                <td>Balanced between two stats, +DEX for crit</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Support/Heal</strong></td>
+                                <td>INT</td>
+                                <td>1.5 - 2.5x</td>
+                                <td>+Heal Effectiveness stat, +STA for durability</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>🎓 Skill Progression System</h2>
+
+                <div class="info-box">
+                    <p>Skills unlock at specific levels and can be upgraded using <strong>Skill Points</strong> earned
+                        every level (starting from Level 1).</p>
+                </div>
+
+                <h3>Skill Bracket System</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Bracket</th>
+                                <th>Level Range</th>
+                                <th>Unlock Method</th>
+                                <th>Effect</th>
+                                <th>Bonus Per Level</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="skill-tier-basic"><strong>Scholar Tier</strong></td>
+                                <td>1-30</td>
+                                <td>Available from class creation</td>
+                                <td>Foundational damage & effects</td>
+                                <td>+5% scaling per level</td>
+                            </tr>
+                            <tr>
+                                <td class="skill-tier-intermediate"><strong>Expert Tier</strong></td>
+                                <td>30-50</td>
+                                <td>Reach Level 30 + Job Change</td>
+                                <td>Enhanced power & efficiency</td>
+                                <td>+7% scaling per level</td>
+                            </tr>
+                            <tr>
+                                <td class="skill-tier-advanced"><strong>Master Tier</strong></td>
+                                <td>50-65</td>
+                                <td>Reach Level 50 + Job Change</td>
+                                <td>Ultimate class abilities</td>
+                                <td>+10% scaling per level</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Skill Point Allocation</h3>
+                <div class="diagram">
+                    Skill Points Earned Per Level: 1 point per level
+
+                    Level 1-30 (Scholar): 30 skill points available
+                    Level 31-50 (Expert): 20 skill points available
+                    Level 51-65 (Master): 15 skill points available
+                    Total Available: 65 skill points at max level
+
+                    Skill Requirement to Unlock Next Bracket:
+                    - Scholar → Expert: Level 30 + Job Change
+                    - Expert → Master: Level 50 + Job Change
+
+                    Strategy: Player must decide whether to max out low-tier skills or save points for powerful Master
+                    abilities.
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>⚔️ Warrior Skills (Melee)</h2>
+
+                <p><em>Physical powerhouse with high damage and defense. Primary stat: STR.</em></p>
+
+                <h3>Scholar Bracket</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Skill Name</th>
+                                <th>Type</th>
+                                <th>CD</th>
+                                <th>Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Shining Cut</strong></td>
+                                <td class="skill-type-active">Active</td>
+                                <td>3s</td>
+                                <td>A three-slash combo that cuts deeply. Higher STR scaling.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Combat Mastery</strong></td>
+                                <td class="skill-type-passive">Passive</td>
+                                <td>—</td>
+                                <td>Increases melee attack power, accuracy, and attack distance.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Expert Bracket</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Skill Name</th>
+                                <th>Type</th>
+                                <th>CD</th>
+                                <th>Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Death Blow</strong></td>
+                                <td class="skill-type-active">Active</td>
+                                <td>6s</td>
+                                <td>Ground attack causing localized earthquake damage in an area.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Clout Chop</strong></td>
+                                <td class="skill-type-active">Active</td>
+                                <td>5s</td>
+                                <td>A heavy swing that damages the target and nearby enemies.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Combat Instinct</strong></td>
+                                <td class="skill-type-passive">Passive</td>
+                                <td>—</td>
+                                <td>Heightens reflexes for counter attacks and decreases enemy block rate.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Master Bracket</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Skill Name</th>
+                                <th>Type</th>
+                                <th>CD</th>
+                                <th>Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Deep Injury</strong></td>
+                                <td class="skill-type-active">Active</td>
+                                <td>10s</td>
+                                <td>High-speed spinning attack damaging all enemies around the target.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pressure</strong></td>
+                                <td class="skill-type-active">Active</td>
+                                <td>12s</td>
+                                <td>Devastating ground attack that destroys the ground and damages nearby enemies.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Slug Flat</strong></td>
+                                <td class="skill-type-active">Active</td>
+                                <td>15s</td>
+                                <td>A mighty impact attack that causes massive damage to a single target.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bull's Eye</strong></td>
+                                <td class="skill-type-passive">Passive</td>
+                                <td>—</td>
+                                <td>Guides user to weak points, increasing melee critical attack chance.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>🏹 Ranger Skills (Range)</h2>
+
+                <p><em>Swift and precise. Primary stats: DEX (ranged) or STR (melee with Launcher).</em></p>
+
+                <h3>Scholar Bracket</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Skill Name</th>
+                                <th>Type</th>
+                                <th>CD</th>
+                                <th>Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Fast Shot</strong></td>
+                                <td class="skill-type-active">Active</td>
+                                <td>2.5s</td>
+                                <td>Fires two ranged attacks in quick succession.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ranged Mastery</strong></td>
+                                <td class="skill-type-passive">Passive</td>
+                                <td>—</td>
+                                <td>Increases attack speed and accuracy of ranged attacks.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Expert Bracket</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Skill Name</th>
+                                <th>Type</th>
+                                <th>CD</th>
+                                <th>Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Aiming Shot</strong></td>
+                                <td class="skill-type-active">Active</td>
+                                <td>5s</td>
+                                <td>A carefully-aimed attack that strikes a vulnerable spot.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Multi Shot</strong></td>
+                                <td class="skill-type-active">Active</td>
+                                <td>6s</td>
+                                <td>Splits into multiple projectiles, hitting nearby enemies.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Combat Awareness</strong></td>
+                                <td class="skill-type-passive">Passive</td>
+                                <td>—</td>
+                                <td>Increases attack distance and dodge ability.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Master Bracket</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Skill Name</th>
+                                <th>Type</th>
+                                <th>CD</th>
+                                <th>Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Destructive Shot</strong></td>
+                                <td class="skill-type-active">Active</td>
+                                <td>12s</td>
+                                <td>Devastating attack with full force behind the projectile.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Wild Shot</strong></td>
+                                <td class="skill-type-active">Active</td>
+                                <td>15s</td>
+                                <td>Random bursts that pepper the area with shrapnel.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Clinching</strong></td>
+                                <td class="skill-type-passive">Passive</td>
+                                <td>—</td>
+                                <td>Improves the chances of dealing critical hits with ranged attacks.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>✨ Spiritualist Skills</h2>
+
+                <p><em>Magic damage dealer and support healer. Primary stat: INT.</em></p>
+
+                <div class="info-box info">
+                    <strong>Spiritualist Core Mechanic:</strong>
+                    Digital magical attacks divided into 4 main elements, with 2 distinct skills each.
+                </div>
+
+                <h3>Elemental Attack Skills (Active)</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Element</th>
+                                <th>Skills</th>
+                                <th>Primary Effects</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>🔥 FIRE</strong></td>
+                                <td>Fire Bomb, Meteor Swarm</td>
+                                <td>High burst damage and large area-of-effect fire spells.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>💧 WATER</strong></td>
+                                <td>Aqua Blade, Frost Nova</td>
+                                <td>Water blades and freezing explosions.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🪨 EARTH</strong></td>
+                                <td>Rock Blade, Venom</td>
+                                <td>Ground spikes and poisonous blasts.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🌪️ WIND</strong></td>
+                                <td>Lightning Bolt, Wind Blast</td>
+                                <td>Shocking lightning strikes and cutting wind vacuums.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Racial Passive Skills</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Race</th>
+                                <th>Skill Name</th>
+                                <th>Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td rowspan="3"><strong>🌑 Cora (Dark Force)</strong></td>
+                                <td>Tempo</td>
+                                <td>Decreases cast delay of force spells.</td>
+                            </tr>
+                            <tr>
+                                <td>Adept</td>
+                                <td>Increases force attack power and movement speed.</td>
+                            </tr>
+                            <tr>
+                                <td>Conservation</td>
+                                <td>Reduces FP costs for all skills and forces.</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="3"><strong>✨ Bellato (Light Force)</strong></td>
+                                <td>Soul Vitality</td>
+                                <td>Increases HP/FP recovery and elemental resistances.</td>
+                            </tr>
+                            <tr>
+                                <td>Velocity</td>
+                                <td>Increases movement speed, dodge, and defense.</td>
+                            </tr>
+                            <tr>
+                                <td>Conservation</td>
+                                <td>Reduces FP costs for all skills and forces.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>🔧 Specialist Skills</h2>
+
+                <p><em>Versatile hybrid class. Inherits Melee and Range skills up to Expert tier.</em></p>
+
+                <div class="info-box success">
+                    <strong>Specialist Unique Mechanics:</strong>
+                    <ul>
+                        <li><strong>Inheritance:</strong> Access to all Scholar and Expert skills from Melee and Range
+                            trees.</li>
+                        <li><strong>Master Restriction:</strong> Cannot learn Master-tier skills from any tree.</li>
+                        <li><strong>Utility Roles:</strong> Focused on support, crafting, and field control.</li>
+                    </ul>
+                </div>
+
+                <h3>Exclusive Specialist Skills</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Skill Name</th>
+                                <th>Type</th>
+                                <th>CD</th>
+                                <th>Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Setup Guard Tower</strong></td>
+                                <td class="skill-type-active">Active</td>
+                                <td>30s</td>
+                                <td>Deploys an automated turret that attacks enemies in its vicinity.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>🔥 Elemental Mechanics</h2>
+
+                <div class="info-box">
+                    <p><strong>Elemental Skills Usage:</strong> Primarily used by Spiritualists. Each category combines
+                        two related elements into a single mastery path.</p>
+                </div>
+
+                <h3>Elemental Groups & Effects</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Element Class</th>
+                                <th>Includes</th>
+                                <th>Combat Focus</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>🔥 FIRE</strong></td>
+                                <td>Fire & Blaze</td>
+                                <td>Extreme destruction and AoE damage.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>💧 WATER</strong></td>
+                                <td>Water & Ice</td>
+                                <td>Precision strikes and freezing control.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🪨 EARTH</strong></td>
+                                <td>Earth & Poison</td>
+                                <td>Ground upheaval and debilitating toxicity.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>🌪️ WIND</strong></td>
+                                <td>Lightning & Wind</td>
+                                <td>Rapidity and penetrating air/shock damage.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Affinity Calculation for Spiritualist</h3>
+                <div class="diagram">
+                    Base Affinity = INT / 4 (from stats, see base-values.html)
+                    Skill Bonus = +10% when using that element's skill
+                    Gear Bonus = Equipment providing elemental affinity
+                    Total Affinity Cap = 100% (hard cap)
+
+                    Example 1 - Spiritualist casting Fireball (INT 100):
+                    - Base INT: 100 = 25%
+                    - Skill Bonus: +10% (casting Fire skill) = 35%
+                    - Total Fire Affinity: 35%
+
+                    Example 2 - Spiritualist casting Water spell with gear (INT 120, Water gear +15%):
+                    - Base INT: 120 = 30%
+                    - Skill Bonus: +10% (casting Water skill) = 40%
+                    - Gear Bonus: +15% = 55%
+                    - Total Water Affinity: 55%
+
+                    Example 3 - Any Spiritualist with full elemental build (INT 150, Element gear +25%):
+                    - Base INT: 150 = 37.5%
+                    - Skill Bonus: +10% = 47.5%
+                    - Gear Bonus: +25% = 72.5%
+                    - Total Affinity: 72.5%
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>🎓 Skill Upgrade Examples</h2>
+
+                <div class="info-box">
+                    <h4>📊 Heavy Slash Progression (Warrior)</h4>
+                    <p><strong>Tier 1 (Base):</strong> 150% damage, +2 STR scaling, 3s CD</p>
+                    <p><strong>Tier 2:</strong> 170% damage (+20%), +2.5 STR scaling (+25%), 2.5s CD (-17%)</p>
+                    <p><strong>Tier 3:</strong> 210% damage (+50%), +3.5 STR scaling (+75%), 2s CD (-33%)</p>
+                </div>
+
+                <div class="info-box">
+                    <h4>📊 Fireball Progression (Spiritualist)</h4>
+                    <p><strong>Tier 1 (Base):</strong> 160% magic damage, +3 INT scaling, 3s CD, 40 FP</p>
+                    <p><strong>Tier 2:</strong> 192% magic damage (+20%), +4 INT scaling (+33%), 2.5s CD, 40 FP</p>
+                    <p><strong>Tier 3:</strong> 240% magic damage (+50%), +6 INT scaling (+100%), 2s CD, 35 FP (-13%)
+                    </p>
+                </div>
+            </div>
+
+            <nav class="page-nav">
+                <a href="19-item-information.html" class="prev">
+                    <span>←</span>
+                    <div>
+                        <div class="nav-label">Previous</div>
+                        <div class="nav-title">Item Information</div>
+                    </div>
+                </a>
+                <a href="21-class-tree.html" class="next">
+                    <div>
+                        <div class="nav-label">Next</div>
+                        <div class="nav-title">Class Tree Information</div>
+                    </div>
+                    <span>→</span>
+                </a>
+            </nav>
+        </main>
+    </div>
+</body>
+
+</html>

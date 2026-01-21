@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>21 - Class Skill Tree | Game Design Document</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Bracket System Styles */
+        .bracket-container {
+            margin: 30px 0;
+        }
+
+        .bracket-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.8) 0%, rgba(74, 144, 217, 0.4) 100%);
+            border-radius: 8px 8px 0 0;
+            border: 1px solid var(--border-color);
+            border-bottom: none;
+        }
+
+        .bracket-header.melee-scholar {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.3) 0%, rgba(0, 100, 150, 0.2) 100%);
+        }
+
+        .bracket-header.melee-expert {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.3) 0%, rgba(150, 50, 20, 0.2) 100%);
+        }
+
+        .bracket-header.melee-master {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.3) 0%, rgba(180, 150, 0, 0.2) 100%);
+        }
+
+        .bracket-header.range-scholar {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.3) 0%, rgba(20, 100, 50, 0.2) 100%);
+        }
+
+        .bracket-header.range-expert {
+            background: linear-gradient(135deg, rgba(155, 89, 182, 0.3) 0%, rgba(100, 50, 120, 0.2) 100%);
+        }
+
+        .bracket-header.range-master {
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.3) 0%, rgba(150, 40, 30, 0.2) 100%);
+        }
+
+        .bracket-icon {
+            font-size: 2rem;
+        }
+
+        .bracket-title {
+            flex: 1;
+        }
+
+        .bracket-title h3 {
+            margin: 0;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+        }
+
+        .bracket-title span {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .bracket-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .bracket-badge.scholar {
+            background: #00D4FF;
+            color: #000;
+        }
+
+        .bracket-badge.expert {
+            background: #FF6B35;
+            color: #fff;
+        }
+
+        .bracket-badge.master {
+            background: #FFD700;
+            color: #000;
+        }
+
+        .skill-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 0 0 8px 8px;
+            overflow: hidden;
+        }
+
+        .skill-table thead {
+            background: rgba(30, 58, 95, 0.6);
+        }
+
+        .skill-table th {
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .skill-table td {
+            padding: 14px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
+        }
+
+        .skill-table tbody tr:hover {
+            background: rgba(74, 144, 217, 0.1);
+        }
+
+        .skill-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .skill-name-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(0, 212, 255, 0.2);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .skill-names {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .skill-eng-name {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .skill-kor-name {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .skill-desc {
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .skill-lv {
+            text-align: center;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .skill-type {
+            text-align: center;
+        }
+
+        .type-active {
+            display: inline-block;
+            padding: 3px 10px;
+            background: rgba(39, 174, 96, 0.2);
+            color: #27AE60;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .type-passive {
+            display: inline-block;
+            padding: 3px 10px;
+            background: rgba(52, 152, 219, 0.2);
+            color: #3498DB;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Tree Progression Visual */
+        .tree-visual {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .tier-column {
+            text-align: center;
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .tier-box {
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid;
+            margin-bottom: 10px;
+        }
+
+        .tier-box.scholar {
+            border-color: #00D4FF;
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .tier-box.expert {
+            border-color: #FF6B35;
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        .tier-box.master {
+            border-color: #FFD700;
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .tier-box h4 {
+            margin: 0 0 5px 0;
+            color: var(--text-primary);
+        }
+
+        .tier-box p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .tier-arrow {
+            font-size: 2rem;
+            color: var(--accent);
+            margin: 10px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+
+            .skill-table th:nth-child(4),
+            .skill-table td:nth-child(4) {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .skill-table th:nth-child(3),
+            .skill-table td:nth-child(3) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"><span class="logo">⚔️</span>
+                    <h2>Game Design Doc</h2>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">PART A: GAME DESIGN</div>
+                    <a href="01-concept-overview.html" class="nav-link"><span class="icon">📋</span> Concept
+                        Overview</a>
+                    <a href="02-high-concept.html" class="nav-link"><span class="icon">💡</span> High Concept</a>
+                    <a href="03-gameplay-loop.html" class="nav-link"><span class="icon">🔄</span> Gameplay Loop</a>
+                    <a href="04-core-mechanics.html" class="nav-link"><span class="icon">🎮</span> Core Mechanics</a>
+                    <a href="05-character-creation.html" class="nav-link"><span class="icon">👤</span> Character
+                        Creation</a>
+                    <a href="06-class-system.html" class="nav-link"><span class="icon">⚔️</span> Class System</a>
+                    <a href="07-pvp-systems.html" class="nav-link"><span class="icon">🏆</span> PvP Systems</a>
+                    <a href="08-economy-system.html" class="nav-link"><span class="icon">💰</span> Economy System</a>
+                    <a href="09-social-features.html" class="nav-link"><span class="icon">👥</span> Social Features</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART B: STATS & FORMULA</div>
+                    <a href="10-base-values.html" class="nav-link"><span class="icon">📊</span> Base Values</a>
+                    <a href="11-offensive-stats.html" class="nav-link"><span class="icon">⚡</span> Offensive Stats</a>
+                    <a href="12-defensive-stats.html" class="nav-link"><span class="icon">🛡️</span> Defensive Stats</a>
+                    <a href="13-utility-stats.html" class="nav-link"><span class="icon">🔧</span> Utility Stats</a>
+                    <a href="14-sustain-stats.html" class="nav-link"><span class="icon">❤️</span> Sustain Stats</a>
+                    <a href="15-economy-stats.html" class="nav-link"><span class="icon">📈</span> Economy Stats</a>
+                    <a href="16-damage-calculation.html" class="nav-link"><span class="icon">🎯</span> Damage
+                        Calculation</a>
+                    <a href="17-full-stats-overview.html" class="nav-link"><span class="icon">📖</span> Full Stats
+                        Overview</a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">PART C: DATABASE</div>
+                    <a href="18-monster-information.html" class="nav-link"><span class="icon">👹</span> Monster
+                        Information</a>
+                    <a href="19-item-information.html" class="nav-link"><span class="icon">🎒</span> Item
+                        Information</a>
+                    <a href="20-skill-information.html" class="nav-link"><span class="icon">✨</span> Skill
+                        Information</a>
+                    <a href="21-class-tree.html" class="nav-link active"><span class="icon">🌳</span> Class Tree
+                        Information</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content-page">
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a><span>/</span><span>Class Tree</span>
+                </div>
+                <h1>🌳 Class Skill Tree</h1>
+                <p class="page-subtitle">Bracket-based skill progression system for Melee and Range classes</p>
+            </div>
+
+            <!-- Overview Section -->
+            <div class="content-section">
+                <h2>📋 Bracket System Overview</h2>
+                <p>Skills are organized into brackets based on class type and tier. Each bracket unlocks progressively
+                    as the player levels up and masters previous skills.</p>
+
+                <div class="info-box success">
+                    <strong>Bracket Progression Rules:</strong>
+                    <ul>
+                        <li><strong>Scholar (Lv 0-1):</strong> Basic skills unlocked from the start or early levels</li>
+                        <li><strong>Expert (Lv 1):</strong> Advanced skills requiring Scholar skill mastery</li>
+                        <li><strong>Master (Lv 2):</strong> Ultimate skills requiring Expert skill mastery</li>
+                    </ul>
+                </div>
+
+                <!-- Tier Progression Visual -->
+                <div class="tree-visual">
+                    <div class="tier-column">
+                        <div class="tier-box scholar">
+                            <h4>SCHOLAR</h4>
+                            <p>Level 0-1</p>
+                        </div>
+                        <div class="tier-arrow">↓</div>
+                        <p>Foundation Skills</p>
+                    </div>
+                    <div class="tier-column">
+                        <div class="tier-box expert">
+                            <h4>EXPERT</h4>
+                            <p>Level 1</p>
+                        </div>
+                        <div class="tier-arrow">↓</div>
+                        <p>Advanced Techniques</p>
+                    </div>
+                    <div class="tier-column">
+                        <div class="tier-box master">
+                            <h4>MASTER</h4>
+                            <p>Level 2</p>
+                        </div>
+                        <div class="tier-arrow">↓</div>
+                        <p>Ultimate Power</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== MELEE SKILLS ==================== -->
+            <div class="content-section">
+                <h2>⚔️ MELEE SKILL BRACKETS</h2>
+                <p><em>Physical combat skills focused on close-range damage and crowd control</em></p>
+
+                <!-- Melee Scholar Bracket -->
+                <div class="bracket-container">
+                    <div class="bracket-header melee-scholar">
+                        <div class="bracket-icon">⚔️</div>
+                        <div class="bracket-title">
+                            <h3>Melee Scholar</h3>
+                            <span>Foundation melee combat skills</span>
+                        </div>
+                        <div class="bracket-badge scholar">SCHOLAR</div>
+                    </div>
+                    <table class="skill-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 200px;">Skill Name</th>
+                                <th>Description</th>
+                                <th style="width: 60px;">Lv</th>
+                                <th style="width: 80px;">Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">🗡️</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Shining Cut</span>
+                                            <span class="skill-kor-name">Slash</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">A three-slash combo that cuts deeply.</td>
+                                <td class="skill-lv">0</td>
+                                <td class="skill-type"><span class="type-active">Active</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">⚔️</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Combat Mastery</span>
+                                            <span class="skill-kor-name">Wild Rage + Accuracy + Reach</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Enhances melee combat proficiency: increases attack power,
+                                    accuracy, and attack distance of melee attacks.</td>
+                                <td class="skill-lv">0</td>
+                                <td class="skill-type"><span class="type-passive">Passive</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Melee Expert Bracket -->
+                <div class="bracket-container">
+                    <div class="bracket-header melee-expert">
+                        <div class="bracket-icon">🔶</div>
+                        <div class="bracket-title">
+                            <h3>Melee Expert</h3>
+                            <span>Advanced melee techniques</span>
+                        </div>
+                        <div class="bracket-badge expert">EXPERT</div>
+                    </div>
+                    <table class="skill-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 200px;">Skill Name</th>
+                                <th>Description</th>
+                                <th style="width: 60px;">Lv</th>
+                                <th style="width: 80px;">Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">💀</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Death Blow</span>
+                                            <span class="skill-kor-name">Death Blow</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">A powerful ground attack that causes a localized earthquake,
+                                    damaging all enemies in an area around the target.</td>
+                                <td class="skill-lv">1</td>
+                                <td class="skill-type"><span class="type-active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">🪓</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Clout Chop</span>
+                                            <span class="skill-kor-name">Clout Chop</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">A heavy swing that damages the target and any enemies nearby.
+                                </td>
+                                <td class="skill-lv">1</td>
+                                <td class="skill-type"><span class="type-active">Active</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">🔄</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Combat Instinct</span>
+                                            <span class="skill-kor-name">Counter Attack + Guard Break</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Heightens reflexes for counter attacks and observes opponent's
+                                    guard to decrease their block rate.</td>
+                                <td class="skill-lv">1</td>
+                                <td class="skill-type"><span class="type-passive">Passive</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Melee Master Bracket -->
+                <div class="bracket-container">
+                    <div class="bracket-header melee-master">
+                        <div class="bracket-icon">👑</div>
+                        <div class="bracket-title">
+                            <h3>Melee Master</h3>
+                            <span>Ultimate melee power</span>
+                        </div>
+                        <div class="bracket-badge master">MASTER</div>
+                    </div>
+                    <table class="skill-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 200px;">Skill Name</th>
+                                <th>Description</th>
+                                <th style="width: 60px;">Lv</th>
+                                <th style="width: 80px;">Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">🌀</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Deep Injury</span>
+                                            <span class="skill-kor-name">Spin Slice</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">A high-speed spinning attack that damages all enemies in an area
+                                    around the target.</td>
+                                <td class="skill-lv">2</td>
+                                <td class="skill-type"><span class="type-active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">💢</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Pressure</span>
+                                            <span class="skill-kor-name">Pressure</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">A devastating ground attack that destroys the ground around the
+                                    target, damaging all enemies nearby.</td>
+                                <td class="skill-lv">2</td>
+                                <td class="skill-type"><span class="type-active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">🔨</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Slug Flat</span>
+                                            <span class="skill-kor-name">Slug Flat</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">A mighty impact attack that causes heavy damage to a target.</td>
+                                <td class="skill-lv">2</td>
+                                <td class="skill-type"><span class="type-active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">🎯</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Bull's Eye</span>
+                                            <span class="skill-kor-name">Bull's Eye</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Guides the user to opponents' weak points, increasing the chance
+                                    of causing critical attacks with melee weapons.</td>
+                                <td class="skill-lv">2</td>
+                                <td class="skill-type"><span class="type-passive">Passive</span></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ==================== RANGE SKILLS ==================== -->
+            <div class="content-section">
+                <h2>🏹 RANGE SKILL BRACKETS</h2>
+                <p><em>Ranged combat skills focused on precision attacks and mobility</em></p>
+
+                <!-- Range Scholar Bracket -->
+                <div class="bracket-container">
+                    <div class="bracket-header range-scholar">
+                        <div class="bracket-icon">🏹</div>
+                        <div class="bracket-title">
+                            <h3>Range Scholar</h3>
+                            <span>Foundation ranged combat skills</span>
+                        </div>
+                        <div class="bracket-badge scholar">SCHOLAR</div>
+                    </div>
+                    <table class="skill-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 200px;">Skill Name</th>
+                                <th>Description</th>
+                                <th style="width: 60px;">Lv</th>
+                                <th style="width: 80px;">Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">💨</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Fast Shot</span>
+                                            <span class="skill-kor-name">Fast Shot</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Fires two ranged attacks in quick succession.</td>
+                                <td class="skill-lv">0</td>
+                                <td class="skill-type"><span class="type-active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">🎯</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Ranged Mastery</span>
+                                            <span class="skill-kor-name">Rapid Reload + Precision</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Enhances ranged combat proficiency: increases attack speed and
+                                    accuracy of ranged attacks.</td>
+                                <td class="skill-lv">0</td>
+                                <td class="skill-type"><span class="type-passive">Passive</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Range Expert Bracket -->
+                <div class="bracket-container">
+                    <div class="bracket-header range-expert">
+                        <div class="bracket-icon">🔷</div>
+                        <div class="bracket-title">
+                            <h3>Range Expert</h3>
+                            <span>Advanced ranged techniques</span>
+                        </div>
+                        <div class="bracket-badge expert">EXPERT</div>
+                    </div>
+                    <table class="skill-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 200px;">Skill Name</th>
+                                <th>Description</th>
+                                <th style="width: 60px;">Lv</th>
+                                <th style="width: 80px;">Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">🎯</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Aiming Shot</span>
+                                            <span class="skill-kor-name">Aiming Shot</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">A carefully-aimed ranged attack that strikes a vulnerable spot.
+                                </td>
+                                <td class="skill-lv">1</td>
+                                <td class="skill-type"><span class="type-active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">🌧️</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Multi Shot</span>
+                                            <span class="skill-kor-name">Multi Shot</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Fires a ranged attack that splits into multiple projectiles,
+                                    striking the target and enemies nearby.</td>
+                                <td class="skill-lv">1</td>
+                                <td class="skill-type"><span class="type-active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">�</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Combat Awareness</span>
+                                            <span class="skill-kor-name">Wide Range + Evasion</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Enhances battlefield awareness: increases attack distance and
+                                    dodge ability.</td>
+                                <td class="skill-lv">1</td>
+                                <td class="skill-type"><span class="type-passive">Passive</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Range Master Bracket -->
+                <div class="bracket-container">
+                    <div class="bracket-header range-master">
+                        <div class="bracket-icon">👑</div>
+                        <div class="bracket-title">
+                            <h3>Range Master</h3>
+                            <span>Ultimate ranged power</span>
+                        </div>
+                        <div class="bracket-badge master">MASTER</div>
+                    </div>
+                    <table class="skill-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 200px;">Skill Name</th>
+                                <th>Description</th>
+                                <th style="width: 60px;">Lv</th>
+                                <th style="width: 80px;">Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">💥</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Destructive Shot</span>
+                                            <span class="skill-kor-name">Destructive Shot</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">A devastating ranged attack with the user's full force behind the
+                                    projectile.</td>
+                                <td class="skill-lv">2</td>
+                                <td class="skill-type"><span class="type-active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">🔥</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Wild Shot</span>
+                                            <span class="skill-kor-name">Wild Shot</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Multiple random bursts of bullets that pepper the area around the
+                                    target with shrapnel.</td>
+                                <td class="skill-lv">2</td>
+                                <td class="skill-type"><span class="type-active">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">🎯</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Clinching</span>
+                                            <span class="skill-kor-name">Snipe</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Improves the chances of dealing critical hits with a ranged
+                                    attack.</td>
+                                <td class="skill-lv">2</td>
+                                <td class="skill-type"><span class="type-passive">Passive</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ==================== SPECIALIST SKILLS ==================== -->
+            <div class="content-section">
+                <h2>🔧 SPECIALIST SKILL BRACKETS</h2>
+                <p><em>Hybrid class with access to all Melee and Range skills up to Expert tier, plus unique utility
+                        skills</em></p>
+
+                <div class="info-box success">
+                    <strong>Specialist Unique Mechanics:</strong>
+                    <ul>
+                        <li><strong>Hybrid Access:</strong> Can use ALL Melee Scholar, Melee Expert, Range Scholar, and
+                            Range Expert skills</li>
+                        <li><strong>No Master Tier:</strong> Cannot learn Master-level skills from either tree</li>
+                        <li><strong>Unique Skills:</strong> Has exclusive Specialist-only skills for utility and support
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Specialist Unique Bracket -->
+                <div class="bracket-container">
+                    <div class="bracket-header"
+                        style="background: linear-gradient(135deg, rgba(149, 225, 211, 0.3) 0%, rgba(75, 112, 105, 0.2) 100%);">
+                        <div class="bracket-icon">🔧</div>
+                        <div class="bracket-title">
+                            <h3>Specialist Exclusive</h3>
+                            <span>Unique utility and support skills</span>
+                        </div>
+                        <div class="bracket-badge" style="background: #95E1D3; color: #000;">SPECIALIST</div>
+                    </div>
+                    <table class="skill-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 200px;">Skill Name</th>
+                                <th>Description</th>
+                                <th style="width: 60px;">Lv</th>
+                                <th style="width: 80px;">Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">🗼</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Setup Guard Tower</span>
+                                            <span class="skill-kor-name">Guard Tower</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Deploys a guard tower that automatically attacks nearby monsters
+                                    and enemy race players.</td>
+                                <td class="skill-lv">1</td>
+                                <td class="skill-type"><span class="type-active">Active</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Specialist Inherited Skills Info -->
+                <div class="info-box info">
+                    <strong>📋 Inherited Skills from Melee & Range:</strong>
+                    <ul>
+                        <li><strong>From Melee Scholar:</strong> Shining Cut (Active), Combat Mastery (Passive)</li>
+                        <li><strong>From Melee Expert:</strong> Death Blow (Active), Clout Chop (Active), Combat
+                            Instinct (Passive)</li>
+                        <li><strong>From Range Scholar:</strong> Fast Shot (Active), Ranged Mastery (Passive)</li>
+                        <li><strong>From Range Expert:</strong> Aiming Shot (Active), Multi Shot (Active), Combat
+                            Awareness (Passive)</li>
+                    </ul>
+                    <p><strong>Total Specialist Skills:</strong> 11 skills (7 Active, 4 Passive) including Guard Tower
+                    </p>
+                </div>
+            </div>
+
+            <!-- ==================== SPIRITUALIST SKILLS ==================== -->
+            <div class="content-section">
+                <h2>🔮 SPIRITUALIST SKILL BRACKETS</h2>
+                <p><em>Force/Magic users with elemental attack skills - each element has 1 offensive attack skill</em>
+                </p>
+
+                <div class="info-box warning">
+                    <strong>⚠️ Race Restriction:</strong>
+                    <p>Spiritualist is only available for <strong>Bellato</strong> and <strong>Cora</strong> races.
+                        Accretia cannot use Spiritualist class.</p>
+                </div>
+
+                <!-- Elemental Attack Skills -->
+                <div class="bracket-container">
+                    <div class="bracket-header"
+                        style="background: linear-gradient(135deg, rgba(148, 0, 211, 0.3) 0%, rgba(75, 0, 130, 0.2) 100%);">
+                        <div class="bracket-icon">🔥</div>
+                        <div class="bracket-title">
+                            <h3>Elemental Attack Skills</h3>
+                            <span>1 offensive skill per element</span>
+                        </div>
+                        <div class="bracket-badge" style="background: #9400D3; color: #fff;">FORCE</div>
+                    </div>
+                    <table class="skill-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 150px;">Element</th>
+                                <th style="width: 180px;">Skill Name</th>
+                                <th>Description</th>
+                                <th style="width: 80px;">Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- FIRE ELEMENT (Fire + Blaze) -->
+                            <tr style="background: rgba(255, 100, 0, 0.1);">
+                                <td rowspan="2"><strong>🔥 FIRE</strong></td>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">🔥</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Fire Bomb</span>
+                                            <span class="skill-kor-name">Fire Bomb</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">A large fireball explodes and does damage to all enemies near the
+                                    target.</td>
+                                <td class="skill-type"><span class="type-active">Active</span></td>
+                            </tr>
+                            <tr style="background: rgba(255, 100, 0, 0.1);">
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">☀️</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Meteor Swarm</span>
+                                            <span class="skill-kor-name">Meteor Swarm</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">A rain of meteors descends upon a large area around the target.
+                                </td>
+                                <td class="skill-type"><span class="type-active">Active</span></td>
+                            </tr>
+                            <!-- WATER ELEMENT (Water + Ice) -->
+                            <tr style="background: rgba(0, 150, 255, 0.1);">
+                                <td rowspan="2"><strong>💧 WATER</strong></td>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">💧</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Aqua Blade</span>
+                                            <span class="skill-kor-name">Aqua Blade</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Sends a blade of water to cut the target and any nearby enemies.
+                                </td>
+                                <td class="skill-type"><span class="type-active">Active</span></td>
+                            </tr>
+                            <tr style="background: rgba(0, 150, 255, 0.1);">
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">❄️</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Frost Nova</span>
+                                            <span class="skill-kor-name">Frost Nova</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Blades of ice explode from the caster, cutting all nearby
+                                    enemies.</td>
+                                <td class="skill-type"><span class="type-active">Active</span></td>
+                            </tr>
+                            <!-- EARTH ELEMENT (Earth + Poison) -->
+                            <tr style="background: rgba(139, 90, 43, 0.1);">
+                                <td rowspan="2"><strong>🪨 EARTH</strong></td>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">🪨</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Rock Blade</span>
+                                            <span class="skill-kor-name">Rock Blade</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Summons a sharp blade of rock to strike from directly underneath
+                                    the target.</td>
+                                <td class="skill-type"><span class="type-active">Active</span></td>
+                            </tr>
+                            <tr style="background: rgba(139, 90, 43, 0.1);">
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">☠️</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Venom</span>
+                                            <span class="skill-kor-name">Venom</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Fires a blast of poison at a target.</td>
+                                <td class="skill-type"><span class="type-active">Active</span></td>
+                            </tr>
+                            <!-- WIND ELEMENT (Lightning + Wind) -->
+                            <tr style="background: rgba(180, 255, 180, 0.1);">
+                                <td rowspan="2"><strong>🌪️ WIND</strong></td>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">⚡</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Lightning Bolt</span>
+                                            <span class="skill-kor-name">Lightning Bolt</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Calls forth lightning to crash down onto the target.</td>
+                                <td class="skill-type"><span class="type-active">Active</span></td>
+                            </tr>
+                            <tr style="background: rgba(180, 255, 180, 0.1);">
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">🌪️</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Wind Blast</span>
+                                            <span class="skill-kor-name">Wind Blast</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Shoots a wind vacuum to cut the target.</td>
+                                <td class="skill-type"><span class="type-active">Active</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Cora Dark Force Passive Skills -->
+                <div class="bracket-container">
+                    <div class="bracket-header"
+                        style="background: linear-gradient(135deg, rgba(128, 0, 128, 0.3) 0%, rgba(50, 0, 50, 0.2) 100%);">
+                        <div class="bracket-icon">🌑</div>
+                        <div class="bracket-title">
+                            <h3>Cora - Dark Force Passive</h3>
+                            <span>Ancient dark energy buffs</span>
+                        </div>
+                        <div class="bracket-badge" style="background: #8B008B; color: #fff;">CORA</div>
+                    </div>
+                    <table class="skill-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 120px;">Tier</th>
+                                <th style="width: 150px;">Skill Name</th>
+                                <th>Description</th>
+                                <th style="width: 80px;">Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Dark</strong></td>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">⏱️</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Tempo</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Attunes to Dark Force, decreasing cast delay of force spells.
+                                </td>
+                                <td class="skill-type"><span class="type-passive">Passive</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Death</strong></td>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">💀</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Adept</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Increases force spell attack power and movement speed.</td>
+                                <td class="skill-type"><span class="type-passive">Passive</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Extinction</strong></td>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">🌀</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Conservation</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Reduces FP costs of skills and forces.</td>
+                                <td class="skill-type"><span class="type-passive">Passive</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Bellato Light Force Passive Skills -->
+                <div class="bracket-container">
+                    <div class="bracket-header"
+                        style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.3) 0%, rgba(180, 150, 0, 0.2) 100%);">
+                        <div class="bracket-icon">✨</div>
+                        <div class="bracket-title">
+                            <h3>Bellato - Light Force Passive</h3>
+                            <span>Divine light energy buffs</span>
+                        </div>
+                        <div class="bracket-badge" style="background: #FFD700; color: #000;">BELLATO</div>
+                    </div>
+                    <table class="skill-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 120px;">Tier</th>
+                                <th style="width: 150px;">Skill Name</th>
+                                <th>Description</th>
+                                <th style="width: 80px;">Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Holy</strong></td>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">💖</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Soul Vitality</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Increases HP/FP recovery rate and elemental resistances.</td>
+                                <td class="skill-type"><span class="type-passive">Passive</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hallowed</strong></td>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">🛡️</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Velocity</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Increases movement speed, dodge ability, and defense power.</td>
+                                <td class="skill-type"><span class="type-passive">Passive</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Divine</strong></td>
+                                <td>
+                                    <div class="skill-name-cell">
+                                        <div class="skill-icon">🌟</div>
+                                        <div class="skill-names">
+                                            <span class="skill-eng-name">Conservation</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="skill-desc">Reduces skill and force costs.</td>
+                                <td class="skill-type"><span class="type-passive">Passive</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Spiritualist Summary -->
+                <div class="info-box info">
+                    <strong>📋 Spiritualist Skill Summary:</strong>
+                    <ul>
+                        <li><strong>Elemental Attack:</strong> 8 Active skills (4 elements × 2 skills)</li>
+                        <li><strong>Cora Dark Force:</strong> 3 Passive skills (Tempo, Adept, Conservation)</li>
+                        <li><strong>Bellato Light Force:</strong> 3 Passive skills (Soul Vitality, Velocity,
+                            Conservation)</li>
+                    </ul>
+                    <p><strong>Total:</strong> 8 Active + 6 Passive (3 per race) = 14 skills</p>
+                </div>
+            </div>
+
+            <!-- Summary Section -->
+            <div class="content-section">
+                <h2>📊 Skill Summary</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Bracket</th>
+                                <th>Active Skills</th>
+                                <th>Passive Skills</th>
+                                <th>Total</th>
+                                <th>Unlock Requirement</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Melee Scholar</strong></td>
+                                <td>1</td>
+                                <td>1</td>
+                                <td>2</td>
+                                <td>Level 0-1</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Melee Expert</strong></td>
+                                <td>2</td>
+                                <td>1</td>
+                                <td>3</td>
+                                <td>Level 1 + Scholar Mastery</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Melee Master</strong></td>
+                                <td>3</td>
+                                <td>1</td>
+                                <td>4</td>
+                                <td>Level 2 + Expert Mastery</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Range Scholar</strong></td>
+                                <td>1</td>
+                                <td>1</td>
+                                <td>2</td>
+                                <td>Level 0-1</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Range Expert</strong></td>
+                                <td>2</td>
+                                <td>1</td>
+                                <td>3</td>
+                                <td>Level 1 + Scholar Mastery</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Range Master</strong></td>
+                                <td>2</td>
+                                <td>1</td>
+                                <td>3</td>
+                                <td>Level 2 + Expert Mastery</td>
+                            </tr>
+                            <tr style="background: rgba(149, 225, 211, 0.1);">
+                                <td><strong>🔧 Specialist</strong></td>
+                                <td>7</td>
+                                <td>4</td>
+                                <td>11</td>
+                                <td>Melee + Range (up to Expert) + Unique</td>
+                            </tr>
+                            <tr style="background: rgba(148, 0, 211, 0.1);">
+                                <td><strong>🔮 Spiritualist</strong></td>
+                                <td>8</td>
+                                <td>0</td>
+                                <td>8</td>
+                                <td>Bellato/Cora Only - Elemental Magic</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+            </div>
+
+            <!-- Navigation -->
+            <nav class="page-nav">
+                <a href="20-skill-information.html" class="prev">
+                    <span>←</span>
+                    <div>
+                        <div class="nav-label">Previous</div>
+                        <div class="nav-title">Skill Information</div>
+                    </div>
+                </a>
+                <a href="index.html" class="next">
+                    <div>
+                        <div class="nav-label">Back to</div>
+                        <div class="nav-title">Table of Contents</div>
+                    </div>
+                    <span>→</span>
+                </a>
+            </nav>
+        </main>
+    </div>
+</body>
+
+</html>
