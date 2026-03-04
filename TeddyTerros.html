@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teddy Terrors - Game Design Document</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&family=Nunito:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #cbd5e1;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #f43f5e;
+            /* Rose-500 */
+            --primary-dark: #be123c;
+            /* Rose-700 */
+            --secondary: #3b82f6;
+            /* Blue-500 */
+            --border: #334155;
+            --highlight: #0ea5e9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.8;
+            margin: 0;
+            padding: 40px 20px;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--bg-dark), var(--bg-card));
+            padding: 60px 40px;
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            color: var(--text-light);
+            font-size: 3.5rem;
+            margin: 0;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0 var(--primary-dark);
+        }
+
+        .header p {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            color: var(--highlight);
+            font-size: 1.2rem;
+            margin-top: 10px;
+            margin-bottom: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .content {
+            padding: 40px 60px;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--text-light);
+            font-size: 2rem;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            height: 3px;
+            width: 60px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        h2:first-child {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--highlight);
+            font-size: 1.3rem;
+            margin-top: 35px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 20px;
+        }
+
+        strong {
+            color: #f1f5f9;
+            font-weight: 700;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0 0 25px 0;
+        }
+
+        li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 12px;
+        }
+
+        li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: bold;
+            line-height: inherit;
+        }
+
+        .highlight-box {
+            background: rgba(14, 165, 233, 0.1);
+            border-left: 4px solid var(--highlight);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight-box p {
+            margin: 0;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 50px 0;
+            border: none;
+        }
+
+        /* Specifically styling nested lists if any */
+        ul ul {
+            margin-top: 10px;
+            margin-bottom: 0;
+            padding-left: 20px;
+        }
+
+        ul ul li::before {
+            content: '▪';
+            color: var(--highlight);
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 30px;
+            }
+
+            .header h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>TEDDY TERRORS</h1>
+            <p>Tower Defense Game Design Document for Roblox</p>
+        </div>
+
+        <div class="content">
+            <h2>OVERVIEW</h2>
+            <p>A cooperative tower defense game where a team of 1-6 players defends a single shared Main Base against
+                waves of weaponized plushies called <strong>TEDDY TERRORS</strong>. Before the match begins, players
+                assemble in a main lobby where they can team up, customize loadouts, upgrade their arsenals, and queue
+                up for a game session.</p>
+            <p>This approach shifts the focus from competitive individual base building to highly cooperative,
+                team-oriented defense and strategic resource management within a single shared space.</p>
+
+            <div class="highlight-box">
+                <p>This game is 100% focused on <strong>Co-op PvE</strong>. There are no PvP elements. Team cooperation
+                    is the key to surviving the increasingly difficult waves of Teddy Terrors.</p>
+            </div>
+
+            <h2>LOBBY SYSTEM</h2>
+            <h3>The Hub for Preparation</h3>
+            <ul>
+                <li><strong>Main Lobby:</strong> Upon entering the game, players are placed in a central, interactive
+                    Lobby.</li>
+                <li><strong>Matchmaking:</strong> Players can queue for a game alone (solo play) or form a party of up
+                    to 6 players to join a match together.</li>
+                <li><strong>Upgrades & Loadouts:</strong> In the Lobby, players spend their earned currency to upgrade
+                    individual tower types, unlock new towers via Supply Crates, and select which towers to bring into
+                    the next match (Loadout setup).</li>
+                <li><strong>Social Hub:</strong> A place to show off cosmetics, chat with other players, display
+                    leaderboards, and access the daily/weekly reward systems.</li>
+            </ul>
+
+            <h2>CORE LOOP</h2>
+            <p><strong>Lobby Prep → Defend Main Base → Scavenge (Shared) → Upgrade in Lobby → Repeat</strong></p>
+
+            <h3>Defend the Main Base & Team Cooperation (1-6 Players)</h3>
+            <ul>
+                <li>Instead of personal plots, the team works together to defend <strong>one Main Base</strong>.</li>
+                <li><strong>Cooperative Building:</strong> Players can place their equipped towers around the base.
+                    Tower placement requires strict coordination among team members to maximize efficiency and cover all
+                    attack vectors.</li>
+            </ul>
+
+            <h3>Shared Scavenging</h3>
+            <ul>
+                <li>After a wave ends (during the downtime between waves), resources in the form of
+                    <strong>Scrap</strong> will spawn scattered across the map's streets and alleyways.</li>
+                <li>Players must still sprint and race alongside their teammates to collect as much scrap as possible
+                    before the next wave begins. This maintains the 'race for resources' dynamic but within a
+                    cooperative environment.</li>
+            </ul>
+
+            <h3>Economy & Upgrades</h3>
+            <ul>
+                <li><strong>Match Scrap:</strong> Temporary currency used <strong>only</strong> during a match to build
+                    or repair towers. Earned through scavenging and defeating enemies.</li>
+                <li><strong>Lobby Currency:</strong> Permanent rewards given after completing a match (calculated based
+                    on the number of waves survived). Used in the Lobby to unlock new towers, purchase cosmetics, and
+                    buy permanent account upgrades.</li>
+            </ul>
+
+            <h2>MAP LAYOUT</h2>
+            <ul>
+                <li><strong>Main Base:</strong> The central area that must be defended. Contains the primary objective,
+                    tower placement zones, and multiple enemy entry paths with chokepoints.</li>
+                <li><strong>Shared Streets:</strong> The outer areas connecting to the base. This is where Scrap spawns
+                    between waves and where players rush to scavenge for resources.</li>
+                <li><strong>Alleyways:</strong> Narrow passages connecting the shared streets directly to the sides and
+                    back of the Main Base. While most enemies come through the front paths, smaller and faster enemies
+                    can slip through alleyways to flank your defenses. This creates dynamic attack vectors - you can't
+                    just fortify the front; the team needs to watch the flanks as well. Alleyways also serve as
+                    shortcuts when scavenging.</li>
+            </ul>
+
+            <h2>ENEMIES: TEDDY TERRORS</h2>
+            <p><strong>Mascot Horror Theme</strong><br>
+                The enemies are "Teddy Terrors" - brightly colored, soft plush bears with stitched smiles, but their
+                eyes glow red, seams are bursting to reveal machinery, and they wield rusted post-apocalyptic weapons
+                (chainsaws, rocket launchers, pipes). The contrast between their cute plush exterior and violent nature
+                creates a perfect "Mascot Horror" vibe highly popular on Roblox.</p>
+
+            <h3>Basic Types</h3>
+            <ul>
+                <li><strong>Fast Attackers:</strong> Low health, sprint very fast (often using alleyways to flank).</li>
+                <li><strong>Slow Tanks:</strong> Very high health, designed to absorb damage and break defenses.</li>
+                <li><strong>Ranged Bombers:</strong> Deal area-of-effect (AoE) damage from a distance.</li>
+                <li><strong>Tower Destroyers:</strong> Specifically target and attack player-built towers instead of the
+                    Main Base.</li>
+            </ul>
+
+            <h3>Special Enemies</h3>
+            <ul>
+                <li><strong>Mutant Variants:</strong> Possess unique disruptive abilities (stuns, EMPs, etc.).</li>
+                <li><strong>Boss Teddies:</strong> Spawn every 10-15 waves, dropping massive amounts of Scrap upon
+                    defeat.
+                    <ul>
+                        <li><em>Example Boss - "Franken-Bear" (Wave 10):</em> A giant plushie stitched together from
+                            various toy parts. Immune to frontal damage (must be flanked by players), and periodically
+                            throws smaller minion-dolls straight over player defenses towards the generator.</li>
+                    </ul>
+                </li>
+                <li><strong>Event-Exclusive Enemies:</strong> Present during seasonal content updates.</li>
+            </ul>
+
+            <h3>Adjustments for Co-op (Single Main Base)</h3>
+            <ul>
+                <li><strong>Targeting Logic:</strong> All Teddy Terrors advance towards the single Main Base.</li>
+                <li><strong>Flanking:</strong> The team must maintain 360-degree awareness due to flanking attacks from
+                    side alleys.</li>
+                <li><strong>Dynamic Scaling:</strong> Enemy Health Points (HP), spawn volume, and Boss difficulty will
+                    scale dynamically based on the number of active players in the match (1 to 6).</li>
+                <li><strong>Wave Mutators (Dynamic Events):</strong> Every 5 waves, a random mutator occurs to change
+                    the pacing:
+                    <ul>
+                        <li><em>Lights Out:</em> The map goes dark. Visibility is extremely low outside of tower radii.
+                        </li>
+                        <li><em>Sugar Rush:</em> Enemies move 2x faster but have slightly reduced HP.</li>
+                        <li><em>Scrap Rain:</em> Scrap falls randomly across the entire map during combat, forcing risky
+                            scavenging mid-wave.</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h2>PLAYER ROLES & LOADOUTS</h2>
+            <p>Before starting a match, players choose a specific role (Class) in the Lobby to synergize with their
+                team:</p>
+            <ul>
+                <li><strong>The Scavenger:</strong> Moves 20% faster and collects 1.5x more scrap per pickup. Starts
+                    with a basic Melee weapon (e.g., Lead Pipe).</li>
+                <li><strong>The Engineer:</strong> Towers built or upgraded by this player cost 10% less Scrap. Starts
+                    with a basic Ranged weapon (e.g., Nail Gun).</li>
+                <li><strong>The Defender:</strong> Has 50% more max HP and weapons deal increased Knockback. Starts with
+                    a Heavy Melee weapon (e.g., Stop Sign).</li>
+            </ul>
+
+            <h2>DEFENSE OPTIONS</h2>
+            <p><strong>Scrap Towers:</strong> Always available, crafted using Scrap during a match. Highly reliable and
+                effective when fully upgraded.</p>
+            <ul>
+                <li><em>The Sentry (Basic DPS):</em> Fast firing rate, medium range. (Model: Turret built from a drill
+                    and trash can).</li>
+                <li><em>The Thumper (AoE/Slow):</em> Slams the ground, slowing enemy movement. (Model: A discarded
+                    refrigerator dropped repeatedly on a spring).</li>
+                <li><em>The Grill (DoT/Area Denial):</em> Shoots short-range flames, causing damage over time. (Model: A
+                    rusty BBQ grill with a leaking propane tank).</li>
+                <li><em>The Spotlight (Support/Buff):</em> Does not attack. Boosts the Damage and Range of all ally
+                    towers within its radius. (Model: A haphazardly wired stadium light).</li>
+            </ul>
+
+            <p><strong>Advanced Towers:</strong> Unlocked from Supply Crates in the Lobby. More powerful or serve
+                specialized roles - laser beams, tesla coils, orbital strikes.</p>
+
+            <p><strong>Player Weapons & Penalties:</strong> Players are equipped with basic weapons (Melee or Ranged) to
+                help deal damage, which is especially crucial in the early rounds or when scrap is insufficient to build
+                a solid tower formation.</p>
+            <ul>
+                <li><strong>Death Penalty:</strong> If a player is killed by a Teddy Terror, they will respawn at the
+                    Main Base after a few seconds (respawn timers increase at higher waves), and they may drop a portion
+                    of the Scrap they were currently carrying.</li>
+            </ul>
+
+            <h2>IN-MATCH CRATE SYSTEM (DEFEND TO UNLOCK)</h2>
+            <p>Instead of a passive lobby incubator, Supply Crates are highly interactive, high-risk objectives found
+                <em>during</em> a match.</p>
+
+            <h3>How It Works</h3>
+            <ul>
+                <li><strong>Crate Drops:</strong> Crates occasionally drop or are found in the Shared Streets/Alleyways
+                    between or during waves.</li>
+                <li><strong>The Unlock Process:</strong> A player must interact with the crate to begin unlocking it.
+                    This process takes anywhere from <strong>10 to 60 seconds</strong> depending on the crate's rarity.
+                </li>
+                <li><strong>Defend the Crate:</strong> While a crate is being unlocked, Teddy Terrors may be drawn to
+                    it, or it might leave the unlocking player vulnerable and unable to shoot. The rest of the team must
+                    <strong>protect the crate and the player</strong> until the timer finishes.</li>
+                <li><strong>Rewards:</strong> Once successfully unlocked, the crate provides instant match resources
+                    (large amounts of Scrap, temporary buffs) or permanent account rewards (Tower Blueprints, Cosmetics,
+                    Lobby Currency) that are saved when the match ends.</li>
+            </ul>
+
+            <h3>Crate Types</h3>
+            <ul>
+                <li><strong>Basic Crate:</strong> 10-second unlock. Easy to defend, contains minor rewards or Scrap.
+                </li>
+                <li><strong>Advanced Crate:</strong> 30-second unlock. Requires dedicated team defense, contains solid
+                    progression items.</li>
+                <li><strong>Elite/Boss Crate:</strong> 60-second unlock. Extremely risky to open mid-wave. Demands the
+                    entire team's protection. Contains rare blueprints and cosmetics.</li>
+            </ul>
+
+            <h3>Monetization Shift for Crates</h3>
+            <p>Since crates are no longer time-gated in the lobby, monetization shifts to:</p>
+            <ul>
+                <li><strong>Airdrops:</strong> Players can spend Robux/Currency to call in a guaranteed Elite Crate
+                    during a match.</li>
+                <li><strong>Hacking Tools/Keys:</strong> Premium or earnable items that significantly speed up the
+                    in-match unlocking process (e.g., reduces a 60s unlock to a 30s unlock).</li>
+            </ul>
+
+            <h2>WAVE PROGRESSION</h2>
+            <ul>
+                <li><strong>Waves 1-25:</strong> Tutorial/Early Phase. Learning mechanics, utilizing basic towers.</li>
+                <li><strong>Waves 26-50:</strong> Mastery Phase. Multiple enemy paths become active, requiring smart
+                    tower placement.</li>
+                <li><strong>Waves 51-75:</strong> Challenge Phase. All mechanics in play, demanding high strategic
+                    thinking, especially concerning Wave Mutators and Boss mechanics.</li>
+                <li><strong>Waves 76-100:</strong> Endgame Phase. Complex enemy combinations testing pure skill and team
+                    loadout synergy.</li>
+                <li><strong>Waves 101+:</strong> Endless Mode. Enemy scaling increases infinitely but utilizes existing
+                    types/variants. Completely optional for players wanting to push their limits. Leaderboards will
+                    track the highest wave reached.</li>
+            </ul>
+
+            <h2>META-PROGRESSION SYSTEMS</h2>
+            <p>To keep players engaged over hundreds of sessions, the game features long-term meta-progression systems
+                accessible in the Main Lobby:</p>
+
+            <ul>
+                <li><strong>1. The Bestiary Codex (Passive Stats):</strong>
+                    <ul>
+                        <li><strong>Mechanic:</strong> Defeating specific Teddy Terrors drops "Codex Pages" or "Data
+                            Fragments" for that enemy type.</li>
+                        <li><strong>Reward:</strong> Collecting enough fragments for an enemy levels up their Codex
+                            entry, granting the player permanent passive bonuses against that specific enemy (e.g.,
+                            <em>Level 2 Fast Attacker Codex: +5% Damage against Fast Attackers</em>). This rewards
+                            long-term grinding with tangible gameplay power.</li>
+                    </ul>
+                </li>
+                <li><strong>2. Leaderboards:</strong>
+                    <ul>
+                        <li><strong>Categories:</strong> Highest Wave Reached (Co-op & Solo), Most Bosses Defeated, Top
+                            Scrap Collector.</li>
+                        <li><strong>Rewards:</strong> Weekly resets grant top-ranking players exclusive, temporary
+                            titles and a chunk of Lobby Currency, fostering a healthy competitive PvE community.</li>
+                    </ul>
+                </li>
+                <li><strong>3. Achievement System (Cosmetic Rewards):</strong>
+                    <ul>
+                        <li><strong>Mechanic:</strong> A list of challenging or fun tasks (e.g., "Survive Wave 50
+                            without placing a Grill Tower", "Revive 100 teammates").</li>
+                        <li><strong>Reward:</strong> Completing achievements unlocks exclusive Account Badges, Player
+                            Titles (displayed above the character's head), and unique Weapon Cosmetics that cannot be
+                            bought with Robux.</li>
+                    </ul>
+                </li>
+                <li><strong>4. Code Redeem System:</strong>
+                    <ul>
+                        <li><strong>Mechanic:</strong> A UI text box in the Lobby where players can input secret codes
+                            distributed via the developer's social media (Twitter, Discord, YouTube).</li>
+                        <li><strong>Reward:</strong> Codes can grant one-time boosts, small amounts of Lobby Currency,
+                            or exclusive limited-time cosmetics. Designed to drive community engagement and reward
+                            active followers.</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h2>MONETIZATION</h2>
+            <p>Pay for convenience, early power, and cosmetics. Free players can reach any wave with time and skill.</p>
+
+            <h3>Starter Packs & Early Power</h3>
+            <ul>
+                <li><strong>Weapon Starter Packs (Monetized Roles):</strong> Players can purchase specific class bundles
+                    using Robux. These packs provide a noticeable early-game (Wave 1-20) advantage but naturally balance
+                    out in the mid-to-late waves when Towers become the primary damage source (preventing strict
+                    "Pay-to-Win" complaints). Examples:
+                    <ul>
+                        <li><em>The Scavenger Pro Pack (R$ 299):</em> Includes the "Neon Crowbar" (+15% Melee Swing
+                            Speed compared to default), an exclusive Scavenger neon backpack cosmetic, and begins every
+                            match with +50 Bonus Scrap.</li>
+                        <li><em>The Engineer Tech Pack (R$ 299):</em> Includes the "Plasma Riveter" (Ranged weapon,
+                            fires 20% faster than the default Nail Gun), a holographic visor cosmetic, and a one-time
+                            instant Basic Crate unlock key.</li>
+                        <li><em>The Defender Juggernaut Pack (R$ 299):</em> Includes the "Concrete Sledge" (Heavy Melee,
+                            +25% Knockback distance), heavy riot gear cosmetics, and a permanent +10% Max HP passive
+                            buff.</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>Convenience</h3>
+            <ul>
+                <li>Instant crate unlocks (Skip timers).</li>
+                <li>Extra incubator slots.</li>
+                <li>Currency Bundles (Skip the grind).</li>
+                <li>2x Currency Boosts.</li>
+                <li>Single Revive when killed by enemy.</li>
+            </ul>
+
+            <h3>Cosmetics</h3>
+            <ul>
+                <li>Tower Skins (Same stats, cooler visuals).</li>
+                <li>Weapon Cosmetics based on Event Themes (No stat boosts, purely aesthetic skins for starter weapons).
+                </li>
+                <li>Kill effects and victory animations.</li>
+                <li>Nameplates and badges.</li>
+            </ul>
+
+            <h3>Premium Membership & Battle Pass</h3>
+            <ul>
+                <li><strong>Premium Member:</strong> 2x currency gain, extra incubator slots, daily free crates,
+                    exclusive lounge area in the lobby.</li>
+                <li><strong>Battle Pass:</strong> Seasonal rewards (lasting 3 months), featuring a mix of currency,
+                    special crates, and unique cosmetics.</li>
+            </ul>
+
+            <h2>ROBLOX ALGORITHM OPTIMIZATION</h2>
+            <p>Every system is designed to trigger Roblox's recommendation signals:</p>
+            <ul>
+                <li><strong>Daily Returns:</strong> Time-gated crates, daily bonuses, daily challenges, login streaks.
+                </li>
+                <li><strong>Spending Spread:</strong> Daily deals and smaller microtransactions across multiple days
+                    rather than a single large purchase.</li>
+                <li><strong>Session Length:</strong> Waves are designed for 15-20 minute sessions. A full run of 2-3
+                    games equals 45-60 minutes (the algorithm's sweet spot for player engagement).</li>
+                <li><strong>Social Play:</strong> Scavenging with a small team, party matchmaking, lobby community
+                    events, local trading systems.</li>
+            </ul>
+        </div>
+    </div>
+
+</body>
+
+</html>
